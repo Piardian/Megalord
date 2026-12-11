@@ -19,15 +19,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Verify local Python
-        shell: powershell
+        shell: cmd
         run: |
           py -3 --version
           py -3 -m pip --version
       - name: Install audit dependency
-        shell: powershell
+        shell: cmd
         run: py -3 -m pip install --disable-pip-version-check pyarrow
       - name: Run metadata inventory
-        shell: powershell
+        shell: cmd
         run: py -3 scripts/data_audit/parquet_metadata_audit.py
       - name: Upload reports
         if: always()
