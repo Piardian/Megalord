@@ -1,0 +1,37 @@
+name: Local Parquet Quote Chronology by Symbol
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/data_audit/parquet_quote_order_by_symbol.py'
+      - '.github/workflows/local-quote-order-by-symbol.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  quote-order-audit:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 60
+    env:
+      MEGALORD_AUDIT_ROOT: 'C:\Users\piard\Desktop\MegalordProject\audit'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify local Python
+        shell: cmd
+        run: py -3 --version
+      - name: Install audit dependencies
+        shell: cmd
+        run: py -3 -m pip install --disable-pip-version-check pyarrow numpy
+      - name: Run per-symbol chronology audit
+        shell: cmd
+        run: py -3 scripts/data_audit/parquet_quote_order_by_symbol.py
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: megalord-quote-order-by-symbol
+          path: audit_reports/parquet_quote_order_by_symbol.*
+          if-no-files-found: warn
+          retention-days: 14
