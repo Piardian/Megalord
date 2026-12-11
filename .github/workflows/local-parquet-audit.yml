@@ -29,6 +29,9 @@ jobs:
       - name: Run metadata inventory
         shell: cmd
         run: py -3 scripts/data_audit/parquet_metadata_audit.py
+      - name: Run row-level Bid/Ask quality audit
+        shell: cmd
+        run: python scripts/data_audit/parquet_quote_row_quality.py
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v4
