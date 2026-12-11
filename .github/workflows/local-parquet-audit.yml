@@ -2,6 +2,10 @@ name: Local Parquet Data Audit
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/local-parquet-audit.yml'
+      - 'scripts/data_audit/parquet_metadata_audit.py'
 
 permissions:
   contents: read
