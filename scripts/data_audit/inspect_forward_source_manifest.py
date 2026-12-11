@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 ROOT=Path(r"C:\Users\piard\Desktop\MegalordProject\audit\forward")
 sessions=["20261023T145626_540447Z","20261204T072135_883259Z","20261204T083322_923636Z","20261204T121234_815946Z"]
-out=[]
+out=[]\nPath("audit_reports").mkdir(exist_ok=True)
 for name in sessions:
     base=ROOT/name
     mp=base/"source_manifest.json"
