@@ -1,0 +1,37 @@
+name: Local Parquet Quote Deep Diagnostics
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/data_audit/parquet_quote_deep_diagnostics.py'
+      - '.github/workflows/local-parquet-quote-deep.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  quote-deep-audit:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 90
+    env:
+      MEGALORD_AUDIT_ROOT: 'C:\Users\piard\Desktop\MegalordProject\audit'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify local Python
+        shell: cmd
+        run: py -3 --version
+      - name: Install audit dependencies
+        shell: cmd
+        run: py -3 -m pip install --disable-pip-version-check pyarrow numpy
+      - name: Run quote diagnostics
+        shell: cmd
+        run: py -3 scripts/data_audit/parquet_quote_deep_diagnostics.py
+      - name: Upload report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: megalord-parquet-quote-deep-diagnostics
+          path: audit_reports/parquet_quote_deep_diagnostics.*
+          if-no-files-found: warn
+          retention-days: 14
