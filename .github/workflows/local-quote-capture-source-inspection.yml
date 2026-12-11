@@ -1,0 +1,29 @@
+name: Local Quote Capture Source Inspection
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/data_audit/extract_quote_capture_sources.py'
+      - '.github/workflows/local-quote-capture-source-inspection.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  quote-source-inspection:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract quote capture source files
+        shell: cmd
+        run: py -3 scripts/data_audit/extract_quote_capture_sources.py
+      - name: Upload source review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: megalord-quote-capture-source-files
+          path: audit_reports/quote_capture_source_files.txt
+          if-no-files-found: warn
+          retention-days: 14
