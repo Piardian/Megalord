@@ -1,0 +1,31 @@
+name: Local Archived Broker Clock Source Review
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/data_audit/extract_clock_source_snapshots.py'
+      - '.github/workflows/local-clock-source-review.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  archived-clock-source-review:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 15
+    env:
+      MEGALORD_AUDIT_ROOT: 'C:\Users\piard\Desktop\MegalordProject\audit'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract frozen broker clock sources
+        shell: cmd
+        run: py -3 scripts/data_audit/extract_clock_source_snapshots.py
+      - name: Upload source review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: megalord-archived-clock-source-review
+          path: audit_reports/source_snapshot_clock_review.txt
+          if-no-files-found: warn
+          retention-days: 14
