@@ -1,0 +1,29 @@
+name: Local Quote Capture Source Search
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/data_audit/search_quote_capture_sources.py'
+      - '.github/workflows/local-quote-capture-source-search.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  quote-source-search:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Search local project source files
+        shell: cmd
+        run: py -3 scripts/data_audit/search_quote_capture_sources.py
+      - name: Upload source search report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: megalord-quote-capture-source-search
+          path: audit_reports/quote_capture_source_search.txt
+          if-no-files-found: warn
+          retention-days: 14
