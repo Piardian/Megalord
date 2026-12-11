@@ -1,0 +1,29 @@
+name: Local Forward Source Manifest Review
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/data_audit/inspect_forward_source_manifest.py'
+      - '.github/workflows/local-forward-source-manifest.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  source-manifest-review:
+    runs-on: [self-hosted, Windows, X64]
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Inspect archived source manifests
+        shell: cmd
+        run: py -3 scripts/data_audit/inspect_forward_source_manifest.py
+      - name: Upload review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: megalord-forward-source-manifest-review
+          path: audit_reports/forward_source_manifest_relevant.txt
+          if-no-files-found: warn
+          retention-days: 14
