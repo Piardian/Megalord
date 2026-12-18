@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "status": "SUPERSEDED_BEFORE_FIRST_NEW_M15_CLOSE",
+  "project": "Stigma M15 index OU_ONLY Autonomous",
+  "monitoring_start_utc": "2026-12-04T04:19:22.668355+00:00",
+  "eligibility_rule": "Count only closures whose exit candle availability (exit_time_utc + 15 minutes) is strictly after monitoring_start_utc; signal/entry bars must also be closed after start. Existing historical trades are excluded.",
+  "universe": [
+    "NAS100",
+    "SP500",
+    "US30",
+    "DAX40",
+    "UK100"
+  ],
+  "eligible_current_data_symbols": [
+    "NAS100",
+    "SP500",
+    "US30",
+    "DAX40"
+  ],
+  "uk100_status": "STALE_FEED_NOT_TESTED",
+  "arms": {
+    "NAS100_M15_OU_ONLY_Autonomous": "included",
+    "SP500_M15_OU_ONLY_Autonomous": "included",
+    "US30_M15_OU_ONLY_Autonomous": "included",
+    "DAX40_M15_OU_ONLY_Autonomous": "included",
+    "NAS100_M15_OU_ONLY_Begonya_Macro": "excluded_from_forward_attribution_shared_symbol_mode_cursor_and_position_key"
+  },
+  "bar_data": {
+    "NAS100": {
+      "bars": 350,
+      "last_closed_bar_utc": "2026-12-04T04:00:00+00:00",
+      "next_bar_label_utc": "2026-12-04T04:15:00+00:00",
+      "data_sha256": "957172b8ebf3ec8937cf98c2a9c339aaae377d8ac3830b212c6d00063d69f9a7",
+      "old_cursor": "2026-12-04 05:45:00+00:00"
+    },
+    "SP500": {
+      "bars": 350,
+      "last_closed_bar_utc": "2026-12-04T04:00:00+00:00",
+      "next_bar_label_utc": "2026-12-04T04:15:00+00:00",
+      "data_sha256": "27f8c257503be560d5fbced7ac2bd3204f5ab52c8d935b5d7a90c7759f4a90c6",
+      "old_cursor": "2026-12-04 04:00:00+00:00"
+    },
+    "US30": {
+      "bars": 350,
+      "last_closed_bar_utc": "2026-12-04T04:00:00+00:00",
+      "next_bar_label_utc": "2026-12-04T04:15:00+00:00",
+      "data_sha256": "a9e3ff4a0738f955269282556133981d14ff0cfdf049ece02d3e5604f7ab1079",
+      "old_cursor": "2026-12-04 05:45:00+00:00"
+    },
+    "DAX40": {
+      "bars": 350,
+      "last_closed_bar_utc": "2026-12-04T04:00:00+00:00",
+      "next_bar_label_utc": "2026-12-04T04:15:00+00:00",
+      "data_sha256": "d0673712d25a67ec2518bfe80f014f400032a3f9d33662acb23eaa1e6c72ed2f",
+      "old_cursor": "2026-12-04 04:00:00+00:00"
+    }
+  },
+  "runtime": {
+    "expected_command": "run_pipeline.py --scan-whitelist --watch --interval-sec 30 --no-alerts",
+    "live_order_enabled": false,
+    "telegram_alerts_enabled": false,
+    "open_positions": 0,
+    "pending_positions": 0,
+    "process_id": 19428,
+    "process_started_utc": "2026-12-04T04:19:36+00:00",
+    "last_verified_scan_through_utc": "2026-12-04T04:00:00+00:00",
+    "last_verified_open_positions": 0,
+    "last_verified_pending_positions": 0,
+    "telegram_messages_sent": 0
+  },
+  "baseline_snapshot": {
+    "performance_tracker_total_trades": 157,
+    "performance_tracker_cumulative_net_r": 1.6412,
+    "history_rows": 157,
+    "performance_tracker_sha256": "8925e8de9085f06799cc74e47b69628016c11d7d857cc59a3d7ab59c467ee049",
+    "whitelist_sha256": "ad43fb45e5cbdfcd8ad36a1757421043f38ac4a77af2298cbeec7dc7263ed7f0",
+    "clock_alignment_sha256": "e8d5f2a34228b735afc2fe9531abe87074062be9bf6243cf6bfdfa3824ab4552",
+    "mt5_data_sha256": "6ed60719ec1653e37ba09cacb55888e6993f7ddbe8a5387600fd7906ef9a46ad",
+    "run_pipeline_sha256": "41bceac8dbcb3068a9d602080e69466442826c34fcb943d5aa3cb418213cc6cd"
+  },
+  "cursor_backup_path": "C:\\Users\\piard\\Desktop\\StigmaProject\\reports\\live_positions.cursors.before_utc_baseline_20261204T041922Z.json",
+  "cursor_reset_utc": "2026-12-04T04:19:22.668355+00:00",
+  "cursor_reset_keys": {
+    "NAS100": "2026-12-04T04:00:00+00:00",
+    "SP500": "2026-12-04T04:00:00+00:00",
+    "US30": "2026-12-04T04:00:00+00:00",
+    "DAX40": "2026-12-04T04:00:00+00:00"
+  },
+  "superseded_by": "2026-12-04-stigma-m15-index-forward-baseline-v3.json"
+}

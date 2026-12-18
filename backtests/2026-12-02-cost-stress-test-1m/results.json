@@ -1,0 +1,244 @@
+{
+  "classification": "1M_COST_STRESS_TEST_MODELED",
+  "window": {
+    "start_utc": "2026-11-02T13:15:00+00:00",
+    "end_utc": "2026-12-02T13:15:00+00:00",
+    "days": 30
+  },
+  "risk_per_r_pct": 0.75,
+  "signals_in_warmup_and_window": 399,
+  "executed_trades_1m": 87,
+  "rejected_signals_1m": 307,
+  "rejection_breakdown": {
+    "FIREWALL_BLOCKED": 293,
+    "COMPASS_ONLY_RECORDED": 3,
+    "NATURAL_BAND_REQUIRED": 11
+  },
+  "break_even_cost_multiplier": 0.4067,
+  "base_asset_costs": {
+    "FOREX": {
+      "spread_slippage_r": 0.08,
+      "commission_r": 0.04,
+      "carry_per_day_r": 0.01
+    },
+    "COMMODITY": {
+      "spread_slippage_r": 0.12,
+      "commission_r": 0.05,
+      "carry_per_day_r": 0.015
+    },
+    "INDEX": {
+      "spread_slippage_r": 0.12,
+      "commission_r": 0.05,
+      "carry_per_day_r": 0.015
+    },
+    "CRYPTO": {
+      "spread_slippage_r": 0.18,
+      "commission_r": 0.08,
+      "carry_per_day_r": 0.02
+    }
+  },
+  "scenarios": {
+    "0.0x_gross": {
+      "multiplier": 0.0,
+      "trades": 87,
+      "gross_r": 7.5055,
+      "total_cost_r": 0.0,
+      "net_r": 7.5055,
+      "net_account_pct": 5.63,
+      "max_drawdown_r": 12.4967,
+      "max_drawdown_pct": 9.37,
+      "worst_day_r": -2.6585,
+      "best_day_r": 4.8997,
+      "win_rate_pct": 51.72,
+      "profit_factor": 1.2046,
+      "expectancy_r": 0.08627,
+      "avg_cost_per_trade_r": 0.0,
+      "label": "0.0x (Brüt / Sıfır Maliyet)"
+    },
+    "0.5x_optimistic": {
+      "multiplier": 0.5,
+      "trades": 87,
+      "gross_r": 7.5055,
+      "total_cost_r": 9.228,
+      "net_r": -1.7225,
+      "net_account_pct": -1.29,
+      "max_drawdown_r": 15.2418,
+      "max_drawdown_pct": 11.43,
+      "worst_day_r": -2.9186,
+      "best_day_r": 4.2136,
+      "win_rate_pct": 50.57,
+      "profit_factor": 0.9579,
+      "expectancy_r": -0.0198,
+      "avg_cost_per_trade_r": 0.10607,
+      "label": "0.5x (İyimser / Düşük Maliyet)"
+    },
+    "1.0x_baseline": {
+      "multiplier": 1.0,
+      "trades": 87,
+      "gross_r": 7.5055,
+      "total_cost_r": 18.456,
+      "net_r": -10.9505,
+      "net_account_pct": -8.21,
+      "max_drawdown_r": 18.6266,
+      "max_drawdown_pct": 13.97,
+      "worst_day_r": -3.2761,
+      "best_day_r": 3.5274,
+      "win_rate_pct": 48.28,
+      "profit_factor": 0.7589,
+      "expectancy_r": -0.12587,
+      "avg_cost_per_trade_r": 0.21214,
+      "label": "1.0x (Baz / Standart Model)"
+    },
+    "1.5x_stress": {
+      "multiplier": 1.5,
+      "trades": 87,
+      "gross_r": 7.5055,
+      "total_cost_r": 27.684,
+      "net_r": -20.1785,
+      "net_account_pct": -15.13,
+      "max_drawdown_r": 23.2187,
+      "max_drawdown_pct": 17.41,
+      "worst_day_r": -3.7971,
+      "best_day_r": 3.0845,
+      "win_rate_pct": 45.98,
+      "profit_factor": 0.5972,
+      "expectancy_r": -0.23194,
+      "avg_cost_per_trade_r": 0.31821,
+      "label": "1.5x (Stres / Yüksek Slippage)"
+    },
+    "2.0x_severe": {
+      "multiplier": 2.0,
+      "trades": 87,
+      "gross_r": 7.5055,
+      "total_cost_r": 36.912,
+      "net_r": -29.4065,
+      "net_account_pct": -22.05,
+      "max_drawdown_r": 29.5032,
+      "max_drawdown_pct": 22.13,
+      "worst_day_r": -4.3182,
+      "best_day_r": 2.6822,
+      "win_rate_pct": 41.38,
+      "profit_factor": 0.4675,
+      "expectancy_r": -0.33801,
+      "avg_cost_per_trade_r": 0.42428,
+      "label": "2.0x (Aşırı Stres / Kötü Senaryo)"
+    },
+    "3.0x_extreme": {
+      "multiplier": 3.0,
+      "trades": 87,
+      "gross_r": 7.5055,
+      "total_cost_r": 55.368,
+      "net_r": -47.8625,
+      "net_account_pct": -35.9,
+      "max_drawdown_r": 47.8625,
+      "max_drawdown_pct": 35.9,
+      "worst_day_r": -5.3603,
+      "best_day_r": 1.8777,
+      "win_rate_pct": 32.18,
+      "profit_factor": 0.2867,
+      "expectancy_r": -0.55014,
+      "avg_cost_per_trade_r": 0.63641,
+      "label": "3.0x (Ekstrem Stres / Likidite Krizi)"
+    }
+  },
+  "by_engine": {
+    "Begonya00": {
+      "trades": 35,
+      "gross_r": -3.2181,
+      "base_cost_1x_r": 8.4212,
+      "net_0x_r": -3.2181,
+      "net_1x_r": -11.6393,
+      "net_2x_r": -20.0604,
+      "win_rate_1x_pct": 31.43,
+      "pf_0x": 0.8407,
+      "pf_1x": 0.541,
+      "break_even_cost_multiplier": -0.382
+    },
+    "Pragma": {
+      "trades": 6,
+      "gross_r": 0.3669,
+      "base_cost_1x_r": 0.9788,
+      "net_0x_r": 0.3669,
+      "net_1x_r": -0.6118,
+      "net_2x_r": -1.5906,
+      "win_rate_1x_pct": 33.33,
+      "pf_0x": 1.2995,
+      "pf_1x": 0.6622,
+      "break_even_cost_multiplier": 0.375
+    },
+    "Reading": {
+      "trades": 3,
+      "gross_r": 2.1331,
+      "base_cost_1x_r": 0.6427,
+      "net_0x_r": 2.1331,
+      "net_1x_r": 1.4905,
+      "net_2x_r": 0.8478,
+      "win_rate_1x_pct": 66.67,
+      "pf_0x": 3.0708,
+      "pf_1x": 2.2958,
+      "break_even_cost_multiplier": 3.319
+    },
+    "Trawma": {
+      "trades": 43,
+      "gross_r": 8.2235,
+      "base_cost_1x_r": 8.4134,
+      "net_0x_r": 8.2235,
+      "net_1x_r": -0.1899,
+      "net_2x_r": -8.6033,
+      "win_rate_1x_pct": 62.79,
+      "pf_0x": 1.5781,
+      "pf_1x": 0.9889,
+      "break_even_cost_multiplier": 0.977
+    }
+  },
+  "by_category": {
+    "COMMODITY": {
+      "trades": 8,
+      "gross_r": -2.45,
+      "base_cost_1x_r": 1.3675,
+      "net_0x_r": -2.45,
+      "net_1x_r": -3.8175,
+      "net_2x_r": -5.185,
+      "win_rate_1x_pct": 37.5,
+      "pf_0x": 0.3378,
+      "pf_1x": 0.1621,
+      "break_even_cost_multiplier": -1.792
+    },
+    "CRYPTO": {
+      "trades": 50,
+      "gross_r": 14.381,
+      "base_cost_1x_r": 13.3796,
+      "net_0x_r": 14.381,
+      "net_1x_r": 1.0014,
+      "net_2x_r": -12.3783,
+      "win_rate_1x_pct": 52.0,
+      "pf_0x": 1.798,
+      "pf_1x": 1.0421,
+      "break_even_cost_multiplier": 1.075
+    },
+    "FOREX": {
+      "trades": 25,
+      "gross_r": -0.3456,
+      "base_cost_1x_r": 3.0116,
+      "net_0x_r": -0.3456,
+      "net_1x_r": -3.3571,
+      "net_2x_r": -6.3687,
+      "win_rate_1x_pct": 52.0,
+      "pf_0x": 0.9682,
+      "pf_1x": 0.7275,
+      "break_even_cost_multiplier": -0.115
+    },
+    "INDEX": {
+      "trades": 4,
+      "gross_r": -4.08,
+      "base_cost_1x_r": 0.6973,
+      "net_0x_r": -4.08,
+      "net_1x_r": -4.7773,
+      "net_2x_r": -5.4746,
+      "win_rate_1x_pct": 0.0,
+      "pf_0x": 0.0,
+      "pf_1x": 0.0,
+      "break_even_cost_multiplier": -5.851
+    }
+  }
+}

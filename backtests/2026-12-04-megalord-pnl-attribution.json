@@ -1,0 +1,60 @@
+{
+  "classification": "READ_ONLY_CURRENT_LEDGER_ATTRIBUTION_NOT_HISTORICAL_BACKTEST",
+  "generated_at_utc": "2026-12-03T23:41:06.001037+00:00",
+  "state_as_of_utc_date": "2026-12-03",
+  "ledger_trade_count": 14,
+  "ledger_total_net_r": -0.893,
+  "buckets": {
+    "MT5_Synced": {
+      "trades": 7,
+      "wins": 1,
+      "losses": 6,
+      "net_r": -0.7,
+      "net_usd": -44.61,
+      "symbols": {
+        "EURUSD": 1,
+        "AUDJPY": 5,
+        "CHFJPY": 1
+      }
+    },
+    "Trawma": {
+      "trades": 6,
+      "wins": 4,
+      "losses": 2,
+      "net_r": 0.707,
+      "net_usd": 2.7522,
+      "symbols": {
+        "XRPUSD": 1,
+        "LTCUSD": 1,
+        "SOLUSD": 1,
+        "BTCUSD": 1,
+        "ETHUSD": 1,
+        "SUIUSD": 1
+      }
+    },
+    "ChecklistTrigger": {
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "net_r": -0.9,
+      "net_usd": -66.02,
+      "symbols": {
+        "USDJPY": 1
+      }
+    }
+  },
+  "broker_reconciliation": {
+    "server": "FivePercentOnline-Real",
+    "trade_mode": "DEMO",
+    "runtime_account_matches": false,
+    "matched_positions": 8,
+    "matched_broker_net_usd": -110.63,
+    "classification": "DEMO broker deal cash; includes imported MT5_Synced positions and one ChecklistTrigger trade"
+  },
+  "interpretation": [
+    "MT5_Synced rows are pre-existing broker positions adopted into the ledger; do not attribute them to Megalord entry signals.",
+    "Only the ChecklistTrigger USDJPY row in the reconciled demo group is attributable to a Megalord entry signal; it closed at -0.90R and -66.02 USD net.",
+    "Trawma rows are Binance paper-ledger results, not MT5 broker cash; keep their USD values separate from broker reconciliation.",
+    "The combined -0.893R persisted ledger is mathematically consistent but is not a clean strategy-only backtest result."
+  ]
+}

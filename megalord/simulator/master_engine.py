@@ -33,6 +33,7 @@ class MegalordSimulator:
         # Reusing a simulator for another date window must not carry the last
         # window's (potentially future) loss streak into its initial state.
         self.arbiter.engine_loss_streaks.clear()
+        self.arbiter.last_symbol_entry_times.clear()
         sorted_sigs = sorted(signals, key=lambda s: s.entry_time)
 
         executed_trades = []
@@ -78,6 +79,9 @@ class MegalordSimulator:
                 candidate=sig,
                 active_positions=open_positions,
                 macro_htf_bias=macro_bias,
+                # Evaluate live-origin records at their historical decision time;
+                # wall-clock freshness would otherwise reject every archived signal.
+                now_utc=sig.entry_time,
                 allow_historical=True,
             )
             if not arb_decision.allowed:
@@ -134,6 +138,7 @@ class MegalordSimulator:
             }
             executed_trades.append(trade_record)
             open_positions.append(trade_record)
+            self.arbiter.record_trade_entry(sig.symbol, sig.entry_time)
 
         # Performance Metrics Calculation
         realized_trades = sorted(

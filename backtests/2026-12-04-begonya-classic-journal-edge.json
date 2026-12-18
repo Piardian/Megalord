@@ -1,0 +1,261 @@
+{
+  "classification": "BEGONYA_CLASSIC_JOURNAL_RECORDED_EDGE_AUDIT",
+  "generated_utc": "2026-12-04T11:24:09.890966+00:00",
+  "evidence_basis": "The Begonya Classic trade journal is the primary outcome record, per the user's instruction.",
+  "not_claimed": [
+    "This is not an independent replay of historical quotes.",
+    "This does not prove that an autonomous Megalord worker currently reproduces the manual Classic workflow."
+  ],
+  "journal_cost_treatment": "Recorded R and USD are used as written. No hypothetical extra fees are deducted; the journal does not itemize each cost component in this audit.",
+  "source_files": {
+    "C:\\Users\\piard\\.gemini\\antigravity\\scratch\\Begonya\\benchmark\\benchmark_records.json": "3018424fbdc0fd467906fc536bd33b6219ecbeb1cff16895a5f4a4ea3ee7969a",
+    "C:\\Users\\piard\\.gemini\\antigravity\\scratch\\Begonya\\benchmark\\BEGONYA_BENCHMARK_JOURNAL.md": "582d270dff3ac2391beb807c79efa45a62616bf7bc64c8fbf1cdd3a4e907122b"
+  },
+  "coverage": {
+    "total_signal_records": 60,
+    "closed_entered_trades": 40,
+    "closed_with_detailed_structured_fields": 34,
+    "closed_in_markdown_appendix_after_json_snapshot": 6,
+    "no_entry_signals": 20,
+    "first_trade_signal_utc": "2026-09-05T09:15:00Z",
+    "last_trade_signal_utc": "2026-11-18T13:03:00Z"
+  },
+  "overall": {
+    "wins": 24,
+    "losses": 16,
+    "journal_net_r": 21.54,
+    "journal_net_usd": 12167.25,
+    "mean_r_per_trade": 0.5385,
+    "median_r_per_trade": 0.5,
+    "profit_factor": 3.0,
+    "max_drawdown_r_in_journal_order": 2.75,
+    "net_r_after_removing_top_1_2_3_winners": [
+      15.94,
+      13.04,
+      10.37
+    ],
+    "day_cluster_count": 24,
+    "day_cluster_bootstrap_mean_r_95_interval": {
+      "lower": 0.205641,
+      "upper": 0.909615,
+      "reps": 100000,
+      "seed": 20261204,
+      "warning": "Historical resampling diagnostic on only the recorded days; not an untouched future sample."
+    }
+  },
+  "by_signal_month": {
+    "2026-09": {
+      "trades": 21,
+      "wins": 10,
+      "losses": 11,
+      "journal_net_r": 13.705,
+      "mean_r_per_trade": 0.652619,
+      "profit_factor": 2.791503
+    },
+    "2026-10": {
+      "trades": 12,
+      "wins": 8,
+      "losses": 4,
+      "journal_net_r": 5.435,
+      "mean_r_per_trade": 0.452917,
+      "profit_factor": 3.156746
+    },
+    "2026-11": {
+      "trades": 7,
+      "wins": 6,
+      "losses": 1,
+      "journal_net_r": 2.4,
+      "mean_r_per_trade": 0.342857,
+      "profit_factor": 5.0
+    }
+  },
+  "by_asset_class": {
+    "COMMODITY": {
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "journal_net_r": -0.8,
+      "mean_r_per_trade": -0.8,
+      "profit_factor": 0.0
+    },
+    "CRYPTO": {
+      "trades": 13,
+      "wins": 6,
+      "losses": 7,
+      "journal_net_r": 1.47,
+      "mean_r_per_trade": 0.113077,
+      "profit_factor": 1.274254
+    },
+    "FX": {
+      "trades": 26,
+      "wins": 18,
+      "losses": 8,
+      "journal_net_r": 20.87,
+      "mean_r_per_trade": 0.802692,
+      "profit_factor": 5.527115
+    }
+  },
+  "by_symbol": {
+    "AUDJPY": {
+      "trades": 2,
+      "wins": 1,
+      "losses": 1,
+      "journal_net_r": -0.1,
+      "mean_r_per_trade": -0.05,
+      "profit_factor": 0.833333
+    },
+    "BTCUSD": {
+      "trades": 4,
+      "wins": 2,
+      "losses": 2,
+      "journal_net_r": -0.24,
+      "mean_r_per_trade": -0.06,
+      "profit_factor": 0.806452
+    },
+    "CADJPY": {
+      "trades": 3,
+      "wins": 1,
+      "losses": 2,
+      "journal_net_r": 0.44,
+      "mean_r_per_trade": 0.146667,
+      "profit_factor": 1.415094
+    },
+    "CHFJPY": {
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "journal_net_r": 0.5,
+      "mean_r_per_trade": 0.5,
+      "profit_factor": null
+    },
+    "ETHUSD": {
+      "trades": 4,
+      "wins": 1,
+      "losses": 3,
+      "journal_net_r": 0.78,
+      "mean_r_per_trade": 0.195,
+      "profit_factor": 1.367925
+    },
+    "EURCHF": {
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "journal_net_r": 0.43,
+      "mean_r_per_trade": 0.43,
+      "profit_factor": null
+    },
+    "EURJPY": {
+      "trades": 2,
+      "wins": 2,
+      "losses": 0,
+      "journal_net_r": 1.0,
+      "mean_r_per_trade": 0.5,
+      "profit_factor": null
+    },
+    "EURUSD": {
+      "trades": 2,
+      "wins": 2,
+      "losses": 0,
+      "journal_net_r": 4.075,
+      "mean_r_per_trade": 2.0375,
+      "profit_factor": null
+    },
+    "GBPCHF": {
+      "trades": 2,
+      "wins": 1,
+      "losses": 1,
+      "journal_net_r": -0.225,
+      "mean_r_per_trade": -0.1125,
+      "profit_factor": 0.625
+    },
+    "GBPUSD": {
+      "trades": 3,
+      "wins": 3,
+      "losses": 0,
+      "journal_net_r": 5.33,
+      "mean_r_per_trade": 1.776667,
+      "profit_factor": null
+    },
+    "IOUSD": {
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "journal_net_r": 0.5,
+      "mean_r_per_trade": 0.5,
+      "profit_factor": null
+    },
+    "NZDCHF": {
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "journal_net_r": 5.6,
+      "mean_r_per_trade": 5.6,
+      "profit_factor": null
+    },
+    "NZDUSD": {
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "journal_net_r": 2.67,
+      "mean_r_per_trade": 2.67,
+      "profit_factor": null
+    },
+    "SEIUSD": {
+      "trades": 1,
+      "wins": 1,
+      "losses": 0,
+      "journal_net_r": 2.0,
+      "mean_r_per_trade": 2.0,
+      "profit_factor": null
+    },
+    "SOLUSD": {
+      "trades": 3,
+      "wins": 1,
+      "losses": 2,
+      "journal_net_r": -1.57,
+      "mean_r_per_trade": -0.523333,
+      "profit_factor": 0.215
+    },
+    "USDCHF": {
+      "trades": 3,
+      "wins": 2,
+      "losses": 1,
+      "journal_net_r": 2.25,
+      "mean_r_per_trade": 0.75,
+      "profit_factor": 10.0
+    },
+    "USDJPY": {
+      "trades": 5,
+      "wins": 2,
+      "losses": 3,
+      "journal_net_r": -1.1,
+      "mean_r_per_trade": -0.22,
+      "profit_factor": 0.47619
+    },
+    "XAUUSD": {
+      "trades": 1,
+      "wins": 0,
+      "losses": 1,
+      "journal_net_r": -0.8,
+      "mean_r_per_trade": -0.8,
+      "profit_factor": 0.0
+    }
+  },
+  "preexisting_macro_gate_conflicts_in_structured_rows": {
+    "count": 1,
+    "structured_row_count": 34,
+    "structured_row_net_r_before_any_counterfactual": 18.54,
+    "conflicting_rows": [
+      {
+        "record_id": "BG-20261102-001",
+        "symbol": "USDJPY",
+        "side": "LONG",
+        "gate": "SHORT_ONLY",
+        "recorded_r": -0.6,
+        "journal_gate_decision": "Makro kapı SHORT_ONLY uyarısına rağmen 15M teknik retest ile 0.60x Lot defansif pozisyona girildi; kurumsal Yen alımları kutuyu deldi."
+      }
+    ],
+    "interpretation": "Report as a workflow-rule violation; do not present the one-trade counterfactual as a validated improved strategy."
+  },
+  "status": "POSITIVE_EDGE_IN_JOURNAL; candidate is Begonya Classic, with FX as the strongest recorded asset segment."
+}

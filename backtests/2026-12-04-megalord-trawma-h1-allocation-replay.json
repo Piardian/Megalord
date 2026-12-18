@@ -1,0 +1,819 @@
+{
+  "generated_at_utc": "2026-12-04T12:06:25.728935+00:00",
+  "classification": "HISTORICAL_OUTCOME_ALLOCATION_REPLAY",
+  "source": {
+    "path": "C:\\Users\\piard\\Desktop\\TrawmaProject\\reports\\strict_multiyear_validation_20261023\\minute_all_enriched.csv",
+    "source_trade_count": 2757,
+    "outcome_columns": {
+      "primary": "primary_fee5_slip2",
+      "stress": "stress_fee5_slip4",
+      "gross": "gross_r"
+    },
+    "entry_exit_reconstructed": false,
+    "broker_fill_replay": false
+  },
+  "research_profile": {
+    "engine": "Trawma",
+    "strategy": "H1_CVD_Momentum",
+    "symbols": [
+      "BTCUSD",
+      "DOGUSD",
+      "SOLUSD",
+      "XRPUSD"
+    ],
+    "all_other_engines_disabled_in_memory": true,
+    "production_config_written": false,
+    "production_live_execution_untouched": true,
+    "allocator_config": {
+      "symbol_cooldown_hours": 12.0,
+      "consecutive_loss_cooldown_threshold": 3,
+      "consecutive_loss_cooldown_multiplier": 0.5
+    }
+  },
+  "profiles": {
+    "trawma_h1_predeclared_four_asset": {
+      "symbols": [
+        "BTCUSD",
+        "DOGUSD",
+        "SOLUSD",
+        "XRPUSD"
+      ],
+      "signals_received": 2757,
+      "executed_trades": 2052,
+      "rejected_trades": 705,
+      "rejection_breakdown": {
+        "SYMBOL_COOLDOWN_BLOCKED": 128,
+        "FIREWALL_BLOCKED": 577
+      },
+      "primary": {
+        "trades": 2052,
+        "net_r": 40.981129642,
+        "wins": 958,
+        "losses": 1094,
+        "win_rate_pct": 46.686,
+        "profit_factor": 1.047839026,
+        "mean_r": 0.019971311
+      },
+      "stress": {
+        "trades": 2052,
+        "net_r": 3.463460353,
+        "wins": 951,
+        "losses": 1101,
+        "win_rate_pct": 46.345,
+        "profit_factor": 1.003951181,
+        "mean_r": 0.001687846
+      },
+      "source_gross": {
+        "trades": 2052,
+        "net_r": 175.191979899,
+        "wins": 989,
+        "losses": 1062,
+        "win_rate_pct": 48.197,
+        "profit_factor": 1.222656418,
+        "mean_r": 0.085376209
+      },
+      "by_year": {
+        "2019": {
+          "primary": {
+            "trades": 5,
+            "net_r": -2.695760961,
+            "wins": 2,
+            "losses": 3,
+            "win_rate_pct": 40.0,
+            "profit_factor": 0.028672681,
+            "mean_r": -0.539152192
+          },
+          "stress": {
+            "trades": 5,
+            "net_r": -2.855467127,
+            "wins": 2,
+            "losses": 3,
+            "win_rate_pct": 40.0,
+            "profit_factor": 0.009150729,
+            "mean_r": -0.571093425
+          }
+        },
+        "2020": {
+          "primary": {
+            "trades": 213,
+            "net_r": 27.66697055,
+            "wins": 111,
+            "losses": 102,
+            "win_rate_pct": 52.113,
+            "profit_factor": 1.343673654,
+            "mean_r": 0.129891881
+          },
+          "stress": {
+            "trades": 213,
+            "net_r": 23.5086832,
+            "wins": 110,
+            "losses": 103,
+            "win_rate_pct": 51.643,
+            "profit_factor": 1.284601641,
+            "mean_r": 0.110369405
+          }
+        },
+        "2021": {
+          "primary": {
+            "trades": 245,
+            "net_r": 9.519394815,
+            "wins": 112,
+            "losses": 133,
+            "win_rate_pct": 45.714,
+            "profit_factor": 1.09160739,
+            "mean_r": 0.038854673
+          },
+          "stress": {
+            "trades": 245,
+            "net_r": 6.608220385,
+            "wins": 112,
+            "losses": 133,
+            "win_rate_pct": 45.714,
+            "profit_factor": 1.062690183,
+            "mean_r": 0.026972328
+          }
+        },
+        "2022": {
+          "primary": {
+            "trades": 304,
+            "net_r": 4.65967342,
+            "wins": 143,
+            "losses": 161,
+            "win_rate_pct": 47.039,
+            "profit_factor": 1.035375209,
+            "mean_r": 0.015327873
+          },
+          "stress": {
+            "trades": 304,
+            "net_r": -0.260063088,
+            "wins": 141,
+            "losses": 163,
+            "win_rate_pct": 46.382,
+            "profit_factor": 0.998064748,
+            "mean_r": -0.000855471
+          }
+        },
+        "2023": {
+          "primary": {
+            "trades": 335,
+            "net_r": -27.756984626,
+            "wins": 144,
+            "losses": 191,
+            "win_rate_pct": 42.985,
+            "profit_factor": 0.813953318,
+            "mean_r": -0.082856671
+          },
+          "stress": {
+            "trades": 335,
+            "net_r": -34.986951264,
+            "wins": 143,
+            "losses": 192,
+            "win_rate_pct": 42.687,
+            "profit_factor": 0.77195182,
+            "mean_r": -0.10443866
+          }
+        },
+        "2024": {
+          "primary": {
+            "trades": 353,
+            "net_r": 12.789966529,
+            "wins": 161,
+            "losses": 192,
+            "win_rate_pct": 45.609,
+            "profit_factor": 1.088051491,
+            "mean_r": 0.0362322
+          },
+          "stress": {
+            "trades": 353,
+            "net_r": 6.540846829,
+            "wins": 161,
+            "losses": 192,
+            "win_rate_pct": 45.609,
+            "profit_factor": 1.044052863,
+            "mean_r": 0.018529311
+          }
+        },
+        "2025": {
+          "primary": {
+            "trades": 315,
+            "net_r": -7.215942332,
+            "wins": 147,
+            "losses": 168,
+            "win_rate_pct": 46.667,
+            "profit_factor": 0.944776325,
+            "mean_r": -0.022907753
+          },
+          "stress": {
+            "trades": 315,
+            "net_r": -12.978477052,
+            "wins": 146,
+            "losses": 169,
+            "win_rate_pct": 46.349,
+            "profit_factor": 0.902978705,
+            "mean_r": -0.041201514
+          }
+        },
+        "2026": {
+          "primary": {
+            "trades": 282,
+            "net_r": 24.013812247,
+            "wins": 138,
+            "losses": 144,
+            "win_rate_pct": 48.936,
+            "profit_factor": 1.213239771,
+            "mean_r": 0.085155363
+          },
+          "stress": {
+            "trades": 282,
+            "net_r": 17.886668471,
+            "wins": 136,
+            "losses": 146,
+            "win_rate_pct": 48.227,
+            "profit_factor": 1.154700914,
+            "mean_r": 0.063427902
+          }
+        }
+      },
+      "by_symbol": {
+        "BTCUSD": {
+          "primary": {
+            "trades": 861,
+            "net_r": -9.2084363,
+            "wins": 391,
+            "losses": 470,
+            "win_rate_pct": 45.412,
+            "profit_factor": 0.975175056,
+            "mean_r": -0.010695048
+          },
+          "stress": {
+            "trades": 861,
+            "net_r": -29.798073372,
+            "wins": 386,
+            "losses": 475,
+            "win_rate_pct": 44.832,
+            "profit_factor": 0.922015085,
+            "mean_r": -0.03460868
+          }
+        },
+        "DOGUSD": {
+          "primary": {
+            "trades": 371,
+            "net_r": 10.768741517,
+            "wins": 169,
+            "losses": 202,
+            "win_rate_pct": 45.553,
+            "profit_factor": 1.069538888,
+            "mean_r": 0.029026257
+          },
+          "stress": {
+            "trades": 371,
+            "net_r": 5.58779746,
+            "wins": 169,
+            "losses": 202,
+            "win_rate_pct": 45.553,
+            "profit_factor": 1.035448004,
+            "mean_r": 0.015061449
+          }
+        },
+        "SOLUSD": {
+          "primary": {
+            "trades": 431,
+            "net_r": 37.847547955,
+            "wins": 208,
+            "losses": 223,
+            "win_rate_pct": 48.26,
+            "profit_factor": 1.229685313,
+            "mean_r": 0.087813336
+          },
+          "stress": {
+            "trades": 431,
+            "net_r": 32.427698751,
+            "wins": 207,
+            "losses": 224,
+            "win_rate_pct": 48.028,
+            "profit_factor": 1.193533561,
+            "mean_r": 0.07523828
+          }
+        },
+        "XRPUSD": {
+          "primary": {
+            "trades": 389,
+            "net_r": 1.573276471,
+            "wins": 190,
+            "losses": 199,
+            "win_rate_pct": 48.843,
+            "profit_factor": 1.009473443,
+            "mean_r": 0.004044413
+          },
+          "stress": {
+            "trades": 389,
+            "net_r": -4.753962486,
+            "wins": 189,
+            "losses": 200,
+            "win_rate_pct": 48.586,
+            "profit_factor": 0.971915463,
+            "mean_r": -0.012220983
+          }
+        }
+      },
+      "profile_id": "trawma_h1_predeclared_four_asset",
+      "selection": "predeclared",
+      "status": "RESEARCH_ONLY",
+      "production_config_written": false
+    },
+    "trawma_h1_sol_exploratory": {
+      "symbols": [
+        "SOLUSD"
+      ],
+      "signals_received": 578,
+      "executed_trades": 560,
+      "rejected_trades": 18,
+      "rejection_breakdown": {
+        "SYMBOL_COOLDOWN_BLOCKED": 18
+      },
+      "primary": {
+        "trades": 560,
+        "net_r": 63.517256789,
+        "wins": 286,
+        "losses": 274,
+        "win_rate_pct": 51.071,
+        "profit_factor": 1.288951736,
+        "mean_r": 0.113423673
+      },
+      "stress": {
+        "trades": 560,
+        "net_r": 55.974655099,
+        "wins": 285,
+        "losses": 275,
+        "win_rate_pct": 50.893,
+        "profit_factor": 1.250422293,
+        "mean_r": 0.099954741
+      },
+      "source_gross": {
+        "trades": 560,
+        "net_r": 90.381998117,
+        "wins": 293,
+        "losses": 267,
+        "win_rate_pct": 52.321,
+        "profit_factor": 1.436778471,
+        "mean_r": 0.161396425
+      },
+      "by_year": {
+        "2020": {
+          "primary": {
+            "trades": 14,
+            "net_r": 1.759974543,
+            "wins": 7,
+            "losses": 7,
+            "win_rate_pct": 50.0,
+            "profit_factor": 1.328736047,
+            "mean_r": 0.125712467
+          },
+          "stress": {
+            "trades": 14,
+            "net_r": 1.639437956,
+            "wins": 7,
+            "losses": 7,
+            "win_rate_pct": 50.0,
+            "profit_factor": 1.302450308,
+            "mean_r": 0.117102711
+          }
+        },
+        "2021": {
+          "primary": {
+            "trades": 50,
+            "net_r": 3.786121585,
+            "wins": 25,
+            "losses": 25,
+            "win_rate_pct": 50.0,
+            "profit_factor": 1.185881764,
+            "mean_r": 0.075722432
+          },
+          "stress": {
+            "trades": 50,
+            "net_r": 3.375737917,
+            "wins": 25,
+            "losses": 25,
+            "win_rate_pct": 50.0,
+            "profit_factor": 1.164083887,
+            "mean_r": 0.067514758
+          }
+        },
+        "2022": {
+          "primary": {
+            "trades": 106,
+            "net_r": 19.020078355,
+            "wins": 56,
+            "losses": 50,
+            "win_rate_pct": 52.83,
+            "profit_factor": 1.45871944,
+            "mean_r": 0.179434701
+          },
+          "stress": {
+            "trades": 106,
+            "net_r": 17.805355204,
+            "wins": 56,
+            "losses": 50,
+            "win_rate_pct": 52.83,
+            "profit_factor": 1.423595687,
+            "mean_r": 0.167975049
+          }
+        },
+        "2023": {
+          "primary": {
+            "trades": 103,
+            "net_r": 12.649945982,
+            "wins": 51,
+            "losses": 52,
+            "win_rate_pct": 49.515,
+            "profit_factor": 1.349843925,
+            "mean_r": 0.12281501
+          },
+          "stress": {
+            "trades": 103,
+            "net_r": 11.171067924,
+            "wins": 51,
+            "losses": 52,
+            "win_rate_pct": 49.515,
+            "profit_factor": 1.303008246,
+            "mean_r": 0.10845697
+          }
+        },
+        "2024": {
+          "primary": {
+            "trades": 101,
+            "net_r": 3.087409385,
+            "wins": 46,
+            "losses": 55,
+            "win_rate_pct": 45.545,
+            "profit_factor": 1.069874145,
+            "mean_r": 0.03056841
+          },
+          "stress": {
+            "trades": 101,
+            "net_r": 1.744670029,
+            "wins": 46,
+            "losses": 55,
+            "win_rate_pct": 45.545,
+            "profit_factor": 1.038837188,
+            "mean_r": 0.017273961
+          }
+        },
+        "2025": {
+          "primary": {
+            "trades": 95,
+            "net_r": 17.389897223,
+            "wins": 57,
+            "losses": 38,
+            "win_rate_pct": 60.0,
+            "profit_factor": 1.493723947,
+            "mean_r": 0.18305155
+          },
+          "stress": {
+            "trades": 95,
+            "net_r": 15.997102622,
+            "wins": 56,
+            "losses": 39,
+            "win_rate_pct": 58.947,
+            "profit_factor": 1.446931188,
+            "mean_r": 0.168390554
+          }
+        },
+        "2026": {
+          "primary": {
+            "trades": 91,
+            "net_r": 5.823829717,
+            "wins": 44,
+            "losses": 47,
+            "win_rate_pct": 48.352,
+            "profit_factor": 1.157112227,
+            "mean_r": 0.063998129
+          },
+          "stress": {
+            "trades": 91,
+            "net_r": 4.241283447,
+            "wins": 44,
+            "losses": 47,
+            "win_rate_pct": 48.352,
+            "profit_factor": 1.111876634,
+            "mean_r": 0.04660751
+          }
+        }
+      },
+      "by_symbol": {
+        "SOLUSD": {
+          "primary": {
+            "trades": 560,
+            "net_r": 63.517256789,
+            "wins": 286,
+            "losses": 274,
+            "win_rate_pct": 51.071,
+            "profit_factor": 1.288951736,
+            "mean_r": 0.113423673
+          },
+          "stress": {
+            "trades": 560,
+            "net_r": 55.974655099,
+            "wins": 285,
+            "losses": 275,
+            "win_rate_pct": 50.893,
+            "profit_factor": 1.250422293,
+            "mean_r": 0.099954741
+          }
+        }
+      },
+      "profile_id": "trawma_h1_sol_exploratory",
+      "selection": "post_hoc_historical_cell",
+      "status": "RESEARCH_ONLY_EXPLORATORY",
+      "production_config_written": false
+    }
+  },
+  "replay": {
+    "signals_received": 2757,
+    "executed_trades": 2052,
+    "rejected_trades": 705,
+    "rejection_breakdown": {
+      "SYMBOL_COOLDOWN_BLOCKED": 128,
+      "FIREWALL_BLOCKED": 577
+    },
+    "megalord_primary": {
+      "trades": 2052,
+      "net_r": 40.981129642,
+      "wins": 958,
+      "losses": 1094,
+      "win_rate_pct": 46.686,
+      "profit_factor": 1.047839026,
+      "mean_r": 0.019971311
+    },
+    "megalord_stress": {
+      "trades": 2052,
+      "net_r": 3.463460353,
+      "wins": 951,
+      "losses": 1101,
+      "win_rate_pct": 46.345,
+      "profit_factor": 1.003951181,
+      "mean_r": 0.001687846
+    },
+    "megalord_source_gross": {
+      "trades": 2052,
+      "net_r": 175.191979899,
+      "wins": 989,
+      "losses": 1062,
+      "win_rate_pct": 48.197,
+      "profit_factor": 1.222656418,
+      "mean_r": 0.085376209
+    },
+    "by_year": {
+      "2019": {
+        "primary": {
+          "trades": 5,
+          "net_r": -2.695760961,
+          "wins": 2,
+          "losses": 3,
+          "win_rate_pct": 40.0,
+          "profit_factor": 0.028672681,
+          "mean_r": -0.539152192
+        },
+        "stress": {
+          "trades": 5,
+          "net_r": -2.855467127,
+          "wins": 2,
+          "losses": 3,
+          "win_rate_pct": 40.0,
+          "profit_factor": 0.009150729,
+          "mean_r": -0.571093425
+        }
+      },
+      "2020": {
+        "primary": {
+          "trades": 213,
+          "net_r": 27.66697055,
+          "wins": 111,
+          "losses": 102,
+          "win_rate_pct": 52.113,
+          "profit_factor": 1.343673654,
+          "mean_r": 0.129891881
+        },
+        "stress": {
+          "trades": 213,
+          "net_r": 23.5086832,
+          "wins": 110,
+          "losses": 103,
+          "win_rate_pct": 51.643,
+          "profit_factor": 1.284601641,
+          "mean_r": 0.110369405
+        }
+      },
+      "2021": {
+        "primary": {
+          "trades": 245,
+          "net_r": 9.519394815,
+          "wins": 112,
+          "losses": 133,
+          "win_rate_pct": 45.714,
+          "profit_factor": 1.09160739,
+          "mean_r": 0.038854673
+        },
+        "stress": {
+          "trades": 245,
+          "net_r": 6.608220385,
+          "wins": 112,
+          "losses": 133,
+          "win_rate_pct": 45.714,
+          "profit_factor": 1.062690183,
+          "mean_r": 0.026972328
+        }
+      },
+      "2022": {
+        "primary": {
+          "trades": 304,
+          "net_r": 4.65967342,
+          "wins": 143,
+          "losses": 161,
+          "win_rate_pct": 47.039,
+          "profit_factor": 1.035375209,
+          "mean_r": 0.015327873
+        },
+        "stress": {
+          "trades": 304,
+          "net_r": -0.260063088,
+          "wins": 141,
+          "losses": 163,
+          "win_rate_pct": 46.382,
+          "profit_factor": 0.998064748,
+          "mean_r": -0.000855471
+        }
+      },
+      "2023": {
+        "primary": {
+          "trades": 335,
+          "net_r": -27.756984626,
+          "wins": 144,
+          "losses": 191,
+          "win_rate_pct": 42.985,
+          "profit_factor": 0.813953318,
+          "mean_r": -0.082856671
+        },
+        "stress": {
+          "trades": 335,
+          "net_r": -34.986951264,
+          "wins": 143,
+          "losses": 192,
+          "win_rate_pct": 42.687,
+          "profit_factor": 0.77195182,
+          "mean_r": -0.10443866
+        }
+      },
+      "2024": {
+        "primary": {
+          "trades": 353,
+          "net_r": 12.789966529,
+          "wins": 161,
+          "losses": 192,
+          "win_rate_pct": 45.609,
+          "profit_factor": 1.088051491,
+          "mean_r": 0.0362322
+        },
+        "stress": {
+          "trades": 353,
+          "net_r": 6.540846829,
+          "wins": 161,
+          "losses": 192,
+          "win_rate_pct": 45.609,
+          "profit_factor": 1.044052863,
+          "mean_r": 0.018529311
+        }
+      },
+      "2025": {
+        "primary": {
+          "trades": 315,
+          "net_r": -7.215942332,
+          "wins": 147,
+          "losses": 168,
+          "win_rate_pct": 46.667,
+          "profit_factor": 0.944776325,
+          "mean_r": -0.022907753
+        },
+        "stress": {
+          "trades": 315,
+          "net_r": -12.978477052,
+          "wins": 146,
+          "losses": 169,
+          "win_rate_pct": 46.349,
+          "profit_factor": 0.902978705,
+          "mean_r": -0.041201514
+        }
+      },
+      "2026": {
+        "primary": {
+          "trades": 282,
+          "net_r": 24.013812247,
+          "wins": 138,
+          "losses": 144,
+          "win_rate_pct": 48.936,
+          "profit_factor": 1.213239771,
+          "mean_r": 0.085155363
+        },
+        "stress": {
+          "trades": 282,
+          "net_r": 17.886668471,
+          "wins": 136,
+          "losses": 146,
+          "win_rate_pct": 48.227,
+          "profit_factor": 1.154700914,
+          "mean_r": 0.063427902
+        }
+      }
+    },
+    "by_symbol": {
+      "BTCUSD": {
+        "primary": {
+          "trades": 861,
+          "net_r": -9.2084363,
+          "wins": 391,
+          "losses": 470,
+          "win_rate_pct": 45.412,
+          "profit_factor": 0.975175056,
+          "mean_r": -0.010695048
+        },
+        "stress": {
+          "trades": 861,
+          "net_r": -29.798073372,
+          "wins": 386,
+          "losses": 475,
+          "win_rate_pct": 44.832,
+          "profit_factor": 0.922015085,
+          "mean_r": -0.03460868
+        }
+      },
+      "DOGUSD": {
+        "primary": {
+          "trades": 371,
+          "net_r": 10.768741517,
+          "wins": 169,
+          "losses": 202,
+          "win_rate_pct": 45.553,
+          "profit_factor": 1.069538888,
+          "mean_r": 0.029026257
+        },
+        "stress": {
+          "trades": 371,
+          "net_r": 5.58779746,
+          "wins": 169,
+          "losses": 202,
+          "win_rate_pct": 45.553,
+          "profit_factor": 1.035448004,
+          "mean_r": 0.015061449
+        }
+      },
+      "SOLUSD": {
+        "primary": {
+          "trades": 431,
+          "net_r": 37.847547955,
+          "wins": 208,
+          "losses": 223,
+          "win_rate_pct": 48.26,
+          "profit_factor": 1.229685313,
+          "mean_r": 0.087813336
+        },
+        "stress": {
+          "trades": 431,
+          "net_r": 32.427698751,
+          "wins": 207,
+          "losses": 224,
+          "win_rate_pct": 48.028,
+          "profit_factor": 1.193533561,
+          "mean_r": 0.07523828
+        }
+      },
+      "XRPUSD": {
+        "primary": {
+          "trades": 389,
+          "net_r": 1.573276471,
+          "wins": 190,
+          "losses": 199,
+          "win_rate_pct": 48.843,
+          "profit_factor": 1.009473443,
+          "mean_r": 0.004044413
+        },
+        "stress": {
+          "trades": 389,
+          "net_r": -4.753962486,
+          "wins": 189,
+          "losses": 200,
+          "win_rate_pct": 48.586,
+          "profit_factor": 0.971915463,
+          "mean_r": -0.012220983
+        }
+      }
+    }
+  },
+  "decision": {
+    "positive_historical_allocation_candidate": true,
+    "strongest_historical_profile": "trawma_h1_sol_exploratory",
+    "strongest_profile_is_post_hoc_selected": true,
+    "broker_profitability_proven": false,
+    "promotion_allowed": false,
+    "reason": "Megalord's current allocator leaves positive modeled primary/stress R in the isolated research profiles, but native outcomes were supplied by a frozen source ledger; SOL is post-hoc selected and neither profile is a broker-fill replay."
+  }
+}

@@ -10,11 +10,25 @@ import argparse
 import gzip
 import json
 import math
+import os
 import time
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
+
+# Research reports and one-off audits are not part of the running strategy.
+# Freeze only research modules loaded by the prospective producer/portfolio
+# workers; otherwise editing an unrelated report stops every source worker.
+RUNTIME_RESEARCH_MODULES = {
+    "broker_clock.py",
+    "decision_evidence.py",
+    "forward_capture.py",
+    "forward_portfolio.py",
+    "forward_sources.py",
+    "forward_stream.py",
+    "quote_replay.py",
+}
 
 
 def utcnow():
@@ -70,7 +84,11 @@ def source_paths(loader):
 
 def freeze_sources(out):
     """Freeze source and policy, never credentials, terminal or account state."""
-    sources = list((ROOT/'megalord').rglob('*.py'))
+    sources = []
+    for path in (ROOT/'megalord').rglob('*.py'):
+        if path.is_relative_to(ROOT/'megalord/research') and path.name not in RUNTIME_RESEARCH_MODULES:
+            continue
+        sources.append(path)
     sources.extend((ROOT/'megalord').rglob('*.cjs'))
     for project, package in [('TrawmaProject', 'pragma'), ('PragmaProject', 'pragma'),
                              ('StigmaProject', 'stigma')]:
@@ -83,6 +101,12 @@ def freeze_sources(out):
     clt = Path('C:/Users/piard/.gemini/antigravity/scratch/swing-bos-core')
     sources.extend((clt/'server').rglob('*.ts'))
     sources.extend((clt/'src').rglob('*.ts'))
+    profile_path = os.environ.get('MEGALORD_RESEARCH_PROFILE')
+    if profile_path:
+        profile_file = Path(profile_path).expanduser().resolve()
+        if not profile_file.exists():
+            raise FileNotFoundError(f'Megalord research profile not found: {profile_file}')
+        sources.append(profile_file)
     manifest = {}
     for index, path in enumerate(sorted(set(sources))):
         data = path.read_bytes()
@@ -131,7 +155,7 @@ def main():
     # order_send, symbol_select, notifier or producer restart exists here.
     import MetaTrader5 as mt5
     from megalord.adapters.stream_loader import ProjectStreamLoader
-    from megalord.research.broker_clock import observed_offset_seconds
+    from megalord.research.broker_clock import observed_server_offset_seconds
     started = utcnow()
     out = ROOT/'audit/forward'/started.strftime('%Y%m%dT%H%M%S_%fZ')
     out.mkdir(parents=True, exist_ok=False)
@@ -145,6 +169,8 @@ def main():
         missing_costs='Unknown; no zero-cost substitution and no net performance claim.',
         baseline='Existing policy; four active engines, two disabled; no optimization.',
         limitation='Native producer availability and upstream causality must be audited; this recorder does not create missing signals.')
+    if os.environ.get('MEGALORD_RESEARCH_PROFILE'):
+        protocol['research_profile'] = str(Path(os.environ['MEGALORD_RESEARCH_PROFILE']).expanduser().resolve())
     (out/'protocol.json').write_text(json.dumps(protocol, indent=2), encoding='utf-8')
     print(str(out), flush=True)
     loader = ProjectStreamLoader()
@@ -154,9 +180,21 @@ def main():
             paths[engine+'_forward_intents']=args.source_home/engine/'intents.jsonl'
             paths[engine+'_heartbeat']=args.source_home/engine/'heartbeat.json'
     seen, previous, cursors = set(), {}, {}
-    if not mt5.initialize(): raise RuntimeError('Existing MT5 terminal unavailable')
+    cfg=json.loads((ROOT/'config/megalord_config.json').read_text(encoding='utf-8'))
+    mt5_cfg=cfg.get('mt5_execution',{})
+    if not mt5_cfg.get('terminal_path') or not mt5.initialize(path=mt5_cfg['terminal_path']):
+        raise RuntimeError('Configured MT5 terminal unavailable')
     account = mt5.account_info()
+    if (account is None or int(account.login)!=int(cfg.get('target_account') or 0) or
+            str(account.server)!=str(mt5_cfg.get('server') or '') or
+            int(account.trade_mode)!=int(mt5.ACCOUNT_TRADE_MODE_DEMO)):
+        mt5.shutdown()
+        raise RuntimeError('Configured demo login/server/type mismatch')
     pinned = (account.login, account.server) if account else None
+    def forbid_orders(*args, **kwargs):
+        raise RuntimeError('Prospective capture worker forbids orders/account changes')
+    for method in ('order_send','order_send_async','order_check','login','symbol_select'):
+        if hasattr(mt5,method):setattr(mt5,method,forbid_orders)
     symbols = ['EURUSD', 'GBPUSD', 'AUDUSD', 'USDJPY', 'CADCHF', 'NAS100',
                'BTCUSD', 'ETHUSD', 'SOLUSD', 'XRPUSD', 'LTCUSD', 'DOGUSD', 'BTCEUR', 'ETHEUR', 'XAUUSD']
     try:
@@ -173,7 +211,8 @@ def main():
                 current = mt5.account_info()
                 if current is None or (current.login, current.server) != pinned:
                     raise ValueError('Attached terminal account changed; capture stopped')
-                offset = observed_offset_seconds(mt5, now=now)
+                offset = observed_server_offset_seconds(mt5,symbols=symbols,
+                    now=now,max_age_seconds=120)
                 status['broker_server'] = current.server
                 status['reported_epoch_offset_seconds'] = offset
                 tick_batches = []
@@ -265,7 +304,7 @@ def main():
             (out/'status.json').write_text(json.dumps(status, indent=2), encoding='utf-8')
             print(json.dumps(dict(at=now.isoformat(), recording=status['recording'],
                 errors=len(status['errors']), seen=len(seen))), flush=True)
-            if args.once or not status['recording']: break
+            if args.once: break
             time.sleep(args.interval)
     finally:
         mt5.shutdown()

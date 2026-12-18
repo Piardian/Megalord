@@ -1,0 +1,4750 @@
+{
+  "schema_version": 1,
+  "run_status": "COMPLETE",
+  "active_case": null,
+  "generated_utc": "2026-12-04T01:46:28.825753+00:00",
+  "scope": "STIGMA_M15_INDEX_CAUSAL_OHLC_REPLAY_AFTER_METAQUOTES_DST_CORRECTION",
+  "strategy_engine": "Stigma backtest_engine.backtest / canonical bounded closed-bar decision path",
+  "history_bars_requested_per_symbol": 10000,
+  "timezone": "MetaQuotes-Demo hourly history converted with Europe/Athens server calendar; fresh UTC+2 heartbeat confirmed at retrieval",
+  "cost_source": "reports/whitelist.json cost_parameters; tested at 1.0x, 1.5x, 2.0x",
+  "risk_settings": {
+    "initial_capital": 10000,
+    "risk_per_trade_pct": 0.01,
+    "max_position_size": 1.0
+  },
+  "orders_sent": 0,
+  "source_hashes": {
+    "whitelist_sha256": "ad43fb45e5cbdfcd8ad36a1757421043f38ac4a77af2298cbeec7dc7263ed7f0",
+    "mt5_data_sha256": "6ed60719ec1653e37ba09cacb55888e6993f7ddbe8a5387600fd7906ef9a46ad",
+    "clock_alignment_sha256": "e8d5f2a34228b735afc2fe9531abe87074062be9bf6243cf6bfdfa3824ab4552",
+    "backtest_engine_sha256": "d2de64b4362b421e4370aa8c24535366c13309b6f6dd1e051486dd15833c5a9c",
+    "decision_sha256": "cf56eec090e19cd81ff399f6a2d31e8ffe14a4a59d25236464a156292173b9e4"
+  },
+  "limitations": [
+    "MetaQuotes-Demo provides historical OHLC but the index CFDs have trade_mode disabled; this is not an executable broker-fill test.",
+    "Costs are the project's fixed whitelist inputs, not observed commission, swap, or slippage fills.",
+    "The chronological splits are retrospective diagnostics on data already observed by the running project, not an untouched holdout.",
+    "NAS100 Autonomous and Begonya_Macro rows are separate arms; do not sum both as independent trades because the live tracker keys by symbol and strategy_mode.",
+    "UK100 history is stale if its newest bar is older than 36 hours and is excluded from current-feed conclusions."
+  ],
+  "data_by_symbol": {
+    "NAS100": {
+      "bars": 10000,
+      "first_utc": "2026-07-02T18:30:00+00:00",
+      "last_utc": "2026-12-04T01:00:00+00:00",
+      "age_minutes_at_fetch": 20.96,
+      "stale_over_36h": false,
+      "reported_epoch_offset_seconds_now": 7200,
+      "historical_offsets_seconds": [
+        7200,
+        10800
+      ],
+      "server": "MetaQuotes-Demo",
+      "ohlc_sha256": "2dd799e4ac4a581c5b98a525cc07dcc488ebca8d566810c01e69ce54cd77e89c"
+    },
+    "SP500": {
+      "bars": 10000,
+      "first_utc": "2026-07-02T18:45:00+00:00",
+      "last_utc": "2026-12-04T01:15:00+00:00",
+      "age_minutes_at_fetch": 5.96,
+      "stale_over_36h": false,
+      "reported_epoch_offset_seconds_now": 7200,
+      "historical_offsets_seconds": [
+        7200,
+        10800
+      ],
+      "server": "MetaQuotes-Demo",
+      "ohlc_sha256": "200353ec454a35bd55128014363fdbf433caff3416373aba4fa8714eca45cb8e"
+    },
+    "US30": {
+      "bars": 10000,
+      "first_utc": "2026-07-02T18:45:00+00:00",
+      "last_utc": "2026-12-04T01:15:00+00:00",
+      "age_minutes_at_fetch": 5.96,
+      "stale_over_36h": false,
+      "reported_epoch_offset_seconds_now": 7200,
+      "historical_offsets_seconds": [
+        7200,
+        10800
+      ],
+      "server": "MetaQuotes-Demo",
+      "ohlc_sha256": "b12847c10e56036562d4fd866638fa35063fa64c254c0692fa5b86b4bd2ca45c"
+    },
+    "DAX40": {
+      "bars": 10000,
+      "first_utc": "2026-06-26T12:00:00+00:00",
+      "last_utc": "2026-12-04T01:15:00+00:00",
+      "age_minutes_at_fetch": 5.96,
+      "stale_over_36h": false,
+      "reported_epoch_offset_seconds_now": 7200,
+      "historical_offsets_seconds": [
+        7200,
+        10800
+      ],
+      "server": "MetaQuotes-Demo",
+      "ohlc_sha256": "dd63133fe0d5609e196e34c128ea2d2bbfba1f1e451eee216f0742279b3eb445"
+    },
+    "UK100": {
+      "bars": 10000,
+      "first_utc": "2022-08-30T05:30:00+00:00",
+      "last_utc": "2026-05-15T11:00:00+00:00",
+      "age_minutes_at_fetch": 291740.96,
+      "stale_over_36h": true,
+      "reported_epoch_offset_seconds_now": 7200,
+      "historical_offsets_seconds": [
+        7200,
+        10800
+      ],
+      "server": "MetaQuotes-Demo",
+      "ohlc_sha256": "58df56a7ae958fb4cf216a19f493f3ce61e3a32bc0e6a23f3e591323527ee34c"
+    }
+  },
+  "cases": [
+    {
+      "identifier": "NAS100_M15_OU_ONLY_Autonomous",
+      "symbol": "NAS100",
+      "source": "MT5",
+      "strategy_mode": "OU_ONLY",
+      "macro_mode": "Autonomous",
+      "macro_bias_input": 0,
+      "cost_parameters": {
+        "spread": 2.0,
+        "commission": 1.0,
+        "slippage": 1.0
+      },
+      "cost_runs": {
+        "1.0": {
+          "trades": 32,
+          "net_r": 6.108344,
+          "profit_factor_r": 1.592497,
+          "wins": 17,
+          "losses": 15,
+          "win_rate": 0.53125,
+          "max_drawdown_r": 3.506201,
+          "avg_r": 0.190886,
+          "funnel": {
+            "bars_evaluated": 9652,
+            "veto_session_hours": 3786,
+            "veto_random_walk": 261,
+            "regime_ou_mr_bars": 6484,
+            "regime_kalman_mom_bars": 2050,
+            "passed_ou_halflife": 5813,
+            "passed_yz_vol": 2050,
+            "passed_zscore_setup": 34,
+            "passed_turn_and_candle": 34,
+            "rejected_high_cost_to_sl": 0,
+            "rejected_low_rr": 0,
+            "trades_opened": 32
+          },
+          "first_trade": "2026-07-13 14:00:00+00:00",
+          "last_trade": "2026-11-20 15:45:00+00:00",
+          "trades_detail": [
+            {
+              "entry_time": "2026-07-13 14:00:00+00:00",
+              "exit_time": "2026-07-13 14:15:00+00:00",
+              "side": "LONG",
+              "net_r": -1.051881,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-14 13:00:00+00:00",
+              "exit_time": "2026-07-14 14:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.531531,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-22 14:15:00+00:00",
+              "exit_time": "2026-07-22 15:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.046425,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-24 14:15:00+00:00",
+              "exit_time": "2026-07-24 14:15:00+00:00",
+              "side": "LONG",
+              "net_r": -1.038632,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-28 14:30:00+00:00",
+              "exit_time": "2026-07-28 15:15:00+00:00",
+              "side": "LONG",
+              "net_r": 1.547322,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-29 19:15:00+00:00",
+              "exit_time": "2026-07-29 19:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.554008,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-31 14:30:00+00:00",
+              "exit_time": "2026-07-31 15:45:00+00:00",
+              "side": "LONG",
+              "net_r": 0.142032,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-06 14:30:00+00:00",
+              "exit_time": "2026-08-06 18:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.673866,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-11 14:00:00+00:00",
+              "exit_time": "2026-08-11 15:15:00+00:00",
+              "side": "LONG",
+              "net_r": -0.497402,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-19 13:45:00+00:00",
+              "exit_time": "2026-08-19 13:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.527245,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-08-19 14:30:00+00:00",
+              "exit_time": "2026-08-19 17:15:00+00:00",
+              "side": "LONG",
+              "net_r": 0.77782,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-21 14:45:00+00:00",
+              "exit_time": "2026-08-21 15:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.527124,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-08-24 14:30:00+00:00",
+              "exit_time": "2026-08-24 15:45:00+00:00",
+              "side": "LONG",
+              "net_r": 1.532478,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-03 06:00:00+00:00",
+              "exit_time": "2026-09-03 07:15:00+00:00",
+              "side": "LONG",
+              "net_r": 0.216183,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-09-04 13:45:00+00:00",
+              "exit_time": "2026-09-04 14:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.061256,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-14 14:30:00+00:00",
+              "exit_time": "2026-09-14 15:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.049739,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-25 13:45:00+00:00",
+              "exit_time": "2026-09-25 14:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.063361,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-28 15:15:00+00:00",
+              "exit_time": "2026-09-28 16:15:00+00:00",
+              "side": "LONG",
+              "net_r": 1.5386,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-30 14:15:00+00:00",
+              "exit_time": "2026-09-30 15:45:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.505243,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-01 09:00:00+00:00",
+              "exit_time": "2026-10-01 12:45:00+00:00",
+              "side": "LONG",
+              "net_r": -0.300408,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-01 18:00:00+00:00",
+              "exit_time": "2026-10-01 22:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.013301,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-05 14:00:00+00:00",
+              "exit_time": "2026-10-05 14:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.051493,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-10-13 14:30:00+00:00",
+              "exit_time": "2026-10-13 16:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.515758,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-10-14 06:15:00+00:00",
+              "exit_time": "2026-10-14 07:30:00+00:00",
+              "side": "LONG",
+              "net_r": 0.100334,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-20 15:15:00+00:00",
+              "exit_time": "2026-10-20 16:30:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.106106,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-21 19:30:00+00:00",
+              "exit_time": "2026-10-21 20:45:00+00:00",
+              "side": "LONG",
+              "net_r": -0.238322,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-22 15:00:00+00:00",
+              "exit_time": "2026-10-22 16:15:00+00:00",
+              "side": "LONG",
+              "net_r": 0.274372,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-23 15:15:00+00:00",
+              "exit_time": "2026-10-23 16:30:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.255841,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-12 16:30:00+00:00",
+              "exit_time": "2026-11-12 20:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.017388,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-17 12:15:00+00:00",
+              "exit_time": "2026-11-17 13:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.389814,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-18 15:00:00+00:00",
+              "exit_time": "2026-11-18 15:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.030091,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-11-20 15:15:00+00:00",
+              "exit_time": "2026-11-20 15:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.551968,
+              "exit_reason": "tp2"
+            }
+          ]
+        },
+        "1.5": {
+          "trades": 32,
+          "net_r": 5.41093,
+          "profit_factor_r": 1.508062,
+          "wins": 17,
+          "losses": 15,
+          "win_rate": 0.53125,
+          "max_drawdown_r": 3.691934,
+          "avg_r": 0.169092,
+          "funnel": {
+            "bars_evaluated": 9652,
+            "veto_session_hours": 3786,
+            "veto_random_walk": 261,
+            "regime_ou_mr_bars": 6484,
+            "regime_kalman_mom_bars": 2050,
+            "passed_ou_halflife": 5813,
+            "passed_yz_vol": 2050,
+            "passed_zscore_setup": 34,
+            "passed_turn_and_candle": 34,
+            "rejected_high_cost_to_sl": 0,
+            "rejected_low_rr": 0,
+            "trades_opened": 32
+          },
+          "first_trade": "2026-07-13 14:00:00+00:00",
+          "last_trade": "2026-11-20 15:45:00+00:00",
+          "trades_detail": [
+            {
+              "entry_time": "2026-07-13 14:00:00+00:00",
+              "exit_time": "2026-07-13 14:15:00+00:00",
+              "side": "LONG",
+              "net_r": -1.077821,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-14 13:00:00+00:00",
+              "exit_time": "2026-07-14 14:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.509797,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-22 14:15:00+00:00",
+              "exit_time": "2026-07-22 15:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.069638,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-24 14:15:00+00:00",
+              "exit_time": "2026-07-24 14:15:00+00:00",
+              "side": "LONG",
+              "net_r": -1.057949,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-28 14:30:00+00:00",
+              "exit_time": "2026-07-28 15:15:00+00:00",
+              "side": "LONG",
+              "net_r": 1.533483,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-29 19:15:00+00:00",
+              "exit_time": "2026-07-29 19:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.543512,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-31 14:30:00+00:00",
+              "exit_time": "2026-07-31 15:45:00+00:00",
+              "side": "LONG",
+              "net_r": 0.128758,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-06 14:30:00+00:00",
+              "exit_time": "2026-08-06 18:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.656821,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-11 14:00:00+00:00",
+              "exit_time": "2026-08-11 15:15:00+00:00",
+              "side": "LONG",
+              "net_r": -0.527097,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-19 13:45:00+00:00",
+              "exit_time": "2026-08-19 13:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.503367,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-08-19 14:30:00+00:00",
+              "exit_time": "2026-08-19 17:15:00+00:00",
+              "side": "LONG",
+              "net_r": 0.76123,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-21 14:45:00+00:00",
+              "exit_time": "2026-08-21 15:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.503187,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-08-24 14:30:00+00:00",
+              "exit_time": "2026-08-24 15:45:00+00:00",
+              "side": "LONG",
+              "net_r": 1.511218,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-03 06:00:00+00:00",
+              "exit_time": "2026-09-03 07:15:00+00:00",
+              "side": "LONG",
+              "net_r": 0.175005,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-09-04 13:45:00+00:00",
+              "exit_time": "2026-09-04 14:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.091884,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-14 14:30:00+00:00",
+              "exit_time": "2026-09-14 15:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.074608,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-25 13:45:00+00:00",
+              "exit_time": "2026-09-25 14:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.095042,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-28 15:15:00+00:00",
+              "exit_time": "2026-09-28 16:15:00+00:00",
+              "side": "LONG",
+              "net_r": 1.5204,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-30 14:15:00+00:00",
+              "exit_time": "2026-09-30 15:45:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.524309,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-01 09:00:00+00:00",
+              "exit_time": "2026-10-01 12:45:00+00:00",
+              "side": "LONG",
+              "net_r": -0.320302,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-01 18:00:00+00:00",
+              "exit_time": "2026-10-01 22:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.028949,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-05 14:00:00+00:00",
+              "exit_time": "2026-10-05 14:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.07724,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-10-13 14:30:00+00:00",
+              "exit_time": "2026-10-13 16:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.486137,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-10-14 06:15:00+00:00",
+              "exit_time": "2026-10-14 07:30:00+00:00",
+              "side": "LONG",
+              "net_r": 0.055741,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-20 15:15:00+00:00",
+              "exit_time": "2026-10-20 16:30:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.119453,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-21 19:30:00+00:00",
+              "exit_time": "2026-10-21 20:45:00+00:00",
+              "side": "LONG",
+              "net_r": -0.265559,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-22 15:00:00+00:00",
+              "exit_time": "2026-10-22 16:15:00+00:00",
+              "side": "LONG",
+              "net_r": 0.254271,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-23 15:15:00+00:00",
+              "exit_time": "2026-10-23 16:30:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.27515,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-12 16:30:00+00:00",
+              "exit_time": "2026-11-12 20:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.007463,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-17 12:15:00+00:00",
+              "exit_time": "2026-11-17 13:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.370225,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-18 15:00:00+00:00",
+              "exit_time": "2026-11-18 15:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.045137,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-11-20 15:15:00+00:00",
+              "exit_time": "2026-11-20 15:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.540452,
+              "exit_reason": "tp2"
+            }
+          ]
+        },
+        "2.0": {
+          "trades": 32,
+          "net_r": 4.713517,
+          "profit_factor_r": 1.428861,
+          "wins": 17,
+          "losses": 15,
+          "win_rate": 0.53125,
+          "max_drawdown_r": 3.895886,
+          "avg_r": 0.147297,
+          "funnel": {
+            "bars_evaluated": 9652,
+            "veto_session_hours": 3786,
+            "veto_random_walk": 261,
+            "regime_ou_mr_bars": 6484,
+            "regime_kalman_mom_bars": 2050,
+            "passed_ou_halflife": 5813,
+            "passed_yz_vol": 2050,
+            "passed_zscore_setup": 34,
+            "passed_turn_and_candle": 34,
+            "rejected_high_cost_to_sl": 0,
+            "rejected_low_rr": 0,
+            "trades_opened": 32
+          },
+          "first_trade": "2026-07-13 14:00:00+00:00",
+          "last_trade": "2026-11-20 15:45:00+00:00",
+          "trades_detail": [
+            {
+              "entry_time": "2026-07-13 14:00:00+00:00",
+              "exit_time": "2026-07-13 14:15:00+00:00",
+              "side": "LONG",
+              "net_r": -1.103761,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-14 13:00:00+00:00",
+              "exit_time": "2026-07-14 14:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.488062,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-22 14:15:00+00:00",
+              "exit_time": "2026-07-22 15:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.092851,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-24 14:15:00+00:00",
+              "exit_time": "2026-07-24 14:15:00+00:00",
+              "side": "LONG",
+              "net_r": -1.077265,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-28 14:30:00+00:00",
+              "exit_time": "2026-07-28 15:15:00+00:00",
+              "side": "LONG",
+              "net_r": 1.519644,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-29 19:15:00+00:00",
+              "exit_time": "2026-07-29 19:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.533016,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-31 14:30:00+00:00",
+              "exit_time": "2026-07-31 15:45:00+00:00",
+              "side": "LONG",
+              "net_r": 0.115484,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-06 14:30:00+00:00",
+              "exit_time": "2026-08-06 18:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.639775,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-11 14:00:00+00:00",
+              "exit_time": "2026-08-11 15:15:00+00:00",
+              "side": "LONG",
+              "net_r": -0.556793,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-19 13:45:00+00:00",
+              "exit_time": "2026-08-19 13:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.479489,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-08-19 14:30:00+00:00",
+              "exit_time": "2026-08-19 17:15:00+00:00",
+              "side": "LONG",
+              "net_r": 0.744639,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-21 14:45:00+00:00",
+              "exit_time": "2026-08-21 15:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.479249,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-08-24 14:30:00+00:00",
+              "exit_time": "2026-08-24 15:45:00+00:00",
+              "side": "LONG",
+              "net_r": 1.489957,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-03 06:00:00+00:00",
+              "exit_time": "2026-09-03 07:15:00+00:00",
+              "side": "LONG",
+              "net_r": 0.133827,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-09-04 13:45:00+00:00",
+              "exit_time": "2026-09-04 14:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.122511,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-14 14:30:00+00:00",
+              "exit_time": "2026-09-14 15:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.099478,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-25 13:45:00+00:00",
+              "exit_time": "2026-09-25 14:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.126723,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-28 15:15:00+00:00",
+              "exit_time": "2026-09-28 16:15:00+00:00",
+              "side": "LONG",
+              "net_r": 1.5022,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-30 14:15:00+00:00",
+              "exit_time": "2026-09-30 15:45:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.543375,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-01 09:00:00+00:00",
+              "exit_time": "2026-10-01 12:45:00+00:00",
+              "side": "LONG",
+              "net_r": -0.340197,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-01 18:00:00+00:00",
+              "exit_time": "2026-10-01 22:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.044597,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-05 14:00:00+00:00",
+              "exit_time": "2026-10-05 14:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.102987,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-10-13 14:30:00+00:00",
+              "exit_time": "2026-10-13 16:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.456517,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-10-14 06:15:00+00:00",
+              "exit_time": "2026-10-14 07:30:00+00:00",
+              "side": "LONG",
+              "net_r": 0.011148,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-20 15:15:00+00:00",
+              "exit_time": "2026-10-20 16:30:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.132799,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-21 19:30:00+00:00",
+              "exit_time": "2026-10-21 20:45:00+00:00",
+              "side": "LONG",
+              "net_r": -0.292796,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-22 15:00:00+00:00",
+              "exit_time": "2026-10-22 16:15:00+00:00",
+              "side": "LONG",
+              "net_r": 0.234171,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-23 15:15:00+00:00",
+              "exit_time": "2026-10-23 16:30:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.294458,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-12 16:30:00+00:00",
+              "exit_time": "2026-11-12 20:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.997539,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-17 12:15:00+00:00",
+              "exit_time": "2026-11-17 13:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.350637,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-18 15:00:00+00:00",
+              "exit_time": "2026-11-18 15:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.060182,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-11-20 15:15:00+00:00",
+              "exit_time": "2026-11-20 15:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.528936,
+              "exit_reason": "tp2"
+            }
+          ]
+        }
+      },
+      "chronological_splits_at_base_cost": {
+        "train": {
+          "bars": 6000,
+          "first_utc": "2026-07-02T18:30:00+00:00",
+          "last_utc": "2026-10-04T22:15:00+00:00",
+          "cost_1x": {
+            "trades": 21,
+            "net_r": 4.940563,
+            "profit_factor_r": 1.647718,
+            "wins": 11,
+            "losses": 10,
+            "win_rate": 0.52381,
+            "max_drawdown_r": 3.174356,
+            "avg_r": 0.235265,
+            "funnel": {
+              "bars_evaluated": 5722,
+              "veto_session_hours": 2247,
+              "veto_random_walk": 103,
+              "regime_ou_mr_bars": 4117,
+              "regime_kalman_mom_bars": 990,
+              "passed_ou_halflife": 3692,
+              "passed_yz_vol": 990,
+              "passed_zscore_setup": 23,
+              "passed_turn_and_candle": 23,
+              "rejected_high_cost_to_sl": 0,
+              "rejected_low_rr": 0,
+              "trades_opened": 21
+            },
+            "first_trade": "2026-07-13 14:00:00+00:00",
+            "last_trade": "2026-10-01 22:00:00+00:00",
+            "trades_detail": [
+              {
+                "entry_time": "2026-07-13 14:00:00+00:00",
+                "exit_time": "2026-07-13 14:15:00+00:00",
+                "side": "LONG",
+                "net_r": -1.051881,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-07-14 13:00:00+00:00",
+                "exit_time": "2026-07-14 14:15:00+00:00",
+                "side": "SHORT",
+                "net_r": 1.531531,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-07-22 14:15:00+00:00",
+                "exit_time": "2026-07-22 15:15:00+00:00",
+                "side": "SHORT",
+                "net_r": -1.046425,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-07-24 14:15:00+00:00",
+                "exit_time": "2026-07-24 14:15:00+00:00",
+                "side": "LONG",
+                "net_r": -1.038632,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-07-28 14:30:00+00:00",
+                "exit_time": "2026-07-28 15:15:00+00:00",
+                "side": "LONG",
+                "net_r": 1.547322,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-07-29 19:15:00+00:00",
+                "exit_time": "2026-07-29 19:30:00+00:00",
+                "side": "SHORT",
+                "net_r": 1.554008,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-07-31 14:30:00+00:00",
+                "exit_time": "2026-07-31 15:45:00+00:00",
+                "side": "LONG",
+                "net_r": 0.142032,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-08-06 14:30:00+00:00",
+                "exit_time": "2026-08-06 18:15:00+00:00",
+                "side": "SHORT",
+                "net_r": 0.673866,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-08-11 14:00:00+00:00",
+                "exit_time": "2026-08-11 15:15:00+00:00",
+                "side": "LONG",
+                "net_r": -0.497402,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-08-19 13:45:00+00:00",
+                "exit_time": "2026-08-19 13:45:00+00:00",
+                "side": "SHORT",
+                "net_r": 1.527245,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-08-19 14:30:00+00:00",
+                "exit_time": "2026-08-19 17:15:00+00:00",
+                "side": "LONG",
+                "net_r": 0.77782,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-08-21 14:45:00+00:00",
+                "exit_time": "2026-08-21 15:30:00+00:00",
+                "side": "LONG",
+                "net_r": 1.527124,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-08-24 14:30:00+00:00",
+                "exit_time": "2026-08-24 15:45:00+00:00",
+                "side": "LONG",
+                "net_r": 1.532478,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-09-03 06:00:00+00:00",
+                "exit_time": "2026-09-03 07:15:00+00:00",
+                "side": "LONG",
+                "net_r": 0.216183,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-09-04 13:45:00+00:00",
+                "exit_time": "2026-09-04 14:30:00+00:00",
+                "side": "LONG",
+                "net_r": -1.061256,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-09-14 14:30:00+00:00",
+                "exit_time": "2026-09-14 15:15:00+00:00",
+                "side": "SHORT",
+                "net_r": -1.049739,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-09-25 13:45:00+00:00",
+                "exit_time": "2026-09-25 14:00:00+00:00",
+                "side": "LONG",
+                "net_r": -1.063361,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-09-28 15:15:00+00:00",
+                "exit_time": "2026-09-28 16:15:00+00:00",
+                "side": "LONG",
+                "net_r": 1.5386,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-09-30 14:15:00+00:00",
+                "exit_time": "2026-09-30 15:45:00+00:00",
+                "side": "SHORT",
+                "net_r": -0.505243,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-10-01 09:00:00+00:00",
+                "exit_time": "2026-10-01 12:45:00+00:00",
+                "side": "LONG",
+                "net_r": -0.300408,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-10-01 18:00:00+00:00",
+                "exit_time": "2026-10-01 22:00:00+00:00",
+                "side": "SHORT",
+                "net_r": -0.013301,
+                "exit_reason": "time_stop"
+              }
+            ]
+          }
+        },
+        "validation": {
+          "bars": 2000,
+          "first_utc": "2026-10-04T22:30:00+00:00",
+          "last_utc": "2026-11-03T19:15:00+00:00",
+          "cost_1x": {
+            "trades": 6,
+            "net_r": 0.290195,
+            "profit_factor_r": 1.483442,
+            "wins": 3,
+            "losses": 3,
+            "win_rate": 0.5,
+            "max_drawdown_r": 0.344428,
+            "avg_r": 0.048366,
+            "funnel": {
+              "bars_evaluated": 1812,
+              "veto_session_hours": 699,
+              "veto_random_walk": 87,
+              "regime_ou_mr_bars": 1157,
+              "regime_kalman_mom_bars": 381,
+              "passed_ou_halflife": 1084,
+              "passed_yz_vol": 381,
+              "passed_zscore_setup": 6,
+              "passed_turn_and_candle": 6,
+              "rejected_high_cost_to_sl": 0,
+              "rejected_low_rr": 0,
+              "trades_opened": 6
+            },
+            "first_trade": "2026-10-13 14:30:00+00:00",
+            "last_trade": "2026-10-23 16:30:00+00:00",
+            "trades_detail": [
+              {
+                "entry_time": "2026-10-13 14:30:00+00:00",
+                "exit_time": "2026-10-13 16:15:00+00:00",
+                "side": "SHORT",
+                "net_r": 0.515758,
+                "exit_reason": "breakeven_stop"
+              },
+              {
+                "entry_time": "2026-10-14 06:15:00+00:00",
+                "exit_time": "2026-10-14 07:30:00+00:00",
+                "side": "LONG",
+                "net_r": 0.100334,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-10-20 15:15:00+00:00",
+                "exit_time": "2026-10-20 16:30:00+00:00",
+                "side": "SHORT",
+                "net_r": -0.106106,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-10-21 19:30:00+00:00",
+                "exit_time": "2026-10-21 20:45:00+00:00",
+                "side": "LONG",
+                "net_r": -0.238322,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-10-22 15:00:00+00:00",
+                "exit_time": "2026-10-22 16:15:00+00:00",
+                "side": "LONG",
+                "net_r": 0.274372,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-10-23 15:15:00+00:00",
+                "exit_time": "2026-10-23 16:30:00+00:00",
+                "side": "SHORT",
+                "net_r": -0.255841,
+                "exit_reason": "time_stop"
+              }
+            ]
+          }
+        },
+        "oos": {
+          "bars": 2000,
+          "first_utc": "2026-11-03T19:30:00+00:00",
+          "last_utc": "2026-12-04T01:00:00+00:00",
+          "cost_1x": {
+            "trades": 4,
+            "net_r": 1.929079,
+            "profit_factor_r": 2.872726,
+            "wins": 3,
+            "losses": 1,
+            "win_rate": 0.75,
+            "max_drawdown_r": 1.030091,
+            "avg_r": 0.48227,
+            "funnel": {
+              "bars_evaluated": 1820,
+              "veto_session_hours": 702,
+              "veto_random_walk": 63,
+              "regime_ou_mr_bars": 1078,
+              "regime_kalman_mom_bars": 560,
+              "passed_ou_halflife": 905,
+              "passed_yz_vol": 560,
+              "passed_zscore_setup": 4,
+              "passed_turn_and_candle": 4,
+              "rejected_high_cost_to_sl": 0,
+              "rejected_low_rr": 0,
+              "trades_opened": 4
+            },
+            "first_trade": "2026-11-12 16:30:00+00:00",
+            "last_trade": "2026-11-20 15:45:00+00:00",
+            "trades_detail": [
+              {
+                "entry_time": "2026-11-12 16:30:00+00:00",
+                "exit_time": "2026-11-12 20:45:00+00:00",
+                "side": "SHORT",
+                "net_r": 1.017388,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-11-17 12:15:00+00:00",
+                "exit_time": "2026-11-17 13:30:00+00:00",
+                "side": "SHORT",
+                "net_r": 0.389814,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-11-18 15:00:00+00:00",
+                "exit_time": "2026-11-18 15:30:00+00:00",
+                "side": "LONG",
+                "net_r": -1.030091,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-11-20 15:15:00+00:00",
+                "exit_time": "2026-11-20 15:45:00+00:00",
+                "side": "SHORT",
+                "net_r": 1.551968,
+                "exit_reason": "tp2"
+              }
+            ]
+          }
+        }
+      },
+      "data": {
+        "bars": 10000,
+        "first_utc": "2026-07-02T18:30:00+00:00",
+        "last_utc": "2026-12-04T01:00:00+00:00",
+        "age_minutes_at_fetch": 20.96,
+        "stale_over_36h": false,
+        "reported_epoch_offset_seconds_now": 7200,
+        "historical_offsets_seconds": [
+          7200,
+          10800
+        ],
+        "server": "MetaQuotes-Demo",
+        "ohlc_sha256": "2dd799e4ac4a581c5b98a525cc07dcc488ebca8d566810c01e69ce54cd77e89c"
+      }
+    },
+    {
+      "identifier": "NAS100_M15_OU_ONLY_Begonya_Macro",
+      "symbol": "NAS100",
+      "source": "MT5",
+      "strategy_mode": "OU_ONLY",
+      "macro_mode": "Begonya_Macro",
+      "macro_bias_input": "dynamic",
+      "cost_parameters": {
+        "spread": 2.0,
+        "commission": 1.0,
+        "slippage": 1.0
+      },
+      "cost_runs": {
+        "1.0": {
+          "trades": 13,
+          "net_r": 1.271872,
+          "profit_factor_r": 1.288475,
+          "wins": 6,
+          "losses": 7,
+          "win_rate": 0.461538,
+          "max_drawdown_r": 3.914789,
+          "avg_r": 0.097836,
+          "funnel": {
+            "bars_evaluated": 9774,
+            "veto_session_hours": 3791,
+            "veto_random_walk": 261,
+            "regime_ou_mr_bars": 6602,
+            "regime_kalman_mom_bars": 2050,
+            "passed_ou_halflife": 5931,
+            "passed_yz_vol": 2050,
+            "passed_zscore_setup": 14,
+            "passed_turn_and_candle": 14,
+            "rejected_high_cost_to_sl": 0,
+            "rejected_low_rr": 0,
+            "trades_opened": 13
+          },
+          "first_trade": "2026-07-29 19:15:00+00:00",
+          "last_trade": "2026-11-20 15:45:00+00:00",
+          "trades_detail": [
+            {
+              "entry_time": "2026-07-29 19:15:00+00:00",
+              "exit_time": "2026-07-29 19:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.554008,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-31 14:30:00+00:00",
+              "exit_time": "2026-07-31 15:45:00+00:00",
+              "side": "LONG",
+              "net_r": 0.142032,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-19 13:45:00+00:00",
+              "exit_time": "2026-08-19 13:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.527245,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-04 13:45:00+00:00",
+              "exit_time": "2026-09-04 14:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.061256,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-14 14:30:00+00:00",
+              "exit_time": "2026-09-14 15:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.049739,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-25 13:45:00+00:00",
+              "exit_time": "2026-09-25 14:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.063361,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-10-01 09:00:00+00:00",
+              "exit_time": "2026-10-01 12:45:00+00:00",
+              "side": "LONG",
+              "net_r": -0.300408,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-01 18:15:00+00:00",
+              "exit_time": "2026-10-01 22:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.440026,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-13 14:30:00+00:00",
+              "exit_time": "2026-10-13 16:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.515758,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-10-21 19:30:00+00:00",
+              "exit_time": "2026-10-21 20:45:00+00:00",
+              "side": "LONG",
+              "net_r": -0.238322,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-23 15:15:00+00:00",
+              "exit_time": "2026-10-23 16:30:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.255841,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-17 12:15:00+00:00",
+              "exit_time": "2026-11-17 13:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.389814,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-20 15:15:00+00:00",
+              "exit_time": "2026-11-20 15:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.551968,
+              "exit_reason": "tp2"
+            }
+          ]
+        },
+        "1.5": {
+          "trades": 13,
+          "net_r": 0.993909,
+          "profit_factor_r": 1.21708,
+          "wins": 6,
+          "losses": 7,
+          "win_rate": 0.461538,
+          "max_drawdown_r": 4.092405,
+          "avg_r": 0.076455,
+          "funnel": {
+            "bars_evaluated": 9774,
+            "veto_session_hours": 3791,
+            "veto_random_walk": 261,
+            "regime_ou_mr_bars": 6602,
+            "regime_kalman_mom_bars": 2050,
+            "passed_ou_halflife": 5931,
+            "passed_yz_vol": 2050,
+            "passed_zscore_setup": 14,
+            "passed_turn_and_candle": 14,
+            "rejected_high_cost_to_sl": 0,
+            "rejected_low_rr": 0,
+            "trades_opened": 13
+          },
+          "first_trade": "2026-07-29 19:15:00+00:00",
+          "last_trade": "2026-11-20 15:45:00+00:00",
+          "trades_detail": [
+            {
+              "entry_time": "2026-07-29 19:15:00+00:00",
+              "exit_time": "2026-07-29 19:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.543512,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-31 14:30:00+00:00",
+              "exit_time": "2026-07-31 15:45:00+00:00",
+              "side": "LONG",
+              "net_r": 0.128758,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-19 13:45:00+00:00",
+              "exit_time": "2026-08-19 13:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.503367,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-04 13:45:00+00:00",
+              "exit_time": "2026-09-04 14:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.091884,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-14 14:30:00+00:00",
+              "exit_time": "2026-09-14 15:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.074608,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-25 13:45:00+00:00",
+              "exit_time": "2026-09-25 14:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.095042,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-10-01 09:00:00+00:00",
+              "exit_time": "2026-10-01 12:45:00+00:00",
+              "side": "LONG",
+              "net_r": -0.320302,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-01 18:15:00+00:00",
+              "exit_time": "2026-10-01 22:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.455997,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-13 14:30:00+00:00",
+              "exit_time": "2026-10-13 16:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.486137,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-10-21 19:30:00+00:00",
+              "exit_time": "2026-10-21 20:45:00+00:00",
+              "side": "LONG",
+              "net_r": -0.265559,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-23 15:15:00+00:00",
+              "exit_time": "2026-10-23 16:30:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.27515,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-17 12:15:00+00:00",
+              "exit_time": "2026-11-17 13:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.370225,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-20 15:15:00+00:00",
+              "exit_time": "2026-11-20 15:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.540452,
+              "exit_reason": "tp2"
+            }
+          ]
+        },
+        "2.0": {
+          "trades": 13,
+          "net_r": 0.715946,
+          "profit_factor_r": 1.150785,
+          "wins": 6,
+          "losses": 7,
+          "win_rate": 0.461538,
+          "max_drawdown_r": 4.291616,
+          "avg_r": 0.055073,
+          "funnel": {
+            "bars_evaluated": 9774,
+            "veto_session_hours": 3791,
+            "veto_random_walk": 261,
+            "regime_ou_mr_bars": 6602,
+            "regime_kalman_mom_bars": 2050,
+            "passed_ou_halflife": 5931,
+            "passed_yz_vol": 2050,
+            "passed_zscore_setup": 14,
+            "passed_turn_and_candle": 14,
+            "rejected_high_cost_to_sl": 0,
+            "rejected_low_rr": 0,
+            "trades_opened": 13
+          },
+          "first_trade": "2026-07-29 19:15:00+00:00",
+          "last_trade": "2026-11-20 15:45:00+00:00",
+          "trades_detail": [
+            {
+              "entry_time": "2026-07-29 19:15:00+00:00",
+              "exit_time": "2026-07-29 19:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.533016,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-31 14:30:00+00:00",
+              "exit_time": "2026-07-31 15:45:00+00:00",
+              "side": "LONG",
+              "net_r": 0.115484,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-19 13:45:00+00:00",
+              "exit_time": "2026-08-19 13:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.479489,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-04 13:45:00+00:00",
+              "exit_time": "2026-09-04 14:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.122511,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-14 14:30:00+00:00",
+              "exit_time": "2026-09-14 15:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.099478,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-25 13:45:00+00:00",
+              "exit_time": "2026-09-25 14:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.126723,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-10-01 09:00:00+00:00",
+              "exit_time": "2026-10-01 12:45:00+00:00",
+              "side": "LONG",
+              "net_r": -0.340197,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-01 18:15:00+00:00",
+              "exit_time": "2026-10-01 22:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.471969,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-13 14:30:00+00:00",
+              "exit_time": "2026-10-13 16:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.456517,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-10-21 19:30:00+00:00",
+              "exit_time": "2026-10-21 20:45:00+00:00",
+              "side": "LONG",
+              "net_r": -0.292796,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-23 15:15:00+00:00",
+              "exit_time": "2026-10-23 16:30:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.294458,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-17 12:15:00+00:00",
+              "exit_time": "2026-11-17 13:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.350637,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-20 15:15:00+00:00",
+              "exit_time": "2026-11-20 15:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.528936,
+              "exit_reason": "tp2"
+            }
+          ]
+        }
+      },
+      "chronological_splits_at_base_cost": {
+        "train": {
+          "bars": 6000,
+          "first_utc": "2026-07-02T18:30:00+00:00",
+          "last_utc": "2026-10-04T22:15:00+00:00",
+          "cost_1x": {
+            "trades": 8,
+            "net_r": -0.691504,
+            "profit_factor_r": 0.823361,
+            "wins": 3,
+            "losses": 5,
+            "win_rate": 0.375,
+            "max_drawdown_r": 3.914789,
+            "avg_r": -0.086438,
+            "funnel": {
+              "bars_evaluated": 5803,
+              "veto_session_hours": 2247,
+              "veto_random_walk": 103,
+              "regime_ou_mr_bars": 4198,
+              "regime_kalman_mom_bars": 990,
+              "passed_ou_halflife": 3773,
+              "passed_yz_vol": 990,
+              "passed_zscore_setup": 9,
+              "passed_turn_and_candle": 9,
+              "rejected_high_cost_to_sl": 0,
+              "rejected_low_rr": 0,
+              "trades_opened": 8
+            },
+            "first_trade": "2026-07-29 19:15:00+00:00",
+            "last_trade": "2026-10-01 22:00:00+00:00",
+            "trades_detail": [
+              {
+                "entry_time": "2026-07-29 19:15:00+00:00",
+                "exit_time": "2026-07-29 19:30:00+00:00",
+                "side": "SHORT",
+                "net_r": 1.554008,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-07-31 14:30:00+00:00",
+                "exit_time": "2026-07-31 15:45:00+00:00",
+                "side": "LONG",
+                "net_r": 0.142032,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-08-19 13:45:00+00:00",
+                "exit_time": "2026-08-19 13:45:00+00:00",
+                "side": "SHORT",
+                "net_r": 1.527245,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-09-04 13:45:00+00:00",
+                "exit_time": "2026-09-04 14:30:00+00:00",
+                "side": "LONG",
+                "net_r": -1.061256,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-09-14 14:30:00+00:00",
+                "exit_time": "2026-09-14 15:15:00+00:00",
+                "side": "SHORT",
+                "net_r": -1.049739,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-09-25 13:45:00+00:00",
+                "exit_time": "2026-09-25 14:00:00+00:00",
+                "side": "LONG",
+                "net_r": -1.063361,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-10-01 09:00:00+00:00",
+                "exit_time": "2026-10-01 12:45:00+00:00",
+                "side": "LONG",
+                "net_r": -0.300408,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-10-01 18:15:00+00:00",
+                "exit_time": "2026-10-01 22:00:00+00:00",
+                "side": "SHORT",
+                "net_r": -0.440026,
+                "exit_reason": "time_stop"
+              }
+            ]
+          }
+        },
+        "validation": {
+          "bars": 2000,
+          "first_utc": "2026-10-04T22:30:00+00:00",
+          "last_utc": "2026-11-03T19:15:00+00:00",
+          "cost_1x": {
+            "trades": 3,
+            "net_r": 0.021595,
+            "profit_factor_r": 1.043701,
+            "wins": 1,
+            "losses": 2,
+            "win_rate": 0.333333,
+            "max_drawdown_r": 0.494163,
+            "avg_r": 0.007198,
+            "funnel": {
+              "bars_evaluated": 1830,
+              "veto_session_hours": 699,
+              "veto_random_walk": 87,
+              "regime_ou_mr_bars": 1175,
+              "regime_kalman_mom_bars": 381,
+              "passed_ou_halflife": 1102,
+              "passed_yz_vol": 381,
+              "passed_zscore_setup": 3,
+              "passed_turn_and_candle": 3,
+              "rejected_high_cost_to_sl": 0,
+              "rejected_low_rr": 0,
+              "trades_opened": 3
+            },
+            "first_trade": "2026-10-13 14:30:00+00:00",
+            "last_trade": "2026-10-23 16:30:00+00:00",
+            "trades_detail": [
+              {
+                "entry_time": "2026-10-13 14:30:00+00:00",
+                "exit_time": "2026-10-13 16:15:00+00:00",
+                "side": "SHORT",
+                "net_r": 0.515758,
+                "exit_reason": "breakeven_stop"
+              },
+              {
+                "entry_time": "2026-10-21 19:30:00+00:00",
+                "exit_time": "2026-10-21 20:45:00+00:00",
+                "side": "LONG",
+                "net_r": -0.238322,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-10-23 15:15:00+00:00",
+                "exit_time": "2026-10-23 16:30:00+00:00",
+                "side": "SHORT",
+                "net_r": -0.255841,
+                "exit_reason": "time_stop"
+              }
+            ]
+          }
+        },
+        "oos": {
+          "bars": 2000,
+          "first_utc": "2026-11-03T19:30:00+00:00",
+          "last_utc": "2026-12-04T01:00:00+00:00",
+          "cost_1x": {
+            "trades": 2,
+            "net_r": 1.941782,
+            "profit_factor_r": "infinity",
+            "wins": 2,
+            "losses": 0,
+            "win_rate": 1.0,
+            "max_drawdown_r": 0.0,
+            "avg_r": 0.970891,
+            "funnel": {
+              "bars_evaluated": 1841,
+              "veto_session_hours": 707,
+              "veto_random_walk": 63,
+              "regime_ou_mr_bars": 1095,
+              "regime_kalman_mom_bars": 560,
+              "passed_ou_halflife": 922,
+              "passed_yz_vol": 560,
+              "passed_zscore_setup": 2,
+              "passed_turn_and_candle": 2,
+              "rejected_high_cost_to_sl": 0,
+              "rejected_low_rr": 0,
+              "trades_opened": 2
+            },
+            "first_trade": "2026-11-17 12:15:00+00:00",
+            "last_trade": "2026-11-20 15:45:00+00:00",
+            "trades_detail": [
+              {
+                "entry_time": "2026-11-17 12:15:00+00:00",
+                "exit_time": "2026-11-17 13:30:00+00:00",
+                "side": "SHORT",
+                "net_r": 0.389814,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-11-20 15:15:00+00:00",
+                "exit_time": "2026-11-20 15:45:00+00:00",
+                "side": "SHORT",
+                "net_r": 1.551968,
+                "exit_reason": "tp2"
+              }
+            ]
+          }
+        }
+      },
+      "data": {
+        "bars": 10000,
+        "first_utc": "2026-07-02T18:30:00+00:00",
+        "last_utc": "2026-12-04T01:00:00+00:00",
+        "age_minutes_at_fetch": 20.96,
+        "stale_over_36h": false,
+        "reported_epoch_offset_seconds_now": 7200,
+        "historical_offsets_seconds": [
+          7200,
+          10800
+        ],
+        "server": "MetaQuotes-Demo",
+        "ohlc_sha256": "2dd799e4ac4a581c5b98a525cc07dcc488ebca8d566810c01e69ce54cd77e89c"
+      }
+    },
+    {
+      "identifier": "SP500_M15_OU_ONLY_Autonomous",
+      "symbol": "SP500",
+      "source": "MT5",
+      "strategy_mode": "OU_ONLY",
+      "macro_mode": "Autonomous",
+      "macro_bias_input": 0,
+      "cost_parameters": {
+        "spread": 0.8,
+        "commission": 0.3,
+        "slippage": 0.3
+      },
+      "cost_runs": {
+        "1.0": {
+          "trades": 23,
+          "net_r": 7.074904,
+          "profit_factor_r": 2.009967,
+          "wins": 14,
+          "losses": 9,
+          "win_rate": 0.608696,
+          "max_drawdown_r": 2.064081,
+          "avg_r": 0.307605,
+          "funnel": {
+            "bars_evaluated": 9711,
+            "veto_session_hours": 3788,
+            "veto_random_walk": 305,
+            "regime_ou_mr_bars": 6339,
+            "regime_kalman_mom_bars": 2291,
+            "passed_ou_halflife": 5321,
+            "passed_yz_vol": 2291,
+            "passed_zscore_setup": 87,
+            "passed_turn_and_candle": 87,
+            "rejected_high_cost_to_sl": 64,
+            "rejected_low_rr": 0,
+            "trades_opened": 23
+          },
+          "first_trade": "2026-07-14 13:00:00+00:00",
+          "last_trade": "2026-11-24 17:00:00+00:00",
+          "trades_detail": [
+            {
+              "entry_time": "2026-07-14 13:00:00+00:00",
+              "exit_time": "2026-07-14 14:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.493177,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-07-17 14:15:00+00:00",
+              "exit_time": "2026-07-17 15:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.08521,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-22 14:15:00+00:00",
+              "exit_time": "2026-07-22 15:00:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.467884,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-07-29 19:30:00+00:00",
+              "exit_time": "2026-07-29 20:00:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.535784,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-08-03 13:45:00+00:00",
+              "exit_time": "2026-08-03 14:00:00+00:00",
+              "side": "LONG",
+              "net_r": 1.444888,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-08-05 16:30:00+00:00",
+              "exit_time": "2026-08-05 19:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.066603,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-08-11 11:30:00+00:00",
+              "exit_time": "2026-08-11 12:45:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.07874,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-28 15:15:00+00:00",
+              "exit_time": "2026-08-28 16:00:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.496304,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-02 12:30:00+00:00",
+              "exit_time": "2026-09-02 14:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.140704,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-18 10:15:00+00:00",
+              "exit_time": "2026-09-18 11:00:00+00:00",
+              "side": "LONG",
+              "net_r": 0.342055,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-09-25 14:30:00+00:00",
+              "exit_time": "2026-09-25 16:00:00+00:00",
+              "side": "LONG",
+              "net_r": 1.487881,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-28 15:15:00+00:00",
+              "exit_time": "2026-09-28 16:15:00+00:00",
+              "side": "LONG",
+              "net_r": 1.486728,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-10-08 17:45:00+00:00",
+              "exit_time": "2026-10-08 19:30:00+00:00",
+              "side": "LONG",
+              "net_r": 0.36036,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-13 11:15:00+00:00",
+              "exit_time": "2026-10-13 12:30:00+00:00",
+              "side": "LONG",
+              "net_r": -0.363636,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-21 14:30:00+00:00",
+              "exit_time": "2026-10-21 15:15:00+00:00",
+              "side": "LONG",
+              "net_r": 1.459488,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-10-21 19:30:00+00:00",
+              "exit_time": "2026-10-21 20:45:00+00:00",
+              "side": "LONG",
+              "net_r": -0.15897,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-22 15:00:00+00:00",
+              "exit_time": "2026-10-22 16:30:00+00:00",
+              "side": "LONG",
+              "net_r": 0.48911,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-11-12 16:30:00+00:00",
+              "exit_time": "2026-11-12 21:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.192716,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-17 12:15:00+00:00",
+              "exit_time": "2026-11-17 13:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.296343,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-17 16:15:00+00:00",
+              "exit_time": "2026-11-17 16:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.047138,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-11-20 15:15:00+00:00",
+              "exit_time": "2026-11-20 15:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.527267,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-11-23 14:45:00+00:00",
+              "exit_time": "2026-11-23 15:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.029064,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-11-24 15:30:00+00:00",
+              "exit_time": "2026-11-24 17:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.035018,
+              "exit_reason": "stop"
+            }
+          ]
+        },
+        "1.5": {
+          "trades": 21,
+          "net_r": 6.214478,
+          "profit_factor_r": 1.889286,
+          "wins": 13,
+          "losses": 8,
+          "win_rate": 0.619048,
+          "max_drawdown_r": 2.096122,
+          "avg_r": 0.295928,
+          "funnel": {
+            "bars_evaluated": 9721,
+            "veto_session_hours": 3788,
+            "veto_random_walk": 305,
+            "regime_ou_mr_bars": 6349,
+            "regime_kalman_mom_bars": 2291,
+            "passed_ou_halflife": 5331,
+            "passed_yz_vol": 2291,
+            "passed_zscore_setup": 406,
+            "passed_turn_and_candle": 406,
+            "rejected_high_cost_to_sl": 385,
+            "rejected_low_rr": 0,
+            "trades_opened": 21
+          },
+          "first_trade": "2026-07-14 13:00:00+00:00",
+          "last_trade": "2026-11-24 17:00:00+00:00",
+          "trades_detail": [
+            {
+              "entry_time": "2026-07-14 13:00:00+00:00",
+              "exit_time": "2026-07-14 14:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.452265,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-07-17 14:15:00+00:00",
+              "exit_time": "2026-07-17 15:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.127815,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-22 14:15:00+00:00",
+              "exit_time": "2026-07-22 15:00:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.414327,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-07-29 19:30:00+00:00",
+              "exit_time": "2026-07-29 20:00:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.516176,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-08-03 13:45:00+00:00",
+              "exit_time": "2026-08-03 14:00:00+00:00",
+              "side": "LONG",
+              "net_r": 1.379833,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-08-05 16:30:00+00:00",
+              "exit_time": "2026-08-05 19:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.099905,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-08-11 11:30:00+00:00",
+              "exit_time": "2026-08-11 12:45:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.170604,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-28 15:15:00+00:00",
+              "exit_time": "2026-08-28 16:00:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.456956,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-02 12:30:00+00:00",
+              "exit_time": "2026-09-02 14:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.211055,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-25 14:30:00+00:00",
+              "exit_time": "2026-09-25 16:00:00+00:00",
+              "side": "LONG",
+              "net_r": 1.444322,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-28 15:15:00+00:00",
+              "exit_time": "2026-09-28 16:15:00+00:00",
+              "side": "LONG",
+              "net_r": 1.442591,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-10-08 17:45:00+00:00",
+              "exit_time": "2026-10-08 19:30:00+00:00",
+              "side": "LONG",
+              "net_r": 0.323264,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-21 14:30:00+00:00",
+              "exit_time": "2026-10-21 15:15:00+00:00",
+              "side": "LONG",
+              "net_r": 1.401733,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-10-21 19:30:00+00:00",
+              "exit_time": "2026-10-21 20:45:00+00:00",
+              "side": "LONG",
+              "net_r": -0.211961,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-22 15:00:00+00:00",
+              "exit_time": "2026-10-22 16:30:00+00:00",
+              "side": "LONG",
+              "net_r": 0.446166,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-11-12 16:30:00+00:00",
+              "exit_time": "2026-11-12 21:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.169406,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-17 12:15:00+00:00",
+              "exit_time": "2026-11-17 13:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.252207,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-17 16:15:00+00:00",
+              "exit_time": "2026-11-17 16:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.070707,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-11-20 15:15:00+00:00",
+              "exit_time": "2026-11-20 15:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.503401,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-11-23 14:45:00+00:00",
+              "exit_time": "2026-11-23 15:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.043596,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-11-24 15:30:00+00:00",
+              "exit_time": "2026-11-24 17:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.052526,
+              "exit_reason": "stop"
+            }
+          ]
+        },
+        "2.0": {
+          "trades": 20,
+          "net_r": 5.594937,
+          "profit_factor_r": 1.791092,
+          "wins": 13,
+          "losses": 7,
+          "win_rate": 0.65,
+          "max_drawdown_r": 2.128162,
+          "avg_r": 0.279747,
+          "funnel": {
+            "bars_evaluated": 9727,
+            "veto_session_hours": 3788,
+            "veto_random_walk": 305,
+            "regime_ou_mr_bars": 6355,
+            "regime_kalman_mom_bars": 2291,
+            "passed_ou_halflife": 5337,
+            "passed_yz_vol": 2291,
+            "passed_zscore_setup": 848,
+            "passed_turn_and_candle": 848,
+            "rejected_high_cost_to_sl": 828,
+            "rejected_low_rr": 0,
+            "trades_opened": 20
+          },
+          "first_trade": "2026-07-14 13:00:00+00:00",
+          "last_trade": "2026-11-24 17:00:00+00:00",
+          "trades_detail": [
+            {
+              "entry_time": "2026-07-14 13:00:00+00:00",
+              "exit_time": "2026-07-14 14:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.411353,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-07-17 14:15:00+00:00",
+              "exit_time": "2026-07-17 15:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.17042,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-22 14:15:00+00:00",
+              "exit_time": "2026-07-22 15:00:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.360769,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-07-29 19:30:00+00:00",
+              "exit_time": "2026-07-29 20:00:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.496569,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-08-03 13:45:00+00:00",
+              "exit_time": "2026-08-03 14:00:00+00:00",
+              "side": "LONG",
+              "net_r": 1.314777,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-08-05 16:30:00+00:00",
+              "exit_time": "2026-08-05 19:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.133206,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-08-28 15:15:00+00:00",
+              "exit_time": "2026-08-28 16:00:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.417608,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-02 12:30:00+00:00",
+              "exit_time": "2026-09-02 14:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.281407,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-25 14:30:00+00:00",
+              "exit_time": "2026-09-25 16:00:00+00:00",
+              "side": "LONG",
+              "net_r": 1.400762,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-28 15:15:00+00:00",
+              "exit_time": "2026-09-28 16:15:00+00:00",
+              "side": "LONG",
+              "net_r": 1.398455,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-10-08 17:45:00+00:00",
+              "exit_time": "2026-10-08 19:30:00+00:00",
+              "side": "LONG",
+              "net_r": 0.286169,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-21 14:30:00+00:00",
+              "exit_time": "2026-10-21 15:15:00+00:00",
+              "side": "LONG",
+              "net_r": 1.343977,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-10-21 19:30:00+00:00",
+              "exit_time": "2026-10-21 20:45:00+00:00",
+              "side": "LONG",
+              "net_r": -0.264951,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-22 15:00:00+00:00",
+              "exit_time": "2026-10-22 16:30:00+00:00",
+              "side": "LONG",
+              "net_r": 0.403221,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-11-12 16:30:00+00:00",
+              "exit_time": "2026-11-12 21:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.146096,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-17 12:15:00+00:00",
+              "exit_time": "2026-11-17 13:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.208071,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-17 16:15:00+00:00",
+              "exit_time": "2026-11-17 16:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.094276,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-11-20 15:15:00+00:00",
+              "exit_time": "2026-11-20 15:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.479535,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-11-23 14:45:00+00:00",
+              "exit_time": "2026-11-23 15:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.058127,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-11-24 15:30:00+00:00",
+              "exit_time": "2026-11-24 17:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.070035,
+              "exit_reason": "stop"
+            }
+          ]
+        }
+      },
+      "chronological_splits_at_base_cost": {
+        "train": {
+          "bars": 6000,
+          "first_utc": "2026-07-02T18:45:00+00:00",
+          "last_utc": "2026-10-04T22:30:00+00:00",
+          "cost_1x": {
+            "trades": 12,
+            "net_r": 5.383445,
+            "profit_factor_r": 2.596866,
+            "wins": 8,
+            "losses": 4,
+            "win_rate": 0.666667,
+            "max_drawdown_r": 1.145343,
+            "avg_r": 0.44862,
+            "funnel": {
+              "bars_evaluated": 5783,
+              "veto_session_hours": 2251,
+              "veto_random_walk": 160,
+              "regime_ou_mr_bars": 4054,
+              "regime_kalman_mom_bars": 1066,
+              "passed_ou_halflife": 3528,
+              "passed_yz_vol": 1066,
+              "passed_zscore_setup": 59,
+              "passed_turn_and_candle": 59,
+              "rejected_high_cost_to_sl": 47,
+              "rejected_low_rr": 0,
+              "trades_opened": 12
+            },
+            "first_trade": "2026-07-14 13:00:00+00:00",
+            "last_trade": "2026-09-28 16:15:00+00:00",
+            "trades_detail": [
+              {
+                "entry_time": "2026-07-14 13:00:00+00:00",
+                "exit_time": "2026-07-14 14:30:00+00:00",
+                "side": "SHORT",
+                "net_r": 0.493177,
+                "exit_reason": "breakeven_stop"
+              },
+              {
+                "entry_time": "2026-07-17 14:15:00+00:00",
+                "exit_time": "2026-07-17 15:00:00+00:00",
+                "side": "LONG",
+                "net_r": -1.08521,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-07-22 14:15:00+00:00",
+                "exit_time": "2026-07-22 15:00:00+00:00",
+                "side": "SHORT",
+                "net_r": 0.467884,
+                "exit_reason": "breakeven_stop"
+              },
+              {
+                "entry_time": "2026-07-29 19:30:00+00:00",
+                "exit_time": "2026-07-29 20:00:00+00:00",
+                "side": "SHORT",
+                "net_r": 1.535784,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-08-03 13:45:00+00:00",
+                "exit_time": "2026-08-03 14:00:00+00:00",
+                "side": "LONG",
+                "net_r": 1.444888,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-08-05 16:30:00+00:00",
+                "exit_time": "2026-08-05 19:45:00+00:00",
+                "side": "LONG",
+                "net_r": -1.066603,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-08-11 11:30:00+00:00",
+                "exit_time": "2026-08-11 12:45:00+00:00",
+                "side": "SHORT",
+                "net_r": -0.07874,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-08-28 15:15:00+00:00",
+                "exit_time": "2026-08-28 16:00:00+00:00",
+                "side": "SHORT",
+                "net_r": 1.496304,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-09-02 12:30:00+00:00",
+                "exit_time": "2026-09-02 14:00:00+00:00",
+                "side": "SHORT",
+                "net_r": -1.140704,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-09-18 10:15:00+00:00",
+                "exit_time": "2026-09-18 11:00:00+00:00",
+                "side": "LONG",
+                "net_r": 0.342055,
+                "exit_reason": "breakeven_stop"
+              },
+              {
+                "entry_time": "2026-09-25 14:30:00+00:00",
+                "exit_time": "2026-09-25 16:00:00+00:00",
+                "side": "LONG",
+                "net_r": 1.487881,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-09-28 15:15:00+00:00",
+                "exit_time": "2026-09-28 16:15:00+00:00",
+                "side": "LONG",
+                "net_r": 1.486728,
+                "exit_reason": "tp2"
+              }
+            ]
+          }
+        },
+        "validation": {
+          "bars": 2000,
+          "first_utc": "2026-10-04T22:45:00+00:00",
+          "last_utc": "2026-11-03T19:30:00+00:00",
+          "cost_1x": {
+            "trades": 5,
+            "net_r": 1.786352,
+            "profit_factor_r": 4.418157,
+            "wins": 3,
+            "losses": 2,
+            "win_rate": 0.6,
+            "max_drawdown_r": 0.363636,
+            "avg_r": 0.35727,
+            "funnel": {
+              "bars_evaluated": 1819,
+              "veto_session_hours": 699,
+              "veto_random_walk": 87,
+              "regime_ou_mr_bars": 1207,
+              "regime_kalman_mom_bars": 425,
+              "passed_ou_halflife": 906,
+              "passed_yz_vol": 425,
+              "passed_zscore_setup": 22,
+              "passed_turn_and_candle": 22,
+              "rejected_high_cost_to_sl": 17,
+              "rejected_low_rr": 0,
+              "trades_opened": 5
+            },
+            "first_trade": "2026-10-08 17:45:00+00:00",
+            "last_trade": "2026-10-22 16:30:00+00:00",
+            "trades_detail": [
+              {
+                "entry_time": "2026-10-08 17:45:00+00:00",
+                "exit_time": "2026-10-08 19:30:00+00:00",
+                "side": "LONG",
+                "net_r": 0.36036,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-10-13 11:15:00+00:00",
+                "exit_time": "2026-10-13 12:30:00+00:00",
+                "side": "LONG",
+                "net_r": -0.363636,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-10-21 14:30:00+00:00",
+                "exit_time": "2026-10-21 15:15:00+00:00",
+                "side": "LONG",
+                "net_r": 1.459488,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-10-21 19:30:00+00:00",
+                "exit_time": "2026-10-21 20:45:00+00:00",
+                "side": "LONG",
+                "net_r": -0.15897,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-10-22 15:00:00+00:00",
+                "exit_time": "2026-10-22 16:30:00+00:00",
+                "side": "LONG",
+                "net_r": 0.48911,
+                "exit_reason": "breakeven_stop"
+              }
+            ]
+          }
+        },
+        "oos": {
+          "bars": 2000,
+          "first_utc": "2026-11-03T19:45:00+00:00",
+          "last_utc": "2026-12-04T01:15:00+00:00",
+          "cost_1x": {
+            "trades": 6,
+            "net_r": -0.094893,
+            "profit_factor_r": 0.9695,
+            "wins": 3,
+            "losses": 3,
+            "win_rate": 0.5,
+            "max_drawdown_r": 2.064081,
+            "avg_r": -0.015816,
+            "funnel": {
+              "bars_evaluated": 1809,
+              "veto_session_hours": 701,
+              "veto_random_walk": 58,
+              "regime_ou_mr_bars": 977,
+              "regime_kalman_mom_bars": 617,
+              "passed_ou_halflife": 788,
+              "passed_yz_vol": 617,
+              "passed_zscore_setup": 6,
+              "passed_turn_and_candle": 6,
+              "rejected_high_cost_to_sl": 0,
+              "rejected_low_rr": 0,
+              "trades_opened": 6
+            },
+            "first_trade": "2026-11-12 16:30:00+00:00",
+            "last_trade": "2026-11-24 17:00:00+00:00",
+            "trades_detail": [
+              {
+                "entry_time": "2026-11-12 16:30:00+00:00",
+                "exit_time": "2026-11-12 21:15:00+00:00",
+                "side": "SHORT",
+                "net_r": 1.192716,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-11-17 12:15:00+00:00",
+                "exit_time": "2026-11-17 13:45:00+00:00",
+                "side": "SHORT",
+                "net_r": 0.296343,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-11-17 16:15:00+00:00",
+                "exit_time": "2026-11-17 16:30:00+00:00",
+                "side": "LONG",
+                "net_r": -1.047138,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-11-20 15:15:00+00:00",
+                "exit_time": "2026-11-20 15:45:00+00:00",
+                "side": "SHORT",
+                "net_r": 1.527267,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-11-23 14:45:00+00:00",
+                "exit_time": "2026-11-23 15:00:00+00:00",
+                "side": "SHORT",
+                "net_r": -1.029064,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-11-24 15:30:00+00:00",
+                "exit_time": "2026-11-24 17:00:00+00:00",
+                "side": "SHORT",
+                "net_r": -1.035018,
+                "exit_reason": "stop"
+              }
+            ]
+          }
+        }
+      },
+      "data": {
+        "bars": 10000,
+        "first_utc": "2026-07-02T18:45:00+00:00",
+        "last_utc": "2026-12-04T01:15:00+00:00",
+        "age_minutes_at_fetch": 5.96,
+        "stale_over_36h": false,
+        "reported_epoch_offset_seconds_now": 7200,
+        "historical_offsets_seconds": [
+          7200,
+          10800
+        ],
+        "server": "MetaQuotes-Demo",
+        "ohlc_sha256": "200353ec454a35bd55128014363fdbf433caff3416373aba4fa8714eca45cb8e"
+      }
+    },
+    {
+      "identifier": "US30_M15_OU_ONLY_Autonomous",
+      "symbol": "US30",
+      "source": "MT5",
+      "strategy_mode": "OU_ONLY",
+      "macro_mode": "Autonomous",
+      "macro_bias_input": 0,
+      "cost_parameters": {
+        "spread": 3.5,
+        "commission": 1.5,
+        "slippage": 1.5
+      },
+      "cost_runs": {
+        "1.0": {
+          "trades": 35,
+          "net_r": 4.649788,
+          "profit_factor_r": 1.316028,
+          "wins": 18,
+          "losses": 17,
+          "win_rate": 0.514286,
+          "max_drawdown_r": 4.89372,
+          "avg_r": 0.132851,
+          "funnel": {
+            "bars_evaluated": 9642,
+            "veto_session_hours": 3803,
+            "veto_random_walk": 111,
+            "regime_ou_mr_bars": 6377,
+            "regime_kalman_mom_bars": 2315,
+            "passed_ou_halflife": 5153,
+            "passed_yz_vol": 2315,
+            "passed_zscore_setup": 35,
+            "passed_turn_and_candle": 35,
+            "rejected_high_cost_to_sl": 0,
+            "rejected_low_rr": 0,
+            "trades_opened": 35
+          },
+          "first_trade": "2026-07-10 14:30:00+00:00",
+          "last_trade": "2026-11-25 17:45:00+00:00",
+          "trades_detail": [
+            {
+              "entry_time": "2026-07-10 14:30:00+00:00",
+              "exit_time": "2026-07-10 14:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.061437,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-13 07:30:00+00:00",
+              "exit_time": "2026-07-13 08:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.105691,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-14 11:30:00+00:00",
+              "exit_time": "2026-07-14 12:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.811774,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-15 09:30:00+00:00",
+              "exit_time": "2026-07-15 11:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.465203,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-16 10:15:00+00:00",
+              "exit_time": "2026-07-16 11:30:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.136219,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-07-17 14:00:00+00:00",
+              "exit_time": "2026-07-17 15:15:00+00:00",
+              "side": "LONG",
+              "net_r": 0.27128,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-07-21 14:45:00+00:00",
+              "exit_time": "2026-07-21 15:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.055603,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-22 14:30:00+00:00",
+              "exit_time": "2026-07-22 15:45:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.889888,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-07-24 07:45:00+00:00",
+              "exit_time": "2026-07-24 08:30:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.101325,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-24 15:45:00+00:00",
+              "exit_time": "2026-07-24 17:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.3215,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-07-27 15:15:00+00:00",
+              "exit_time": "2026-07-27 15:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.049138,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-08-11 11:30:00+00:00",
+              "exit_time": "2026-08-11 12:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.119266,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-08-25 15:00:00+00:00",
+              "exit_time": "2026-08-25 17:00:00+00:00",
+              "side": "LONG",
+              "net_r": 0.299492,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-26 12:45:00+00:00",
+              "exit_time": "2026-08-26 13:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.231953,
+              "exit_reason": "breakeven_gap_stop"
+            },
+            {
+              "entry_time": "2026-09-01 14:45:00+00:00",
+              "exit_time": "2026-09-01 16:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.51673,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-02 12:30:00+00:00",
+              "exit_time": "2026-09-02 13:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.09299,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-08 14:45:00+00:00",
+              "exit_time": "2026-09-08 18:45:00+00:00",
+              "side": "LONG",
+              "net_r": 0.516912,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-09-16 14:45:00+00:00",
+              "exit_time": "2026-09-16 17:00:00+00:00",
+              "side": "LONG",
+              "net_r": 0.509476,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-09-17 14:45:00+00:00",
+              "exit_time": "2026-09-17 17:15:00+00:00",
+              "side": "LONG",
+              "net_r": -0.008838,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-09-18 08:45:00+00:00",
+              "exit_time": "2026-09-18 09:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.112847,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-22 08:45:00+00:00",
+              "exit_time": "2026-09-22 09:00:00+00:00",
+              "side": "LONG",
+              "net_r": 0.485097,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-10-02 13:15:00+00:00",
+              "exit_time": "2026-10-02 13:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.516782,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-10-05 14:15:00+00:00",
+              "exit_time": "2026-10-05 17:00:00+00:00",
+              "side": "LONG",
+              "net_r": 1.270426,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-13 11:15:00+00:00",
+              "exit_time": "2026-10-13 12:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.524942,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-10-14 13:45:00+00:00",
+              "exit_time": "2026-10-14 14:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.044859,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-10-16 14:15:00+00:00",
+              "exit_time": "2026-10-16 16:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.525795,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-10-21 14:45:00+00:00",
+              "exit_time": "2026-10-21 16:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.52062,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-11-11 15:45:00+00:00",
+              "exit_time": "2026-11-11 17:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.51763,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-11-12 13:45:00+00:00",
+              "exit_time": "2026-11-12 14:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.514843,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-11-16 12:45:00+00:00",
+              "exit_time": "2026-11-16 13:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.07836,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-11-17 16:15:00+00:00",
+              "exit_time": "2026-11-17 16:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.033728,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-11-20 15:30:00+00:00",
+              "exit_time": "2026-11-20 16:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.54256,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-11-23 15:45:00+00:00",
+              "exit_time": "2026-11-23 18:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.367812,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-24 15:30:00+00:00",
+              "exit_time": "2026-11-24 16:45:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.435904,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-25 17:30:00+00:00",
+              "exit_time": "2026-11-25 17:45:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.019322,
+              "exit_reason": "stop"
+            }
+          ]
+        },
+        "1.5": {
+          "trades": 35,
+          "net_r": 3.544717,
+          "profit_factor_r": 1.232187,
+          "wins": 18,
+          "losses": 17,
+          "win_rate": 0.514286,
+          "max_drawdown_r": 5.104257,
+          "avg_r": 0.101278,
+          "funnel": {
+            "bars_evaluated": 9642,
+            "veto_session_hours": 3803,
+            "veto_random_walk": 111,
+            "regime_ou_mr_bars": 6377,
+            "regime_kalman_mom_bars": 2315,
+            "passed_ou_halflife": 5153,
+            "passed_yz_vol": 2315,
+            "passed_zscore_setup": 66,
+            "passed_turn_and_candle": 66,
+            "rejected_high_cost_to_sl": 31,
+            "rejected_low_rr": 0,
+            "trades_opened": 35
+          },
+          "first_trade": "2026-07-10 14:30:00+00:00",
+          "last_trade": "2026-11-25 17:45:00+00:00",
+          "trades_detail": [
+            {
+              "entry_time": "2026-07-10 14:30:00+00:00",
+              "exit_time": "2026-07-10 14:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.092155,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-13 07:30:00+00:00",
+              "exit_time": "2026-07-13 08:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.158537,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-14 11:30:00+00:00",
+              "exit_time": "2026-07-14 12:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.787402,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-15 09:30:00+00:00",
+              "exit_time": "2026-07-15 11:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.410304,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-16 10:15:00+00:00",
+              "exit_time": "2026-07-16 11:30:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.177594,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-07-17 14:00:00+00:00",
+              "exit_time": "2026-07-17 15:15:00+00:00",
+              "side": "LONG",
+              "net_r": 0.248789,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-07-21 14:45:00+00:00",
+              "exit_time": "2026-07-21 15:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.083405,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-22 14:30:00+00:00",
+              "exit_time": "2026-07-22 15:45:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.915991,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-07-24 07:45:00+00:00",
+              "exit_time": "2026-07-24 08:30:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.151988,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-24 15:45:00+00:00",
+              "exit_time": "2026-07-24 17:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.299732,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-07-27 15:15:00+00:00",
+              "exit_time": "2026-07-27 15:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.073707,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-08-11 11:30:00+00:00",
+              "exit_time": "2026-08-11 12:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.178899,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-08-25 15:00:00+00:00",
+              "exit_time": "2026-08-25 17:00:00+00:00",
+              "side": "LONG",
+              "net_r": 0.266497,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-26 12:45:00+00:00",
+              "exit_time": "2026-08-26 13:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.177831,
+              "exit_reason": "breakeven_gap_stop"
+            },
+            {
+              "entry_time": "2026-09-01 14:45:00+00:00",
+              "exit_time": "2026-09-01 16:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.487595,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-02 12:30:00+00:00",
+              "exit_time": "2026-09-02 13:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.139485,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-08 14:45:00+00:00",
+              "exit_time": "2026-09-08 18:45:00+00:00",
+              "side": "LONG",
+              "net_r": 0.487869,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-09-16 14:45:00+00:00",
+              "exit_time": "2026-09-16 17:00:00+00:00",
+              "side": "LONG",
+              "net_r": 0.476714,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-09-17 14:45:00+00:00",
+              "exit_time": "2026-09-17 17:15:00+00:00",
+              "side": "LONG",
+              "net_r": -0.030931,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-09-18 08:45:00+00:00",
+              "exit_time": "2026-09-18 09:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.169271,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-22 08:45:00+00:00",
+              "exit_time": "2026-09-22 09:00:00+00:00",
+              "side": "LONG",
+              "net_r": 0.440145,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-10-02 13:15:00+00:00",
+              "exit_time": "2026-10-02 13:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.487674,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-10-05 14:15:00+00:00",
+              "exit_time": "2026-10-05 17:00:00+00:00",
+              "side": "LONG",
+              "net_r": 1.246253,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-13 11:15:00+00:00",
+              "exit_time": "2026-10-13 12:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.499913,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-10-14 13:45:00+00:00",
+              "exit_time": "2026-10-14 14:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.067288,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-10-16 14:15:00+00:00",
+              "exit_time": "2026-10-16 16:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.501192,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-10-21 14:45:00+00:00",
+              "exit_time": "2026-10-21 16:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.493431,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-11-11 15:45:00+00:00",
+              "exit_time": "2026-11-11 17:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.488945,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-11-12 13:45:00+00:00",
+              "exit_time": "2026-11-12 14:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.484764,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-11-16 12:45:00+00:00",
+              "exit_time": "2026-11-16 13:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.117541,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-11-17 16:15:00+00:00",
+              "exit_time": "2026-11-17 16:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.050592,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-11-20 15:30:00+00:00",
+              "exit_time": "2026-11-20 16:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.52634,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-11-23 15:45:00+00:00",
+              "exit_time": "2026-11-23 18:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.379948,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-24 15:30:00+00:00",
+              "exit_time": "2026-11-24 16:45:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.45036,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-25 17:30:00+00:00",
+              "exit_time": "2026-11-25 17:45:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.028983,
+              "exit_reason": "stop"
+            }
+          ]
+        },
+        "2.0": {
+          "trades": 35,
+          "net_r": 2.439646,
+          "profit_factor_r": 1.154212,
+          "wins": 18,
+          "losses": 17,
+          "win_rate": 0.514286,
+          "max_drawdown_r": 5.314794,
+          "avg_r": 0.069704,
+          "funnel": {
+            "bars_evaluated": 9642,
+            "veto_session_hours": 3803,
+            "veto_random_walk": 111,
+            "regime_ou_mr_bars": 6377,
+            "regime_kalman_mom_bars": 2315,
+            "passed_ou_halflife": 5153,
+            "passed_yz_vol": 2315,
+            "passed_zscore_setup": 163,
+            "passed_turn_and_candle": 163,
+            "rejected_high_cost_to_sl": 128,
+            "rejected_low_rr": 0,
+            "trades_opened": 35
+          },
+          "first_trade": "2026-07-10 14:30:00+00:00",
+          "last_trade": "2026-11-25 17:45:00+00:00",
+          "trades_detail": [
+            {
+              "entry_time": "2026-07-10 14:30:00+00:00",
+              "exit_time": "2026-07-10 14:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.122873,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-13 07:30:00+00:00",
+              "exit_time": "2026-07-13 08:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.211382,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-14 11:30:00+00:00",
+              "exit_time": "2026-07-14 12:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.76303,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-15 09:30:00+00:00",
+              "exit_time": "2026-07-15 11:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.355405,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-16 10:15:00+00:00",
+              "exit_time": "2026-07-16 11:30:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.218969,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-07-17 14:00:00+00:00",
+              "exit_time": "2026-07-17 15:15:00+00:00",
+              "side": "LONG",
+              "net_r": 0.226298,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-07-21 14:45:00+00:00",
+              "exit_time": "2026-07-21 15:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.111206,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-22 14:30:00+00:00",
+              "exit_time": "2026-07-22 15:45:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.942093,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-07-24 07:45:00+00:00",
+              "exit_time": "2026-07-24 08:30:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.20265,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-24 15:45:00+00:00",
+              "exit_time": "2026-07-24 17:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.277964,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-07-27 15:15:00+00:00",
+              "exit_time": "2026-07-27 15:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.098276,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-08-11 11:30:00+00:00",
+              "exit_time": "2026-08-11 12:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.238532,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-08-25 15:00:00+00:00",
+              "exit_time": "2026-08-25 17:00:00+00:00",
+              "side": "LONG",
+              "net_r": 0.233503,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-26 12:45:00+00:00",
+              "exit_time": "2026-08-26 13:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.123709,
+              "exit_reason": "breakeven_gap_stop"
+            },
+            {
+              "entry_time": "2026-09-01 14:45:00+00:00",
+              "exit_time": "2026-09-01 16:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.45846,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-02 12:30:00+00:00",
+              "exit_time": "2026-09-02 13:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.18598,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-08 14:45:00+00:00",
+              "exit_time": "2026-09-08 18:45:00+00:00",
+              "side": "LONG",
+              "net_r": 0.458825,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-09-16 14:45:00+00:00",
+              "exit_time": "2026-09-16 17:00:00+00:00",
+              "side": "LONG",
+              "net_r": 0.443952,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-09-17 14:45:00+00:00",
+              "exit_time": "2026-09-17 17:15:00+00:00",
+              "side": "LONG",
+              "net_r": -0.053025,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-09-18 08:45:00+00:00",
+              "exit_time": "2026-09-18 09:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.225694,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-22 08:45:00+00:00",
+              "exit_time": "2026-09-22 09:00:00+00:00",
+              "side": "LONG",
+              "net_r": 0.395194,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-10-02 13:15:00+00:00",
+              "exit_time": "2026-10-02 13:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.458565,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-10-05 14:15:00+00:00",
+              "exit_time": "2026-10-05 17:00:00+00:00",
+              "side": "LONG",
+              "net_r": 1.222081,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-13 11:15:00+00:00",
+              "exit_time": "2026-10-13 12:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.474884,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-10-14 13:45:00+00:00",
+              "exit_time": "2026-10-14 14:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.089717,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-10-16 14:15:00+00:00",
+              "exit_time": "2026-10-16 16:30:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.47659,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-10-21 14:45:00+00:00",
+              "exit_time": "2026-10-21 16:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.466241,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-11-11 15:45:00+00:00",
+              "exit_time": "2026-11-11 17:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.46026,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-11-12 13:45:00+00:00",
+              "exit_time": "2026-11-12 14:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.454685,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-11-16 12:45:00+00:00",
+              "exit_time": "2026-11-16 13:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.156721,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-11-17 16:15:00+00:00",
+              "exit_time": "2026-11-17 16:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.067455,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-11-20 15:30:00+00:00",
+              "exit_time": "2026-11-20 16:45:00+00:00",
+              "side": "SHORT",
+              "net_r": 1.51012,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-11-23 15:45:00+00:00",
+              "exit_time": "2026-11-23 18:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.392084,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-24 15:30:00+00:00",
+              "exit_time": "2026-11-24 16:45:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.464816,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-25 17:30:00+00:00",
+              "exit_time": "2026-11-25 17:45:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.038644,
+              "exit_reason": "stop"
+            }
+          ]
+        }
+      },
+      "chronological_splits_at_base_cost": {
+        "train": {
+          "bars": 6000,
+          "first_utc": "2026-07-02T18:45:00+00:00",
+          "last_utc": "2026-10-04T22:30:00+00:00",
+          "cost_1x": {
+            "trades": 22,
+            "net_r": -0.787043,
+            "profit_factor_r": 0.919139,
+            "wins": 11,
+            "losses": 11,
+            "win_rate": 0.5,
+            "max_drawdown_r": 4.89372,
+            "avg_r": -0.035775,
+            "funnel": {
+              "bars_evaluated": 5721,
+              "veto_session_hours": 2254,
+              "veto_random_walk": 48,
+              "regime_ou_mr_bars": 3912,
+              "regime_kalman_mom_bars": 1179,
+              "passed_ou_halflife": 3159,
+              "passed_yz_vol": 1179,
+              "passed_zscore_setup": 22,
+              "passed_turn_and_candle": 22,
+              "rejected_high_cost_to_sl": 0,
+              "rejected_low_rr": 0,
+              "trades_opened": 22
+            },
+            "first_trade": "2026-07-10 14:30:00+00:00",
+            "last_trade": "2026-10-02 13:45:00+00:00",
+            "trades_detail": [
+              {
+                "entry_time": "2026-07-10 14:30:00+00:00",
+                "exit_time": "2026-07-10 14:30:00+00:00",
+                "side": "LONG",
+                "net_r": -1.061437,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-07-13 07:30:00+00:00",
+                "exit_time": "2026-07-13 08:00:00+00:00",
+                "side": "SHORT",
+                "net_r": -1.105691,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-07-14 11:30:00+00:00",
+                "exit_time": "2026-07-14 12:30:00+00:00",
+                "side": "LONG",
+                "net_r": 1.811774,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-07-15 09:30:00+00:00",
+                "exit_time": "2026-07-15 11:30:00+00:00",
+                "side": "SHORT",
+                "net_r": 1.465203,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-07-16 10:15:00+00:00",
+                "exit_time": "2026-07-16 11:30:00+00:00",
+                "side": "SHORT",
+                "net_r": -0.136219,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-07-17 14:00:00+00:00",
+                "exit_time": "2026-07-17 15:15:00+00:00",
+                "side": "LONG",
+                "net_r": 0.27128,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-07-21 14:45:00+00:00",
+                "exit_time": "2026-07-21 15:15:00+00:00",
+                "side": "SHORT",
+                "net_r": -1.055603,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-07-22 14:30:00+00:00",
+                "exit_time": "2026-07-22 15:45:00+00:00",
+                "side": "SHORT",
+                "net_r": -0.889888,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-07-24 07:45:00+00:00",
+                "exit_time": "2026-07-24 08:30:00+00:00",
+                "side": "SHORT",
+                "net_r": -1.101325,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-07-24 15:45:00+00:00",
+                "exit_time": "2026-07-24 17:15:00+00:00",
+                "side": "SHORT",
+                "net_r": 0.3215,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-07-27 15:15:00+00:00",
+                "exit_time": "2026-07-27 15:30:00+00:00",
+                "side": "LONG",
+                "net_r": -1.049138,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-08-11 11:30:00+00:00",
+                "exit_time": "2026-08-11 12:15:00+00:00",
+                "side": "SHORT",
+                "net_r": -1.119266,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-08-25 15:00:00+00:00",
+                "exit_time": "2026-08-25 17:00:00+00:00",
+                "side": "LONG",
+                "net_r": 0.299492,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-08-26 12:45:00+00:00",
+                "exit_time": "2026-08-26 13:45:00+00:00",
+                "side": "SHORT",
+                "net_r": 0.231953,
+                "exit_reason": "breakeven_gap_stop"
+              },
+              {
+                "entry_time": "2026-09-01 14:45:00+00:00",
+                "exit_time": "2026-09-01 16:15:00+00:00",
+                "side": "SHORT",
+                "net_r": 1.51673,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-09-02 12:30:00+00:00",
+                "exit_time": "2026-09-02 13:15:00+00:00",
+                "side": "SHORT",
+                "net_r": -1.09299,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-09-08 14:45:00+00:00",
+                "exit_time": "2026-09-08 18:45:00+00:00",
+                "side": "LONG",
+                "net_r": 0.516912,
+                "exit_reason": "breakeven_stop"
+              },
+              {
+                "entry_time": "2026-09-16 14:45:00+00:00",
+                "exit_time": "2026-09-16 17:00:00+00:00",
+                "side": "LONG",
+                "net_r": 0.509476,
+                "exit_reason": "breakeven_stop"
+              },
+              {
+                "entry_time": "2026-09-17 14:45:00+00:00",
+                "exit_time": "2026-09-17 17:15:00+00:00",
+                "side": "LONG",
+                "net_r": -0.008838,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-09-18 08:45:00+00:00",
+                "exit_time": "2026-09-18 09:45:00+00:00",
+                "side": "LONG",
+                "net_r": -1.112847,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-09-22 08:45:00+00:00",
+                "exit_time": "2026-09-22 09:00:00+00:00",
+                "side": "LONG",
+                "net_r": 0.485097,
+                "exit_reason": "breakeven_stop"
+              },
+              {
+                "entry_time": "2026-10-02 13:15:00+00:00",
+                "exit_time": "2026-10-02 13:45:00+00:00",
+                "side": "SHORT",
+                "net_r": 1.516782,
+                "exit_reason": "tp2"
+              }
+            ]
+          }
+        },
+        "validation": {
+          "bars": 2000,
+          "first_utc": "2026-10-04T22:45:00+00:00",
+          "last_utc": "2026-11-03T19:30:00+00:00",
+          "cost_1x": {
+            "trades": 4,
+            "net_r": 3.526499,
+            "profit_factor_r": 4.375097,
+            "wins": 3,
+            "losses": 1,
+            "win_rate": 0.75,
+            "max_drawdown_r": 1.044859,
+            "avg_r": 0.881625,
+            "funnel": {
+              "bars_evaluated": 1824,
+              "veto_session_hours": 704,
+              "veto_random_walk": 29,
+              "regime_ou_mr_bars": 1151,
+              "regime_kalman_mom_bars": 526,
+              "passed_ou_halflife": 931,
+              "passed_yz_vol": 526,
+              "passed_zscore_setup": 4,
+              "passed_turn_and_candle": 4,
+              "rejected_high_cost_to_sl": 0,
+              "rejected_low_rr": 0,
+              "trades_opened": 4
+            },
+            "first_trade": "2026-10-13 11:15:00+00:00",
+            "last_trade": "2026-10-21 16:30:00+00:00",
+            "trades_detail": [
+              {
+                "entry_time": "2026-10-13 11:15:00+00:00",
+                "exit_time": "2026-10-13 12:30:00+00:00",
+                "side": "LONG",
+                "net_r": 1.524942,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-10-14 13:45:00+00:00",
+                "exit_time": "2026-10-14 14:00:00+00:00",
+                "side": "LONG",
+                "net_r": -1.044859,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-10-16 14:15:00+00:00",
+                "exit_time": "2026-10-16 16:30:00+00:00",
+                "side": "SHORT",
+                "net_r": 1.525795,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-10-21 14:45:00+00:00",
+                "exit_time": "2026-10-21 16:30:00+00:00",
+                "side": "LONG",
+                "net_r": 1.52062,
+                "exit_reason": "tp2"
+              }
+            ]
+          }
+        },
+        "oos": {
+          "bars": 2000,
+          "first_utc": "2026-11-03T19:45:00+00:00",
+          "last_utc": "2026-12-04T01:15:00+00:00",
+          "cost_1x": {
+            "trades": 8,
+            "net_r": 0.639906,
+            "profit_factor_r": 1.162614,
+            "wins": 3,
+            "losses": 5,
+            "win_rate": 0.375,
+            "max_drawdown_r": 2.392566,
+            "avg_r": 0.079988,
+            "funnel": {
+              "bars_evaluated": 1809,
+              "veto_session_hours": 708,
+              "veto_random_walk": 34,
+              "regime_ou_mr_bars": 1128,
+              "regime_kalman_mom_bars": 517,
+              "passed_ou_halflife": 882,
+              "passed_yz_vol": 517,
+              "passed_zscore_setup": 8,
+              "passed_turn_and_candle": 8,
+              "rejected_high_cost_to_sl": 0,
+              "rejected_low_rr": 0,
+              "trades_opened": 8
+            },
+            "first_trade": "2026-11-11 15:45:00+00:00",
+            "last_trade": "2026-11-25 17:45:00+00:00",
+            "trades_detail": [
+              {
+                "entry_time": "2026-11-11 15:45:00+00:00",
+                "exit_time": "2026-11-11 17:30:00+00:00",
+                "side": "LONG",
+                "net_r": 1.51763,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-11-12 13:45:00+00:00",
+                "exit_time": "2026-11-12 14:30:00+00:00",
+                "side": "LONG",
+                "net_r": 1.514843,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-11-16 12:45:00+00:00",
+                "exit_time": "2026-11-16 13:00:00+00:00",
+                "side": "LONG",
+                "net_r": -1.07836,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-11-17 16:15:00+00:00",
+                "exit_time": "2026-11-17 16:45:00+00:00",
+                "side": "LONG",
+                "net_r": -1.033728,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-11-20 15:30:00+00:00",
+                "exit_time": "2026-11-20 16:45:00+00:00",
+                "side": "SHORT",
+                "net_r": 1.54256,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-11-23 15:45:00+00:00",
+                "exit_time": "2026-11-23 18:00:00+00:00",
+                "side": "SHORT",
+                "net_r": -0.367812,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-11-24 15:30:00+00:00",
+                "exit_time": "2026-11-24 16:45:00+00:00",
+                "side": "SHORT",
+                "net_r": -0.435904,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-11-25 17:30:00+00:00",
+                "exit_time": "2026-11-25 17:45:00+00:00",
+                "side": "SHORT",
+                "net_r": -1.019322,
+                "exit_reason": "stop"
+              }
+            ]
+          }
+        }
+      },
+      "data": {
+        "bars": 10000,
+        "first_utc": "2026-07-02T18:45:00+00:00",
+        "last_utc": "2026-12-04T01:15:00+00:00",
+        "age_minutes_at_fetch": 5.96,
+        "stale_over_36h": false,
+        "reported_epoch_offset_seconds_now": 7200,
+        "historical_offsets_seconds": [
+          7200,
+          10800
+        ],
+        "server": "MetaQuotes-Demo",
+        "ohlc_sha256": "b12847c10e56036562d4fd866638fa35063fa64c254c0692fa5b86b4bd2ca45c"
+      }
+    },
+    {
+      "identifier": "DAX40_M15_OU_ONLY_Autonomous",
+      "symbol": "DAX40",
+      "source": "MT5",
+      "strategy_mode": "OU_ONLY",
+      "macro_mode": "Autonomous",
+      "macro_bias_input": 0,
+      "cost_parameters": {
+        "spread": 1.5,
+        "commission": 0.8,
+        "slippage": 0.8
+      },
+      "cost_runs": {
+        "1.0": {
+          "trades": 26,
+          "net_r": -3.994952,
+          "profit_factor_r": 0.730843,
+          "wins": 10,
+          "losses": 16,
+          "win_rate": 0.384615,
+          "max_drawdown_r": 6.261957,
+          "avg_r": -0.153652,
+          "funnel": {
+            "bars_evaluated": 9703,
+            "veto_session_hours": 3570,
+            "veto_random_walk": 358,
+            "regime_ou_mr_bars": 6301,
+            "regime_kalman_mom_bars": 2040,
+            "passed_ou_halflife": 5469,
+            "passed_yz_vol": 2040,
+            "passed_zscore_setup": 30,
+            "passed_turn_and_candle": 30,
+            "rejected_high_cost_to_sl": 0,
+            "rejected_low_rr": 0,
+            "trades_opened": 26
+          },
+          "first_trade": "2026-07-02 07:15:00+00:00",
+          "last_trade": "2026-12-03 09:00:00+00:00",
+          "trades_detail": [
+            {
+              "entry_time": "2026-07-02 07:15:00+00:00",
+              "exit_time": "2026-07-02 07:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.515749,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-06 08:15:00+00:00",
+              "exit_time": "2026-07-06 09:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.511319,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-07-16 07:30:00+00:00",
+              "exit_time": "2026-07-16 07:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.050202,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-20 08:00:00+00:00",
+              "exit_time": "2026-07-20 09:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.051223,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-22 09:30:00+00:00",
+              "exit_time": "2026-07-22 13:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.53559,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-08-14 15:00:00+00:00",
+              "exit_time": "2026-08-14 16:30:00+00:00",
+              "side": "LONG",
+              "net_r": -0.384701,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-17 07:45:00+00:00",
+              "exit_time": "2026-08-17 08:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.104871,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-08-27 14:30:00+00:00",
+              "exit_time": "2026-08-27 17:15:00+00:00",
+              "side": "LONG",
+              "net_r": 1.148692,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-31 08:30:00+00:00",
+              "exit_time": "2026-08-31 10:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.067201,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-03 06:00:00+00:00",
+              "exit_time": "2026-09-03 06:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.120623,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-04 07:30:00+00:00",
+              "exit_time": "2026-09-04 08:15:00+00:00",
+              "side": "LONG",
+              "net_r": -1.091716,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-09 07:15:00+00:00",
+              "exit_time": "2026-09-09 07:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.075702,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-16 09:00:00+00:00",
+              "exit_time": "2026-09-16 13:45:00+00:00",
+              "side": "LONG",
+              "net_r": 1.513735,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-16 19:45:00+00:00",
+              "exit_time": "2026-09-16 23:15:00+00:00",
+              "side": "LONG",
+              "net_r": 1.524675,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-18 08:00:00+00:00",
+              "exit_time": "2026-09-18 08:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.067143,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-22 08:45:00+00:00",
+              "exit_time": "2026-09-22 09:45:00+00:00",
+              "side": "LONG",
+              "net_r": 1.528334,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-22 10:30:00+00:00",
+              "exit_time": "2026-09-22 12:30:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.649875,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-09-24 08:45:00+00:00",
+              "exit_time": "2026-09-24 10:45:00+00:00",
+              "side": "LONG",
+              "net_r": 1.535449,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-10-05 07:15:00+00:00",
+              "exit_time": "2026-10-05 08:00:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.516087,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-10-12 06:00:00+00:00",
+              "exit_time": "2026-10-12 06:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.171271,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-10-16 09:00:00+00:00",
+              "exit_time": "2026-10-16 10:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.649991,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-16 16:15:00+00:00",
+              "exit_time": "2026-10-16 16:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.05933,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-10-20 08:15:00+00:00",
+              "exit_time": "2026-10-20 08:45:00+00:00",
+              "side": "LONG",
+              "net_r": 0.517857,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-10-27 11:15:00+00:00",
+              "exit_time": "2026-10-27 13:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.186291,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-24 08:45:00+00:00",
+              "exit_time": "2026-11-24 08:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.044585,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-12-03 09:00:00+00:00",
+              "exit_time": "2026-12-03 09:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.067715,
+              "exit_reason": "stop"
+            }
+          ]
+        },
+        "1.5": {
+          "trades": 26,
+          "net_r": -4.850148,
+          "profit_factor_r": 0.685667,
+          "wins": 10,
+          "losses": 16,
+          "win_rate": 0.384615,
+          "max_drawdown_r": 6.81575,
+          "avg_r": -0.186544,
+          "funnel": {
+            "bars_evaluated": 9703,
+            "veto_session_hours": 3570,
+            "veto_random_walk": 358,
+            "regime_ou_mr_bars": 6301,
+            "regime_kalman_mom_bars": 2040,
+            "passed_ou_halflife": 5469,
+            "passed_yz_vol": 2040,
+            "passed_zscore_setup": 32,
+            "passed_turn_and_candle": 32,
+            "rejected_high_cost_to_sl": 2,
+            "rejected_low_rr": 0,
+            "trades_opened": 26
+          },
+          "first_trade": "2026-07-02 07:15:00+00:00",
+          "last_trade": "2026-12-03 09:00:00+00:00",
+          "trades_detail": [
+            {
+              "entry_time": "2026-07-02 07:15:00+00:00",
+              "exit_time": "2026-07-02 07:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.486124,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-06 08:15:00+00:00",
+              "exit_time": "2026-07-06 09:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.479478,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-07-16 07:30:00+00:00",
+              "exit_time": "2026-07-16 07:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.075304,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-20 08:00:00+00:00",
+              "exit_time": "2026-07-20 09:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.076834,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-22 09:30:00+00:00",
+              "exit_time": "2026-07-22 13:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.515885,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-08-14 15:00:00+00:00",
+              "exit_time": "2026-08-14 16:30:00+00:00",
+              "side": "LONG",
+              "net_r": -0.419168,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-17 07:45:00+00:00",
+              "exit_time": "2026-08-17 08:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.157307,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-08-27 14:30:00+00:00",
+              "exit_time": "2026-08-27 17:15:00+00:00",
+              "side": "LONG",
+              "net_r": 1.119101,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-31 08:30:00+00:00",
+              "exit_time": "2026-08-31 10:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.100802,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-03 06:00:00+00:00",
+              "exit_time": "2026-09-03 06:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.180934,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-04 07:30:00+00:00",
+              "exit_time": "2026-09-04 08:15:00+00:00",
+              "side": "LONG",
+              "net_r": -1.137574,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-09 07:15:00+00:00",
+              "exit_time": "2026-09-09 07:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.113553,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-16 09:00:00+00:00",
+              "exit_time": "2026-09-16 13:45:00+00:00",
+              "side": "LONG",
+              "net_r": 1.483103,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-16 19:45:00+00:00",
+              "exit_time": "2026-09-16 23:15:00+00:00",
+              "side": "LONG",
+              "net_r": 1.499513,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-18 08:00:00+00:00",
+              "exit_time": "2026-09-18 08:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.100715,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-22 08:45:00+00:00",
+              "exit_time": "2026-09-22 09:45:00+00:00",
+              "side": "LONG",
+              "net_r": 1.505002,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-22 10:30:00+00:00",
+              "exit_time": "2026-09-22 12:30:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.666776,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-09-24 08:45:00+00:00",
+              "exit_time": "2026-09-24 10:45:00+00:00",
+              "side": "LONG",
+              "net_r": 1.515674,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-10-05 07:15:00+00:00",
+              "exit_time": "2026-10-05 08:00:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.486631,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-10-12 06:00:00+00:00",
+              "exit_time": "2026-10-12 06:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.256906,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-10-16 09:00:00+00:00",
+              "exit_time": "2026-10-16 10:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.678291,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-16 16:15:00+00:00",
+              "exit_time": "2026-10-16 16:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.088995,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-10-20 08:15:00+00:00",
+              "exit_time": "2026-10-20 08:45:00+00:00",
+              "side": "LONG",
+              "net_r": 0.489286,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-10-27 11:15:00+00:00",
+              "exit_time": "2026-10-27 13:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.208333,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-24 08:45:00+00:00",
+              "exit_time": "2026-11-24 08:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.066878,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-12-03 09:00:00+00:00",
+              "exit_time": "2026-12-03 09:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.101573,
+              "exit_reason": "stop"
+            }
+          ]
+        },
+        "2.0": {
+          "trades": 25,
+          "net_r": -4.362802,
+          "profit_factor_r": 0.702703,
+          "wins": 10,
+          "losses": 15,
+          "win_rate": 0.4,
+          "max_drawdown_r": 6.991024,
+          "avg_r": -0.174512,
+          "funnel": {
+            "bars_evaluated": 9704,
+            "veto_session_hours": 3570,
+            "veto_random_walk": 358,
+            "regime_ou_mr_bars": 6302,
+            "regime_kalman_mom_bars": 2040,
+            "passed_ou_halflife": 5470,
+            "passed_yz_vol": 2040,
+            "passed_zscore_setup": 67,
+            "passed_turn_and_candle": 67,
+            "rejected_high_cost_to_sl": 38,
+            "rejected_low_rr": 0,
+            "trades_opened": 25
+          },
+          "first_trade": "2026-07-02 07:15:00+00:00",
+          "last_trade": "2026-12-03 09:00:00+00:00",
+          "trades_detail": [
+            {
+              "entry_time": "2026-07-02 07:15:00+00:00",
+              "exit_time": "2026-07-02 07:30:00+00:00",
+              "side": "LONG",
+              "net_r": 1.456498,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-07-06 08:15:00+00:00",
+              "exit_time": "2026-07-06 09:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.447638,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-07-16 07:30:00+00:00",
+              "exit_time": "2026-07-16 07:30:00+00:00",
+              "side": "LONG",
+              "net_r": -1.100405,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-20 08:00:00+00:00",
+              "exit_time": "2026-07-20 09:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.102445,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-07-22 09:30:00+00:00",
+              "exit_time": "2026-07-22 13:15:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.49618,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-08-14 15:00:00+00:00",
+              "exit_time": "2026-08-14 16:30:00+00:00",
+              "side": "LONG",
+              "net_r": -0.453636,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-17 07:45:00+00:00",
+              "exit_time": "2026-08-17 08:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.209743,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-08-27 14:30:00+00:00",
+              "exit_time": "2026-08-27 17:15:00+00:00",
+              "side": "LONG",
+              "net_r": 1.089509,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-08-31 08:30:00+00:00",
+              "exit_time": "2026-08-31 10:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.134403,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-03 06:00:00+00:00",
+              "exit_time": "2026-09-03 06:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.241245,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-04 07:30:00+00:00",
+              "exit_time": "2026-09-04 08:15:00+00:00",
+              "side": "LONG",
+              "net_r": -1.183432,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-09 07:15:00+00:00",
+              "exit_time": "2026-09-09 07:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.151404,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-16 09:00:00+00:00",
+              "exit_time": "2026-09-16 13:45:00+00:00",
+              "side": "LONG",
+              "net_r": 1.45247,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-16 19:45:00+00:00",
+              "exit_time": "2026-09-16 23:15:00+00:00",
+              "side": "LONG",
+              "net_r": 1.474351,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-18 08:00:00+00:00",
+              "exit_time": "2026-09-18 08:00:00+00:00",
+              "side": "LONG",
+              "net_r": -1.134286,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-09-22 08:45:00+00:00",
+              "exit_time": "2026-09-22 09:45:00+00:00",
+              "side": "LONG",
+              "net_r": 1.481669,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-09-22 10:30:00+00:00",
+              "exit_time": "2026-09-22 12:30:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.683677,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-09-24 08:45:00+00:00",
+              "exit_time": "2026-09-24 10:45:00+00:00",
+              "side": "LONG",
+              "net_r": 1.495898,
+              "exit_reason": "tp2"
+            },
+            {
+              "entry_time": "2026-10-05 07:15:00+00:00",
+              "exit_time": "2026-10-05 08:00:00+00:00",
+              "side": "SHORT",
+              "net_r": 0.457174,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-10-16 09:00:00+00:00",
+              "exit_time": "2026-10-16 10:15:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.706591,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-10-16 16:15:00+00:00",
+              "exit_time": "2026-10-16 16:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.11866,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-10-20 08:15:00+00:00",
+              "exit_time": "2026-10-20 08:45:00+00:00",
+              "side": "LONG",
+              "net_r": 0.460714,
+              "exit_reason": "breakeven_stop"
+            },
+            {
+              "entry_time": "2026-10-27 11:15:00+00:00",
+              "exit_time": "2026-10-27 13:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -0.230375,
+              "exit_reason": "time_stop"
+            },
+            {
+              "entry_time": "2026-11-24 08:45:00+00:00",
+              "exit_time": "2026-11-24 08:45:00+00:00",
+              "side": "LONG",
+              "net_r": -1.08917,
+              "exit_reason": "stop"
+            },
+            {
+              "entry_time": "2026-12-03 09:00:00+00:00",
+              "exit_time": "2026-12-03 09:00:00+00:00",
+              "side": "SHORT",
+              "net_r": -1.13543,
+              "exit_reason": "stop"
+            }
+          ]
+        }
+      },
+      "chronological_splits_at_base_cost": {
+        "train": {
+          "bars": 6000,
+          "first_utc": "2026-06-26T12:00:00+00:00",
+          "last_utc": "2026-10-01T08:15:00+00:00",
+          "cost_1x": {
+            "trades": 18,
+            "net_r": 0.150287,
+            "profit_factor_r": 1.015552,
+            "wins": 8,
+            "losses": 10,
+            "win_rate": 0.444444,
+            "max_drawdown_r": 6.261957,
+            "avg_r": 0.008349,
+            "funnel": {
+              "bars_evaluated": 5730,
+              "veto_session_hours": 2124,
+              "veto_random_walk": 177,
+              "regime_ou_mr_bars": 3858,
+              "regime_kalman_mom_bars": 1264,
+              "passed_ou_halflife": 3454,
+              "passed_yz_vol": 1264,
+              "passed_zscore_setup": 22,
+              "passed_turn_and_candle": 22,
+              "rejected_high_cost_to_sl": 0,
+              "rejected_low_rr": 0,
+              "trades_opened": 18
+            },
+            "first_trade": "2026-07-02 07:15:00+00:00",
+            "last_trade": "2026-09-24 10:45:00+00:00",
+            "trades_detail": [
+              {
+                "entry_time": "2026-07-02 07:15:00+00:00",
+                "exit_time": "2026-07-02 07:30:00+00:00",
+                "side": "LONG",
+                "net_r": 1.515749,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-07-06 08:15:00+00:00",
+                "exit_time": "2026-07-06 09:15:00+00:00",
+                "side": "SHORT",
+                "net_r": 0.511319,
+                "exit_reason": "breakeven_stop"
+              },
+              {
+                "entry_time": "2026-07-16 07:30:00+00:00",
+                "exit_time": "2026-07-16 07:30:00+00:00",
+                "side": "LONG",
+                "net_r": -1.050202,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-07-20 08:00:00+00:00",
+                "exit_time": "2026-07-20 09:15:00+00:00",
+                "side": "SHORT",
+                "net_r": -1.051223,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-07-22 09:30:00+00:00",
+                "exit_time": "2026-07-22 13:15:00+00:00",
+                "side": "SHORT",
+                "net_r": 0.53559,
+                "exit_reason": "breakeven_stop"
+              },
+              {
+                "entry_time": "2026-08-14 15:00:00+00:00",
+                "exit_time": "2026-08-14 16:30:00+00:00",
+                "side": "LONG",
+                "net_r": -0.384701,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-08-17 07:45:00+00:00",
+                "exit_time": "2026-08-17 08:00:00+00:00",
+                "side": "LONG",
+                "net_r": -1.104871,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-08-27 14:30:00+00:00",
+                "exit_time": "2026-08-27 17:15:00+00:00",
+                "side": "LONG",
+                "net_r": 1.148692,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-08-31 08:30:00+00:00",
+                "exit_time": "2026-08-31 10:00:00+00:00",
+                "side": "LONG",
+                "net_r": -1.067201,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-09-03 06:00:00+00:00",
+                "exit_time": "2026-09-03 06:45:00+00:00",
+                "side": "LONG",
+                "net_r": -1.120623,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-09-04 07:30:00+00:00",
+                "exit_time": "2026-09-04 08:15:00+00:00",
+                "side": "LONG",
+                "net_r": -1.091716,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-09-09 07:15:00+00:00",
+                "exit_time": "2026-09-09 07:45:00+00:00",
+                "side": "LONG",
+                "net_r": -1.075702,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-09-16 09:00:00+00:00",
+                "exit_time": "2026-09-16 13:45:00+00:00",
+                "side": "LONG",
+                "net_r": 1.513735,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-09-16 19:45:00+00:00",
+                "exit_time": "2026-09-16 23:15:00+00:00",
+                "side": "LONG",
+                "net_r": 1.524675,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-09-18 08:00:00+00:00",
+                "exit_time": "2026-09-18 08:00:00+00:00",
+                "side": "LONG",
+                "net_r": -1.067143,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-09-22 08:45:00+00:00",
+                "exit_time": "2026-09-22 09:45:00+00:00",
+                "side": "LONG",
+                "net_r": 1.528334,
+                "exit_reason": "tp2"
+              },
+              {
+                "entry_time": "2026-09-22 10:30:00+00:00",
+                "exit_time": "2026-09-22 12:30:00+00:00",
+                "side": "SHORT",
+                "net_r": -0.649875,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-09-24 08:45:00+00:00",
+                "exit_time": "2026-09-24 10:45:00+00:00",
+                "side": "LONG",
+                "net_r": 1.535449,
+                "exit_reason": "tp2"
+              }
+            ]
+          }
+        },
+        "validation": {
+          "bars": 2000,
+          "first_utc": "2026-10-01T08:30:00+00:00",
+          "last_utc": "2026-11-03T03:15:00+00:00",
+          "cost_1x": {
+            "trades": 6,
+            "net_r": -2.032939,
+            "profit_factor_r": 0.337132,
+            "wins": 2,
+            "losses": 4,
+            "win_rate": 0.333333,
+            "max_drawdown_r": 2.880592,
+            "avg_r": -0.338823,
+            "funnel": {
+              "bars_evaluated": 1825,
+              "veto_session_hours": 683,
+              "veto_random_walk": 81,
+              "regime_ou_mr_bars": 1235,
+              "regime_kalman_mom_bars": 271,
+              "passed_ou_halflife": 975,
+              "passed_yz_vol": 271,
+              "passed_zscore_setup": 6,
+              "passed_turn_and_candle": 6,
+              "rejected_high_cost_to_sl": 0,
+              "rejected_low_rr": 0,
+              "trades_opened": 6
+            },
+            "first_trade": "2026-10-05 07:15:00+00:00",
+            "last_trade": "2026-10-27 13:00:00+00:00",
+            "trades_detail": [
+              {
+                "entry_time": "2026-10-05 07:15:00+00:00",
+                "exit_time": "2026-10-05 08:00:00+00:00",
+                "side": "SHORT",
+                "net_r": 0.516087,
+                "exit_reason": "breakeven_stop"
+              },
+              {
+                "entry_time": "2026-10-12 06:00:00+00:00",
+                "exit_time": "2026-10-12 06:00:00+00:00",
+                "side": "LONG",
+                "net_r": -1.171271,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-10-16 09:00:00+00:00",
+                "exit_time": "2026-10-16 10:15:00+00:00",
+                "side": "SHORT",
+                "net_r": -0.649991,
+                "exit_reason": "time_stop"
+              },
+              {
+                "entry_time": "2026-10-16 16:15:00+00:00",
+                "exit_time": "2026-10-16 16:45:00+00:00",
+                "side": "LONG",
+                "net_r": -1.05933,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-10-20 08:15:00+00:00",
+                "exit_time": "2026-10-20 08:45:00+00:00",
+                "side": "LONG",
+                "net_r": 0.517857,
+                "exit_reason": "breakeven_stop"
+              },
+              {
+                "entry_time": "2026-10-27 11:15:00+00:00",
+                "exit_time": "2026-10-27 13:00:00+00:00",
+                "side": "SHORT",
+                "net_r": -0.186291,
+                "exit_reason": "time_stop"
+              }
+            ]
+          }
+        },
+        "oos": {
+          "bars": 2000,
+          "first_utc": "2026-11-03T03:30:00+00:00",
+          "last_utc": "2026-12-04T01:15:00+00:00",
+          "cost_1x": {
+            "trades": 2,
+            "net_r": -2.1123,
+            "profit_factor_r": 0.0,
+            "wins": 0,
+            "losses": 2,
+            "win_rate": 0.0,
+            "max_drawdown_r": 2.1123,
+            "avg_r": -1.05615,
+            "funnel": {
+              "bars_evaluated": 1848,
+              "veto_session_hours": 670,
+              "veto_random_walk": 78,
+              "regime_ou_mr_bars": 1118,
+              "regime_kalman_mom_bars": 378,
+              "passed_ou_halflife": 950,
+              "passed_yz_vol": 378,
+              "passed_zscore_setup": 2,
+              "passed_turn_and_candle": 2,
+              "rejected_high_cost_to_sl": 0,
+              "rejected_low_rr": 0,
+              "trades_opened": 2
+            },
+            "first_trade": "2026-11-24 08:45:00+00:00",
+            "last_trade": "2026-12-03 09:00:00+00:00",
+            "trades_detail": [
+              {
+                "entry_time": "2026-11-24 08:45:00+00:00",
+                "exit_time": "2026-11-24 08:45:00+00:00",
+                "side": "LONG",
+                "net_r": -1.044585,
+                "exit_reason": "stop"
+              },
+              {
+                "entry_time": "2026-12-03 09:00:00+00:00",
+                "exit_time": "2026-12-03 09:00:00+00:00",
+                "side": "SHORT",
+                "net_r": -1.067715,
+                "exit_reason": "stop"
+              }
+            ]
+          }
+        }
+      },
+      "data": {
+        "bars": 10000,
+        "first_utc": "2026-06-26T12:00:00+00:00",
+        "last_utc": "2026-12-04T01:15:00+00:00",
+        "age_minutes_at_fetch": 5.96,
+        "stale_over_36h": false,
+        "reported_epoch_offset_seconds_now": 7200,
+        "historical_offsets_seconds": [
+          7200,
+          10800
+        ],
+        "server": "MetaQuotes-Demo",
+        "ohlc_sha256": "dd63133fe0d5609e196e34c128ea2d2bbfba1f1e451eee216f0742279b3eb445"
+      }
+    },
+    {
+      "identifier": "UK100_M15_OU_ONLY_Autonomous",
+      "symbol": "UK100",
+      "status": "STALE_FEED_NOT_TESTED",
+      "data": {
+        "bars": 10000,
+        "first_utc": "2022-08-30T05:30:00+00:00",
+        "last_utc": "2026-05-15T11:00:00+00:00",
+        "age_minutes_at_fetch": 291740.96,
+        "stale_over_36h": true,
+        "reported_epoch_offset_seconds_now": 7200,
+        "historical_offsets_seconds": [
+          7200,
+          10800
+        ],
+        "server": "MetaQuotes-Demo",
+        "ohlc_sha256": "58df56a7ae958fb4cf216a19f493f3ce61e3a32bc0e6a23f3e591323527ee34c"
+      }
+    }
+  ]
+}

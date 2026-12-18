@@ -1,0 +1,40 @@
+{
+  "classification": "TRAWMA_12H_COOLDOWN_NET_DECOMPOSITION",
+  "source_result_path": "C:\\Users\\piard\\Desktop\\MegalordProject\\backtests\\2026-12-02-trawma-raw-12h-cooldown\\results.json",
+  "source_result_sha256": "53fdaefdcb1365d892197e00a2a7f65a74148021c03f99a4fcd7dbc4bcc34ee6",
+  "source_trades_path": "C:\\Users\\piard\\Desktop\\TrawmaProject\\reports\\frozen_crypto_holdout_20261023\\runs\\20261202T055622037071Z\\trades.csv",
+  "source_trades_sha256": "d7de15a36ae3e512863e9d9c597bd49f5f5f48ecc30279ceeee7e33367291fa1",
+  "reproduction_rule": "Sort source trades by entry_time; across all engine cells apply a 12-hour same-symbol cooldown from each admitted entry; count CLOSED trades with entry_time at or after the frozen prospective_start_utc.",
+  "cohort": {
+    "trades": 103,
+    "win_count_primary": 53,
+    "win_rate_pct_primary": 51.4563
+  },
+  "r_decomposition": {
+    "gross_r": 2.234194,
+    "baseline_4bps_each_side_plus_funding": {
+      "commission_r_4bps": 9.127118,
+      "historical_funding_r": 0.007543,
+      "total_cost_r": 9.13466,
+      "net_r": -6.900466
+    },
+    "primary_5bps_commission_plus_2bps_slippage_each_side_plus_funding": {
+      "combined_7bps_each_side_fee_slippage_r": 15.972456,
+      "historical_funding_r": 0.007543,
+      "total_cost_r": 15.979999,
+      "net_r": -13.745805
+    },
+    "stress_9bps_each_side_fee_slippage_plus_funding": {
+      "total_cost_r": 20.543558,
+      "net_r": -18.309364
+    }
+  },
+  "per_trade_primary": {
+    "gross_mean_r": 0.021691,
+    "all_in_cost_mean_r": 0.155146,
+    "net_mean_r": -0.133454
+  },
+  "primary_profit_factor": 0.749674,
+  "interpretation": "The -13.745805R figure is primary net PnL, not cost. Main all-in modeled costs are 15.979999R; the cohort starts at +2.234193R gross.",
+  "execution": "Historical replay; no live orders."
+}

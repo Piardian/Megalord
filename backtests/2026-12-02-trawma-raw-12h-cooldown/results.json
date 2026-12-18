@@ -1,0 +1,72 @@
+{
+  "classification": "RAW_BINANCE_TRAWMA_REPLAY_WITH_12H_SYMBOL_COOLDOWN",
+  "source_summary": "C:\\Users\\piard\\Desktop\\TrawmaProject\\reports\\frozen_crypto_holdout_20261023\\runs\\20261202T055622037071Z\\summary.json",
+  "source_trades_sha256": "d7de15a36ae3e512863e9d9c597bd49f5f5f48ecc30279ceeee7e33367291fa1",
+  "prospective_start_utc": "2026-10-23T08:45:00+00:00",
+  "cooldown_hours": 12,
+  "cooldown_scope": "across Trawma cells sharing the same symbol; prior warmup entries seed the cooldown",
+  "primary_cost": {
+    "trades": 103,
+    "net_r": -13.745805,
+    "pf": 0.749674,
+    "wins": 53,
+    "win_rate_pct": 51.4563
+  },
+  "stress_cost": {
+    "trades": 103,
+    "net_r": -18.309364,
+    "pf": 0.680107,
+    "wins": 51,
+    "win_rate_pct": 49.5146
+  },
+  "by_engine_primary": {
+    "cvd_momentum": {
+      "trades": 96,
+      "net_r": -10.188592,
+      "pf": 0.795384,
+      "wins": 50,
+      "win_rate_pct": 52.0833
+    },
+    "orderflow_absorption": {
+      "trades": 7,
+      "net_r": -3.557213,
+      "pf": 0.304972,
+      "wins": 3,
+      "win_rate_pct": 42.8571
+    }
+  },
+  "by_engine_stress": {
+    "cvd_momentum": {
+      "trades": 96,
+      "net_r": -14.164376,
+      "pf": 0.726548,
+      "wins": 48,
+      "win_rate_pct": 50.0
+    },
+    "orderflow_absorption": {
+      "trades": 7,
+      "net_r": -4.144988,
+      "pf": 0.237709,
+      "wins": 3,
+      "win_rate_pct": 42.8571
+    }
+  },
+  "raw_market_data_hashes": {
+    "BNBUSDT_funding_raw.json": "4288722d2daa69b45481f6d9d669257680167a1e1d2b54f544cc6b3ca5004325",
+    "BNBUSDT_klines_raw.json": "0d1237e05f477b775ee3a7c3661f0495c4d60aaeaac717e9921666b5b4f4471f",
+    "BTCUSDT_funding_raw.json": "2c5f7f9805304b6158b2a38de2bfd6353f2261b165c30639cd929799f6bdcbbc",
+    "BTCUSDT_klines_raw.json": "c5d806d6a089c0cc7259f16448abcb1807de8c5c9ae1b4040bffc4ae66a4be50",
+    "DOGEUSDT_funding_raw.json": "518d711e84aaaaaedc6d4f85921b2b3a8023f71061d639b3f197b7f74be97615",
+    "DOGEUSDT_klines_raw.json": "e8c244d717dcd20092d7d5e9770f9d6214ab5264257c33582ba34a42c81ea83a",
+    "LINKUSDT_funding_raw.json": "b591b62059022453d1ef3d2b9256cc98aadcf3e347d1453ba9a1386cb9762014",
+    "LINKUSDT_klines_raw.json": "132f2955aee66a573ce6842ccd21dc412752d3b83845d106b23ca5005dab2987",
+    "SOLUSDT_funding_raw.json": "4f4c4fdcdf859d4178d909bdc909ef957b21aa6dc90390079b77022b25886fbf",
+    "SOLUSDT_klines_raw.json": "7695fc322cf405fdce932586948366c88b2dcb2fb39777fcb81c51162b49197c",
+    "XRPUSDT_funding_raw.json": "ee0cc21b0efb236796644eb99cf2d718609158620e21c19f44fa1ace46ebf849",
+    "XRPUSDT_klines_raw.json": "bb5dd29cc830d668b7bfd2c4c56dc40b9a69f0fb9318a8b3c0311b7dcacc321e"
+  },
+  "reading": {
+    "status": "NO_EXECUTABLE_HISTORICAL_RULE",
+    "reason": "Reading crypto feature records explicitly disable execution and mark edge unproven; no historical entry/exit policy is encoded."
+  }
+}

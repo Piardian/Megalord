@@ -1,0 +1,234 @@
+{
+  "generated_at_utc": "2026-12-04T12:08:22.245378+00:00",
+  "classification": "MEGALORD_RESEARCH_ONLY_EXTERNAL_TRAWMA_H1_EVIDENCE",
+  "source": {
+    "protocol": "C:\\Users\\piard\\Desktop\\TrawmaProject\\reports\\strict_multiyear_validation_20261023\\protocol.json",
+    "summary": "C:\\Users\\piard\\Desktop\\TrawmaProject\\reports\\strict_multiyear_validation_20261023\\summary.json",
+    "decision": "C:\\Users\\piard\\Desktop\\TrawmaProject\\reports\\strict_multiyear_validation_20261023\\decision.json",
+    "protocol_sha256_actual": "79ce1dd3319fc0358b1c3248912ba4146ea10251191ad3085286585783ac9abb",
+    "protocol_sha256_in_summary": "79ce1dd3319fc0358b1c3248912ba4146ea10251191ad3085286585783ac9abb",
+    "protocol_hash_matches_summary": true,
+    "protocol_asof_utc": "2026-10-23 11:30:00+00:00",
+    "strategy": "CVD momentum; original parameters and original 4bps risk/eligibility guard frozen; no parameter fitting or winner removal",
+    "fold_policy": "Only trades whose entry and entire exit bar lie inside a fold; crossing trades purged. Historical data already viewed: not virgin OOS. Causal warmup can use earlier past bars; no refit.",
+    "execution": "Compare original engine with corrected last-bar management, adverse stop gaps, and conservative TP1/BE collisions. Friction deducted per executed notional; not order-book replay."
+  },
+  "candidate": {
+    "predeclared_four_asset_arm": {
+      "symbols": [
+        "BTCUSD",
+        "SOLUSD",
+        "DOGUSD",
+        "XRPUSD"
+      ],
+      "timeframe": "H1",
+      "population": "minute:all_H1",
+      "primary": {
+        "trades": 2757,
+        "net_r": 101.57496232993522,
+        "pf": 1.0804111560085072,
+        "mean_r": 0.036842568853803125,
+        "p": 0.07669070569907525,
+        "closed_trade_dd_r": 45.23593060264013
+      },
+      "stress": {
+        "trades": 2757,
+        "net_r": 46.06944840707414,
+        "pf": 1.0356453634303942,
+        "mean_r": 0.016709992167963053,
+        "p": 0.42202553977829854,
+        "closed_trade_dd_r": 68.14791500909324
+      },
+      "folds_primary": {
+        "train_2019_2022": {
+          "trades": 983,
+          "net_r": 86.8098397427612,
+          "pf": 1.201751721342043,
+          "mean_r": 0.08831112893465025,
+          "block_ci95": [
+            0.004314022257001844,
+            0.1735267468558459
+          ]
+        },
+        "validation_2023": {
+          "trades": 453,
+          "net_r": -27.303368254690003,
+          "pf": 0.8761012094796289,
+          "mean_r": -0.06027233610306844,
+          "block_ci95": [
+            -0.1962259086013699,
+            0.07511779002176219
+          ]
+        },
+        "retrospective_test_2024_2026": {
+          "trades": 1320,
+          "net_r": 41.42726525363699,
+          "pf": 1.0676312675759954,
+          "mean_r": 0.0313842918588159,
+          "block_ci95": [
+            -0.04881633487239936,
+            0.1131976450600959
+          ]
+        }
+      },
+      "folds_stress": {
+        "train_2019_2022": {
+          "trades": 983,
+          "net_r": 70.0933342177122,
+          "pf": 1.15970741703766,
+          "mean_r": 0.07130552819706226,
+          "block_ci95": null
+        },
+        "validation_2023": {
+          "trades": 453,
+          "net_r": -38.03176458015638,
+          "pf": 0.8320729968700954,
+          "mean_r": -0.0839553301990207,
+          "block_ci95": null
+        },
+        "retrospective_test_2024_2026": {
+          "trades": 1320,
+          "net_r": 13.38569461626553,
+          "pf": 1.0213462461869556,
+          "mean_r": 0.0101406777395951,
+          "block_ci95": null
+        }
+      }
+    },
+    "sol_h1_research_candidate": {
+      "symbol": "SOLUSD",
+      "timeframe": "H1",
+      "population": "minute:SOLUSDT_H1",
+      "primary": {
+        "trades": 578,
+        "net_r": 73.54429499991981,
+        "pf": 1.3057049769464106,
+        "mean_r": 0.12723926470574362,
+        "p": 0.00549417177413147,
+        "closed_trade_dd_r": 9.951249702094735
+      },
+      "stress": {
+        "trades": 578,
+        "net_r": 65.19067378291267,
+        "pf": 1.2664375397296832,
+        "mean_r": 0.11278663284240946,
+        "p": 0.013776464261308708,
+        "closed_trade_dd_r": 10.314372738227625
+      },
+      "folds_primary": {
+        "train_2019_2022": {
+          "trades": 175,
+          "net_r": 31.073520193666617,
+          "pf": 1.4403979696136588,
+          "mean_r": 0.1775629725352378,
+          "block_ci95": [
+            0.025219098553804484,
+            0.3347564233304435
+          ]
+        },
+        "validation_2023": {
+          "trades": 108,
+          "net_r": 12.759032958162182,
+          "pf": 1.2942851620738525,
+          "mean_r": 0.11813919405705724,
+          "block_ci95": [
+            -0.09317850953116558,
+            0.3323131585270995
+          ]
+        },
+        "retrospective_test_2024_2026": {
+          "trades": 295,
+          "net_r": 29.71174184809102,
+          "pf": 1.2345806948804605,
+          "mean_r": 0.10071776897657973,
+          "block_ci95": [
+            -0.02181837435044999,
+            0.22701564685416709
+          ]
+        }
+      },
+      "folds_stress": {
+        "train_2019_2022": {
+          "trades": 175,
+          "net_r": 29.18914561522579,
+          "pf": 1.4085680783609407,
+          "mean_r": 0.16679511780129022,
+          "block_ci95": null
+        },
+        "validation_2023": {
+          "trades": 108,
+          "net_r": 11.06972789078295,
+          "pf": 1.2504861691855436,
+          "mean_r": 0.1024974804702125,
+          "block_ci95": null
+        },
+        "retrospective_test_2024_2026": {
+          "trades": 295,
+          "net_r": 24.93180027690393,
+          "pf": 1.1932102534867415,
+          "mean_r": 0.08451457720984383,
+          "block_ci95": null
+        }
+      },
+      "selection_warning": "SOL-only is an exploratory subset selected after seeing historical cells; do not call it independent OOS."
+    },
+    "corrected_execution_sensitivity": {
+      "all_h1_primary": {
+        "trades": 2802,
+        "net_r": -56.70795815392861,
+        "pf": 0.9558821546733439,
+        "mean_r": -0.0202383862076833,
+        "p": 0.2984537097061582,
+        "closed_trade_dd_r": 122.0649046454009
+      },
+      "all_h1_stress": {
+        "trades": 2802,
+        "net_r": -113.11865594136138,
+        "pf": 0.9139883173375848,
+        "mean_r": -0.04037068377636024,
+        "p": 0.038207105458505634,
+        "closed_trade_dd_r": 158.65642827467812
+      },
+      "sol_h1_primary": {
+        "trades": 588,
+        "net_r": 37.334567690888065,
+        "pf": 1.1523308430268047,
+        "mean_r": 0.06349416273960555,
+        "p": 0.13687472493830014,
+        "closed_trade_dd_r": 10.926869449372273
+      },
+      "sol_h1_stress": {
+        "trades": 588,
+        "net_r": 28.86609740515077,
+        "pf": 1.115796285577481,
+        "mean_r": 0.049092002389712196,
+        "p": 0.2499286073550578,
+        "closed_trade_dd_r": 12.502104459195232
+      }
+    }
+  },
+  "decision": {
+    "source_decision": {
+      "gates": {
+        "full_net_positive": true,
+        "test_net_positive": true,
+        "test_pf_at_least_1_10": false,
+        "full_primary_block_ci_lower_positive": false,
+        "test_primary_block_ci_lower_positive": false,
+        "stress_full_and_test_positive": true,
+        "at_least_two_test_years_positive": true
+      },
+      "historical_robustness_pass": false,
+      "real_money_readiness_proven": false,
+      "verdict": "NET_POSITIVE_UNDER_MODEL_BUT_DEPLOYMENT_CLAIM_NOT_VALIDATED",
+      "reason": "The full portfolio and last historical test mean confidence intervals include zero; test PF is below the predeclared gate. Already-viewed splits are not virgin OOS. Broker execution transfer remains unproven."
+    },
+    "historical_edge_candidate": true,
+    "historical_robustness_pass": false,
+    "real_money_readiness_proven": false,
+    "megalord_production_enabled": true,
+    "megalord_crypto_execution_enabled": false,
+    "mt5_crypto_allowed": false,
+    "promotion_allowed": false
+  }
+}

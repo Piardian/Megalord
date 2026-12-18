@@ -1,0 +1,78 @@
+{
+  "generated_at_utc": "2026-12-02T12:41:04.902900+00:00",
+  "method": "signals regenerated from historical OHLC; recorded trade ledgers are not inputs",
+  "engines": {
+    "begonya00": {
+      "status": "included",
+      "source": "HistoricalEngineSignalGenerator / MT5 M15"
+    },
+    "pragma": {
+      "status": "included_when_data_valid",
+      "source": "Pragma M1 parquet",
+      "known_issue": "duplicate/non-increasing timestamps in November parquet"
+    },
+    "trawma": {
+      "status": "included",
+      "source": "Trawma historical simulator"
+    },
+    "stigma": {
+      "status": "included",
+      "source": "Stigma historical backtest"
+    },
+    "checklist_trigger": {
+      "status": "not_in_common_2025_run",
+      "source": "historical replay exists, but available data is short Nov-2026 slices",
+      "coverage": {
+        "status": "historical_ohlc_available",
+        "files": 62,
+        "samples": [
+          {
+            "symbol": "AAVEUSD",
+            "bars": 500,
+            "start": "2026-11-25T21:15:00+00:00",
+            "end": "2026-12-01T02:00:00+00:00"
+          },
+          {
+            "symbol": "ADAUSD",
+            "bars": 500,
+            "start": "2026-11-27T07:45:00+00:00",
+            "end": "2026-12-02T12:30:00+00:00"
+          },
+          {
+            "symbol": "APTUSD",
+            "bars": 500,
+            "start": "2026-11-12T20:30:00+00:00",
+            "end": "2026-11-18T01:15:00+00:00"
+          },
+          {
+            "symbol": "ARBUSD",
+            "bars": 500,
+            "start": "2026-11-27T07:45:00+00:00",
+            "end": "2026-12-02T12:30:00+00:00"
+          },
+          {
+            "symbol": "ARKMUSD",
+            "bars": 500,
+            "start": "2026-11-26T01:15:00+00:00",
+            "end": "2026-12-01T06:00:00+00:00"
+          }
+        ],
+        "note": "Current files are short slices, not 1m/3m/1y coverage."
+      }
+    },
+    "reading": {
+      "status": "not_in_common_2025_run",
+      "source": "separate research replay scripts; no verified adapter to Megalord trade contract"
+    },
+    "convexity_v2": {
+      "status": "macro_gate_only",
+      "source": "macro compass; not a standalone trade engine"
+    }
+  },
+  "artifacts": {
+    "three_window_backtest": "C:\\Users\\piard\\Desktop\\MegalordProject\\megalord_2025_verified_3months.json",
+    "warning": "The three-window result is partial engine coverage and pre-cost R; it must not be presented as full Megalord performance.",
+    "checklist_replay_report": "C:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\evidence\\replay\\historical-market-replay-batch-report.json",
+    "checklist_replay_dataset": "C:\\Users\\piard\\.gemini\\antigravity\\scratch\\swing-bos-core\\evidence\\replay\\research-dataset.json"
+  }
+}

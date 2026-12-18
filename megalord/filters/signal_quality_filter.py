@@ -33,11 +33,14 @@ class SignalQualityFilter:
         self.max_spread_to_sl_ratio = float(cfg.get("max_spread_to_sl_ratio", 0.10))
         self.max_entry_drift_r = float(cfg.get("max_entry_drift_r", 0.25))
         self.min_tp1_rr = float(cfg.get("min_tp1_rr", 0.60))
-        self.min_tp2_rr = float(cfg.get("min_tp2_rr", 1.50))
+        self.min_tp2_rr = float(cfg.get("min_tp2_rr", 2.00))
+        self.require_tp2 = bool(cfg.get("require_tp2", False))
         self.min_score = int(cfg.get("min_score", 60))
         self.require_sl = bool(cfg.get("require_sl", True))
         self.require_entry = bool(cfg.get("require_entry", True))
         self.veto_trend_htf_conflict = bool(cfg.get("veto_trend_htf_conflict", True))
+        raw_max_cost_r = cfg.get("max_estimated_cost_r")
+        self.max_estimated_cost_r: Optional[float] = float(raw_max_cost_r) if raw_max_cost_r is not None else None
 
         # Weekend schedule configuration (traditional FX/Indices closed Fri 21:00 - Sun 21:00 UTC)
         weekend_cfg = cfg.get("weekend_trading", {})
@@ -49,6 +52,11 @@ class SignalQualityFilter:
             "LINKUSD", "NEARUSD", "OPUSD", "PENDLEUSD", "PENGUUSD", "PEPEUSD", "RENDERUSD",
             "RVNUSD", "SANDUSD", "SEIUSD", "SHIBUSD", "SUIUSD", "TAOUSD", "UNIUSD", "VIRTUALUSD",
             "WIFUSD", "WLDUSD", "DOGEUSD",
+            "BNBUSD", "ZECUSD", "ENAUSD", "TRXUSD", "HBARUSD", "ONDOUSD", "FILUSD", "ZROUSD",
+            "ICPUSD", "POLUSD", "CAKEUSD", "STRKUSD", "RAYUSD", "BLURUSD", "TIAUSD", "CRVUSD",
+            "ALGOUSD", "ATOMUSD", "MANAUSD", "AXSUSD", "DYDXUSD", "JTOUSD", "PYTHUSD", "JUPUSD",
+            "RUNEUSD", "KAVAUSD", "HYPEUSD", "XLMUSD", "PUMPUSD", "TRUMPUSD", "ASTERUSD",
+            "WLFIUSD", "LDOUSD", "ORDIUSD",
         }
         allowed = weekend_cfg.get("allowed_symbols")
         self.weekend_allowed_symbols: Set[str] = (set(allowed) | default_crypto) if allowed else default_crypto
@@ -68,6 +76,49 @@ class SignalQualityFilter:
         # Subtraction of nearby prices can represent an exact 1R target as
         # 0.99999999999994. Preserve the threshold, tolerate only roundoff.
         return value < minimum and not math.isclose(value, minimum, rel_tol=1e-12, abs_tol=1e-12)
+
+    @staticmethod
+    def _estimate_roundtrip_cost_r(
+        symbol: str,
+        entry_price: float,
+        stop_dist: float,
+        metadata: Optional[Dict[str, Any]] = None,
+    ) -> float:
+        """Deterministic round-trip cost-to-risk estimate matching Binance / The5ers models."""
+        norm = str(symbol).upper().replace("/", "").replace("-", "").replace("_", "").strip()
+        meta = metadata or {}
+        crypto_tokens = (
+            "BTC", "ETH", "SOL", "XRP", "LTC", "DOG", "BNB", "ADA", "AVAX", "LINK", "SUI",
+            "NEAR", "APT", "ARB", "OP", "INJ", "FET", "RENDER", "TAO", "WIF", "PEPE", "BONK",
+            "SHIB", "UNI", "AAVE", "DOT", "ATOM", "FIL", "TIA", "SEI", "PENDLE", "ENA", "LDO",
+            "HYPE", "ORDI", "ZEC", "TRX", "HBAR", "ONDO", "ZRO", "ICP", "POL", "CAKE", "STRK",
+            "RAY", "BLUR", "CRV", "ALGO", "MANA", "AXS", "DYDX", "JTO", "PYTH", "JUP", "RUNE",
+            "KAVA", "XLM", "PUMP", "TRUMP", "ASTER", "WLFI", "VIRTUAL", "WLD", "PENGU", "FLOKI",
+            "GALA", "SAND", "CHZ", "DASH", "BCH", "ARKM", "IO", "RVN",
+        )
+        if any(tok in norm for tok in crypto_tokens) or norm.endswith("USDT") or norm.endswith("BUSD"):
+            order_type = str(meta.get("execution_venue_order_type", "")).upper()
+            is_maker = bool(meta.get("maker_entry", False)) or order_type in ("GTX", "POST_ONLY")
+            bps = 7.5 if is_maker else 13.0
+        elif "XAU" in norm or "GOLD" in norm:
+            bps = 1.4
+        elif any(idx in norm for idx in ("NAS100", "US100", "USTEC", "SPX500", "US500", "SPX", "US30", "DJI", "GER40", "DE40", "UK100")):
+            bps = 1.3
+        elif "JPY" in norm or "USD" not in norm:
+            bps = 1.2
+        else:
+            bps = 0.85
+
+        modeled_cost_price = entry_price * (bps / 10000.0)
+        spread_meta = meta.get("spread_price")
+        if spread_meta is not None:
+            try:
+                sp_f = float(spread_meta)
+                if math.isfinite(sp_f) and sp_f > 0:
+                    modeled_cost_price = max(modeled_cost_price, sp_f)
+            except (TypeError, ValueError):
+                pass
+        return round(modeled_cost_price / stop_dist, 6)
 
     @staticmethod
     def _age_seconds(signal: TradeSignal) -> Optional[float]:
@@ -139,7 +190,7 @@ class SignalQualityFilter:
             "AUDJPY", "CADJPY", "NZDJPY", "EURAUD", "EURCAD", "EURNZD", "GBPCAD", "GBPNZD",
             "AUDCAD", "AUDCHF", "AUDNZD"
         }
-        if norm_sym in EXOTIC_CROSSES:
+        if signal.engine_name != "Reading" and norm_sym in EXOTIC_CROSSES:
             return SignalQualityResult(
                 False, 0, "EXOTIC_CROSS_EXCLUDED",
                 f"Egzotik çapraz parite ({signal.symbol}) portföy risk politikası gereği devre dışı bırakılmıştır."
@@ -179,6 +230,17 @@ class SignalQualityFilter:
                 return SignalQualityResult(False, 0, "QUALITY_INVALID_SL_DISTANCE", "Stop-loss distance is zero or invalid.", metrics)
             metrics["stop_distance"] = stop_dist
 
+            est_cost_r = self._estimate_roundtrip_cost_r(norm_sym, entry_f, stop_dist, signal.metadata)
+            metrics["estimated_cost_r"] = est_cost_r
+            if self.max_estimated_cost_r is not None and est_cost_r > self.max_estimated_cost_r:
+                return SignalQualityResult(
+                    False,
+                    0,
+                    "QUALITY_COST_TO_RISK_TOO_HIGH",
+                    f"Estimated round-trip cost {est_cost_r:.3f}R exceeds allowed {self.max_estimated_cost_r:.3f}R.",
+                    metrics,
+                )
+
             tp1 = getattr(signal, "tp1_price", 0.0)
             if self._finite_positive(tp1):
                 reward1 = float(tp1) - entry_f if direction == "LONG" else entry_f - float(tp1)
@@ -199,11 +261,28 @@ class SignalQualityFilter:
                 rr = reward / stop_dist
                 metrics["tp2_rr"] = round(rr, 4)
                 if self._below_rr(rr, self.min_tp2_rr):
-                    return SignalQualityResult(False, 0, "QUALITY_LOW_TP2_RR", f"TP2 reward/risk {rr:.2f} is below minimum {self.min_tp2_rr:.2f}.", metrics)
+                    return SignalQualityResult(False, 0, "QUALITY_LOW_TP2_RR", f"TP2 (liquidity pool) reward/risk {rr:.2f}R is below minimum {self.min_tp2_rr:.2f}R.", metrics)
             else:
                 metrics["tp2_rr"] = None
+                if self.require_tp2:
+                    return SignalQualityResult(False, 0, "QUALITY_MISSING_TP2", "Liquidity pool target (TP2) is missing; new entry blocked.", metrics)
 
             metadata = signal.metadata or {}
+            pool_rr_meta = metadata.get("liquidity_pool_rr")
+            if pool_rr_meta is not None:
+                try:
+                    pool_rr_f = float(pool_rr_meta)
+                    metrics["liquidity_pool_rr"] = round(pool_rr_f, 4)
+                    if not math.isfinite(pool_rr_f) or self._below_rr(pool_rr_f, self.min_tp2_rr):
+                        return SignalQualityResult(
+                            False,
+                            0,
+                            "QUALITY_LIQUIDITY_POOL_BELOW_2R",
+                            f"Nearest liquidity pool ({pool_rr_f:.2f}R) is below minimum {self.min_tp2_rr:.2f}R.",
+                            metrics,
+                        )
+                except (TypeError, ValueError):
+                    pass
             spread_price = metadata.get("spread_price")
             if spread_price is None and metadata.get("spread_points") is not None and metadata.get("point") is not None:
                 try:
@@ -238,6 +317,12 @@ class SignalQualityFilter:
                         metrics["live_tp1_rr"] = round(live_rr1, 4)
                         if self._below_rr(live_rr1, self.min_tp1_rr):
                             return SignalQualityResult(False, 0, "QUALITY_LOW_LIVE_TP1_RR", f"Live TP1 R:R {live_rr1:.2f} from market price is below minimum {self.min_tp1_rr:.2f}.", metrics)
+                    if self._finite_positive(tp2):
+                        live_rew2 = (float(tp2) - cur_f) if direction == "LONG" else (cur_f - float(tp2))
+                        live_rr2 = live_rew2 / live_stop_dist if live_stop_dist > 0 else 0.0
+                        metrics["live_tp2_rr"] = round(live_rr2, 4)
+                        if self._below_rr(live_rr2, self.min_tp2_rr):
+                            return SignalQualityResult(False, 0, "QUALITY_LOW_LIVE_TP2_RR", f"Live TP2 (liquidity pool) R:R {live_rr2:.2f}R from market price is below minimum {self.min_tp2_rr:.2f}R.", metrics)
                 except (TypeError, ValueError):
                     return SignalQualityResult(False, 0, "QUALITY_INVALID_CURRENT_PRICE", "Current-price metadata is invalid.", metrics)
             else:

@@ -1,0 +1,37 @@
+{
+  "profile_id": "trawma_h1_sol_shadow_v1",
+  "classification": "RESEARCH_ONLY_SHADOW_PROFILE",
+  "engine": "Trawma",
+  "strategy": "H1_CVD_Momentum",
+  "symbols": [
+    "SOLUSD"
+  ],
+  "timeframe": "H1",
+  "source_protocol_sha256": "79ce1dd3319fc0358b1c3248912ba4146ea10251191ad3085286585783ac9abb",
+  "historical_allocation_replay": {
+    "primary_net_r": 63.517256789,
+    "stress_net_r": 55.974655099,
+    "primary_profit_factor": 1.288951736,
+    "stress_profit_factor": 1.250422293,
+    "executed_trades": 560,
+    "classification": "HISTORICAL_OUTCOME_ALLOCATION_REPLAY"
+  },
+  "selection_warning": "SOL was separated after historical cells were inspected; this is not independent out-of-sample evidence.",
+  "frozen_forward_rules": {
+    "do_not_change_parameters_during_cohort": true,
+    "do_not_remove_losing_symbols_after_start": true,
+    "record_quote_fill_cost_funding_separately": true,
+    "minimum_new_closed_trades": 50,
+    "minimum_calendar_days": 56,
+    "require_base_net_r_gt": 0.0,
+    "require_stress_net_r_gt": 0.0,
+    "require_profit_factor_gte": 1.1
+  },
+  "production": {
+    "write_to_production_config": false,
+    "orders_enabled": false,
+    "broker_orders_allowed": false,
+    "live_execution_disabled": true,
+    "promotion_allowed": false
+  }
+}

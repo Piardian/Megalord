@@ -51,7 +51,10 @@ const input=JSON.parse(fs.readFileSync(path.join(home,'input.json'),'utf8'));
 const stateFile=path.join(home,'dedup.json');
 const state=fs.existsSync(stateFile)?JSON.parse(fs.readFileSync(stateFile,'utf8')):{seen:[],impulses:{}};
 const seen=new Set(state.seen),impulses=state.impulses;
-const notifications={hasBeenNotified:k=>seen.has(k),hasImpulseOrNewerBeenNotified:(s,t)=>(impulses[s]??-Infinity)>=t};
+// This isolated worker delivers no alerts; persistent candidate dedupe remains
+// active, while the notification-only cooldown has no prior delivery to read.
+const notifications={hasBeenNotified:k=>seen.has(k),hasImpulseOrNewerBeenNotified:(s,t)=>(impulses[s]??-Infinity)>=t,
+ isSymbolInCooldown:()=>false};
 const results=[];
 for(const symbol of ['EURUSD','GBPUSD','AUDUSD']){
  const frames=input.frames[symbol],clock=Date.parse(input.observed_at);

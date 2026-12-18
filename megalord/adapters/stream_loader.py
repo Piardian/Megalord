@@ -16,6 +16,8 @@ from __future__ import annotations
 
 import json
 import math
+import os
+import sqlite3
 from pathlib import Path
 from typing import List, Dict, Any, Optional, Set
 import pandas as pd
@@ -32,6 +34,7 @@ PRAGMA_WHITELIST: Optional[Set[str]] = None
 TRAWMA_WHITELIST: Optional[Set[str]] = None
 STIGMA_WHITELIST: Optional[Set[str]] = None
 CHECKLIST_WHITELIST: Optional[Set[str]] = None
+READING_WHITELIST: Optional[Set[str]] = None
 
 
 def norm_symbol(s: str) -> str:
@@ -71,11 +74,14 @@ class ProjectStreamLoader:
         # Begonya00
         self.begonya00_path = Path(r"C:\Users\piard\Desktop\Begonya00\data\trade_ledger.json")
         self.begonya00_active_path = Path(r"C:\Users\piard\Desktop\Begonya00\data\active_trades.json")
+        self.begonya00_signal_history_path = Path(r"C:\Users\piard\Desktop\Begonya00\data\signal_history.json")
         self.begonya_path = Path(r"C:\Users\piard\.gemini\antigravity\scratch\Begonya\data\begonya_1m_3m_1y_final_backtest.json")
 
         # Checklist Trigger
         self.checklist_path = Path(r"C:\Users\piard\.gemini\antigravity\scratch\swing-bos-core\evidence\research\v2-quality-aggregation-56-live-audit.json")
+        self._default_checklist_path = self.checklist_path
         self.checklist_live_path = self.checklist_path.parents[1] / "megalord_entry_intents.jsonl"
+        self._default_checklist_live_path = self.checklist_live_path
         self.checklist_queue_path = Path(r"C:\Users\piard\.gemini\antigravity\scratch\swing-bos-core\data\signal_delivery_queue.json")
 
         # Convexity v2 Compass
@@ -84,6 +90,7 @@ class ProjectStreamLoader:
 
         # Pragma
         self.pragma_live_path = Path(r"C:\Users\piard\Desktop\PragmaProject\reports\live_signals.json")
+        self.pragma_shadow_state_path = Path(os.environ.get("LOCALAPPDATA", r"C:\Users\piard\AppData\Local")) / "Pragma" / "shadow_trading" / "state.json"
         self.pragma_cache_path = Path(r"C:\Users\piard\Desktop\MegalordProject\megalord\adapters\pragma_trades_cache.json")
 
         # Trawma
@@ -97,11 +104,26 @@ class ProjectStreamLoader:
         self.stigma_cache_path = Path(r"C:\Users\piard\Desktop\MegalordProject\megalord\adapters\stigma_trades_cache.json")
         self.stigma_whitelist_path = Path(r"C:\Users\piard\Desktop\StigmaProject\reports\whitelist.json")
 
+        # READİNG (Arm D: Macro-Off at producer; Megalord handles macro/news/firewall gating)
+        self.reading_arm_d_db_path = Path(r"C:\Users\piard\Documents\Codex\2026-11-07\https-youtu-be-j-6bhln-d70\outputs\READİNG\reading\runtime\arms\D\reading_shadow.sqlite3")
+        self.reading_config_path = Path(r"C:\Users\piard\Documents\Codex\2026-11-07\https-youtu-be-j-6bhln-d70\outputs\READİNG\reading\config.json")
+
         self._convexity_cache: Optional[List[TradeSignal]] = None
 
     def load_begonya00(self) -> List[TradeSignal]:
         """Decoupled: Begonya00 operates 100% independently from Megalord."""
-        signals = []
+        signals: List[TradeSignal] = []
+        known_entries: List[tuple[str, str, pd.Timestamp]] = []
+
+        def _safe_float(val: Any, default: float = 0.0) -> float:
+            if val is None or val == "":
+                return default
+            try:
+                num = float(val)
+                return num if math.isfinite(num) else default
+            except (TypeError, ValueError):
+                return default
+
         # 1. Load active trades (currently live/open/pending)
         if self.begonya00_active_path.exists():
             try:
@@ -109,72 +131,164 @@ class ProjectStreamLoader:
                 if raw_text:
                     active_data = json.loads(raw_text)
                     for t in active_data:
+                        t_id = str(t.get("id") or len(signals))
+                        if t_id.startswith("ORPHAN_"):
+                            continue
                         sym = norm_symbol(t.get("symbol", "EURUSD"))
                         if BEGONYA00_WHITELIST is not None and sym not in BEGONYA00_WHITELIST:
                             continue
-                        t_id = t.get("id") or str(len(signals))
+                        entry_p = _safe_float(t.get("entry"), 0.0)
+                        sl_p = _safe_float(t.get("original_sl") if t.get("original_sl") is not None else t.get("current_sl"), 0.0)
+                        if entry_p <= 0 or sl_p <= 0:
+                            continue
                         raw_ts = t.get("filled_at") or t.get("opened_at") or t.get("entry_candle_time")
                         is_local_iso = bool(t.get("filled_at") or t.get("opened_at"))
                         dt_in = _parse_signal_time(raw_ts, assume_local_if_naive=is_local_iso)
+                        direction = norm_direction(t.get("direction", "LONG"))
+                        known_entries.append((sym, direction, dt_in))
                         sig = TradeSignal(
                             signal_id=f"B00_{t_id}",
                             engine_name="Begonya00",
                             math_family=MathFamily.FAMILY_SMC,
                             strategy_regime=StrategyRegime.TREND_MOMENTUM,
                             symbol=sym,
-                            direction=norm_direction(t.get("direction", "LONG")),
+                            direction=direction,
                             entry_time=dt_in,
                             exit_time=None,
-                            entry_price=float(t.get("entry", 0.0)),
-                            sl_price=float(t.get("current_sl") or t.get("original_sl", 0.0)),
-                            tp1_price=float(t.get("tp1", 0.0)),
-                            tp2_price=float(t.get("tp2", 0.0)),
-                            raw_r_result=float(t.get("r_result", 0.0)),
+                            entry_price=entry_p,
+                            sl_price=sl_p,
+                            tp1_price=_safe_float(t.get("tp1"), 0.0),
+                            tp2_price=_safe_float(t.get("tp2"), 0.0),
+                            raw_r_result=_safe_float(t.get("net_r") if t.get("net_r") is not None else t.get("r_result"), 0.0),
                             sub_strategy=t.get("strategy", "M5_SMC_Pullback"),
                             metadata={
                                 "status": t.get("status", "OPEN"),
                                 "grade": str(t.get("grade", "A+")),
                                 "pool_type": str(t.get("pool_type", "")),
                                 "live_active": True,
-                                "rr_ratio": float(t.get("rr_ratio", 3.0)),
+                                "rr_ratio": _safe_float(t.get("rr_ratio"), 2.5),
+                                "trailing_mode": str(t.get("trailing_mode", "")),
+                                "tp2_partial_hit": bool(t.get("tp2_partial_hit", False)),
                             }
                         )
                         signals.append(sig)
             except Exception as e:
                 print(f"[StreamLoader] Warning loading Begonya00 active_trades: {e}")
 
-        # 2. Load trade ledger (closed/historical)
+        # 2. Load trade ledger (closed/historical) before signal_history so deduplication sees closed fills
         if self.begonya00_path.exists():
             try:
                 data = json.loads(self.begonya00_path.read_text(encoding="utf-8"))
                 for t in data:
+                    t_id = str(t.get("id") or t.get("trade_id") or len(signals))
+                    if t_id.startswith("ORPHAN_"):
+                        continue
+                    status_u = str(t.get("status", "")).upper()
+                    close_reason_u = str(t.get("close_reason", "")).upper()
+                    if status_u not in ("TP2_HIT", "TP1_HIT", "STOP_LOSS", "BREAK_EVEN", "CLOSED"):
+                        continue
+                    if close_reason_u in ("BINANCE_REJECTED", "CANCELLED") or not t.get("opened_at"):
+                        continue
                     sym = norm_symbol(t.get("symbol", "EURUSD"))
                     if BEGONYA00_WHITELIST is not None and sym not in BEGONYA00_WHITELIST:
                         continue
-                    if t.get("status") in ("TP2_HIT", "TP1_HIT", "STOP_LOSS", "BREAK_EVEN", "CLOSED") and t.get("opened_at"):
-                        dt_in = pd.to_datetime(t["opened_at"], utc=True)
-                        dt_out = pd.to_datetime(t.get("closed_at") or t["opened_at"], utc=True)
-                        t_id = t.get("id") or t.get("trade_id") or str(len(signals))
-                        sig = TradeSignal(
-                            signal_id=f"B00_{t_id}",
-                            engine_name="Begonya00",
-                            math_family=MathFamily.FAMILY_SMC,
-                            strategy_regime=StrategyRegime.TREND_MOMENTUM,
-                            symbol=sym,
-                            direction=norm_direction(t.get("direction", "LONG")),
-                            entry_time=dt_in,
-                            exit_time=dt_out,
-                            entry_price=float(t.get("entry", 0.0)),
-                            sl_price=float(t.get("current_sl") or t.get("original_sl", 0.0)),
-                            tp1_price=float(t.get("tp1", 0.0)),
-                            tp2_price=float(t.get("tp2", 0.0)),
-                            raw_r_result=float(t.get("r_result", 0.0)),
-                            sub_strategy=t.get("strategy", "M5_SMC_Pullback"),
-                            metadata={"status": t.get("status", "CLOSED"), "rr_ratio": float(t.get("rr_ratio", 3.0))}
-                        )
-                        signals.append(sig)
+                    entry_p = _safe_float(t.get("entry"), 0.0)
+                    sl_p = _safe_float(t.get("original_sl") if t.get("original_sl") is not None else t.get("current_sl"), 0.0)
+                    if entry_p <= 0 or sl_p <= 0:
+                        continue
+                    dt_in = pd.to_datetime(t["opened_at"], format="ISO8601", utc=True, errors="coerce")
+                    dt_out = pd.to_datetime(t.get("closed_at") or t["opened_at"], format="ISO8601", utc=True, errors="coerce")
+                    if pd.isna(dt_in) or pd.isna(dt_out):
+                        continue
+                    direction = norm_direction(t.get("direction", "LONG"))
+                    known_entries.append((sym, direction, dt_in))
+                    raw_r = _safe_float(t.get("net_r") if t.get("net_r") is not None else t.get("r_result"), 0.0)
+                    sig = TradeSignal(
+                        signal_id=f"B00_{t_id}",
+                        engine_name="Begonya00",
+                        math_family=MathFamily.FAMILY_SMC,
+                        strategy_regime=StrategyRegime.TREND_MOMENTUM,
+                        symbol=sym,
+                        direction=direction,
+                        entry_time=dt_in,
+                        exit_time=dt_out,
+                        entry_price=entry_p,
+                        sl_price=sl_p,
+                        tp1_price=_safe_float(t.get("tp1"), 0.0),
+                        tp2_price=_safe_float(t.get("tp2"), 0.0),
+                        raw_r_result=raw_r,
+                        sub_strategy=t.get("strategy", "M5_SMC_Pullback"),
+                        metadata={
+                            "status": status_u,
+                            "close_reason": close_reason_u,
+                            "rr_ratio": _safe_float(t.get("rr_ratio"), 2.5),
+                            "trailing_mode": str(t.get("trailing_mode", "")),
+                            "tp2_partial_hit": bool(t.get("tp2_partial_hit", False)),
+                        }
+                    )
+                    signals.append(sig)
             except Exception as e:
                 print(f"[StreamLoader] Warning loading Begonya00 trade_ledger: {e}")
+
+        # 3. Load live signals from signal_history.json (Native live scanner outputs, deduplicated)
+        if self.begonya00_signal_history_path.exists():
+            try:
+                hist_raw = json.loads(self.begonya00_signal_history_path.read_text(encoding="utf-8"))
+                hist_items = hist_raw.values() if isinstance(hist_raw, dict) else hist_raw
+                seen_sig_ids = set(s.signal_id for s in signals)
+                for item in hist_items:
+                    sig_data = item.get("signal", {})
+                    sym = norm_symbol(sig_data.get("symbol", ""))
+                    if not sym:
+                        continue
+                    if BEGONYA00_WHITELIST is not None and sym not in BEGONYA00_WHITELIST:
+                        continue
+                    raw_ts = item.get("time_str") or sig_data.get("datetime")
+                    if not raw_ts:
+                        continue
+                    dt_in = _parse_signal_time(raw_ts, assume_local_if_naive=bool(item.get("time_str")))
+                    direction = norm_direction(sig_data.get("direction", "LONG"))
+                    if any(
+                        ksym == sym and kdir == direction and abs((dt_in - kdt).total_seconds()) <= 120.0
+                        for ksym, kdir, kdt in known_entries
+                    ):
+                        continue
+                    s_id = f"B00_{sym}_{int(dt_in.timestamp())}"
+                    if s_id in seen_sig_ids:
+                        continue
+                    entry_p = _safe_float(sig_data.get("entry"), 0.0)
+                    sl_p = _safe_float(sig_data.get("stop_loss"), 0.0)
+                    if entry_p <= 0 or sl_p <= 0:
+                        continue
+                    seen_sig_ids.add(s_id)
+                    known_entries.append((sym, direction, dt_in))
+                    sig = TradeSignal(
+                        signal_id=s_id,
+                        engine_name="Begonya00",
+                        math_family=MathFamily.FAMILY_SMC,
+                        strategy_regime=StrategyRegime.TREND_MOMENTUM,
+                        symbol=sym,
+                        direction=direction,
+                        entry_time=dt_in,
+                        exit_time=None,
+                        entry_price=entry_p,
+                        sl_price=sl_p,
+                        tp1_price=_safe_float(sig_data.get("tp1"), 0.0),
+                        tp2_price=_safe_float(sig_data.get("tp2"), 0.0),
+                        raw_r_result=0.0,
+                        sub_strategy=str(sig_data.get("strategy", "SFP_VOLUME_ANOMALY")),
+                        metadata={
+                            "status": "OPEN",
+                            "grade": str(sig_data.get("grade", "A+")),
+                            "live_active": True,
+                            "rr_ratio": _safe_float(sig_data.get("rr_ratio"), 2.5),
+                            "source_artifact": "signal_history.json"
+                        }
+                    )
+                    signals.append(sig)
+            except Exception as e:
+                print(f"[StreamLoader] Warning loading Begonya00 signal_history: {e}")
+
         return signals
 
     def load_begonya(self, source_timezone: Optional[str] = "UTC") -> List[TradeSignal]:
@@ -289,65 +403,17 @@ class ProjectStreamLoader:
         return signals
 
     def load_checklist_live_entries(self) -> List[TradeSignal]:
-        """Native admitted pending intents, reading live queue and intents."""
+        """Native admitted pending intents from megalord_entry_intents.jsonl only."""
         signals, seen = [], set()
-        
-        # 1. Read live signal_delivery_queue.json from active swing-bos-core server
-        if getattr(self, "checklist_queue_path", None) and self.checklist_queue_path.exists():
-            try:
-                q_data = json.loads(self.checklist_queue_path.read_text(encoding="utf-8"))
-                for item in q_data:
-                    cand = item.get("candidate", {})
-                    poi = cand.get("poi", {})
-                    sym = norm_symbol(item.get("symbol", ""))
-                    tradeDir = norm_direction(cand.get("tradeDirection", "LONG"))
-                    z_low = float(poi.get("gapLow") or poi.get("zoneLow") or 0.0)
-                    z_high = float(poi.get("gapHigh") or poi.get("zoneHigh") or 0.0)
-                    if z_low <= 0 or z_high <= 0 or z_low >= z_high:
-                        continue
-                    entry = (z_low + z_high) / 2.0
-                    risk_dist = abs(z_high - z_low)
-                    sl = (z_low - risk_dist) if tradeDir == "LONG" else (z_high + risk_dist)
-                    tp1 = (entry + risk_dist) if tradeDir == "LONG" else (entry - risk_dist)
-                    tp2 = (entry + 2.0 * risk_dist) if tradeDir == "LONG" else (entry - 2.0 * risk_dist)
-                    created_at = item.get("signalCreatedAt") or cand.get("marketDataTimestamp")
-                    if not created_at:
-                        continue
-                    dt_in = pd.to_datetime(created_at, utc=True)
-                    sid = item.get("signalId") or f"CLT_Q_{sym}_{int(dt_in.timestamp())}"
-                    if sid in seen:
-                        continue
-                    sig = TradeSignal(
-                        signal_id=sid,
-                        engine_name="ChecklistTrigger",
-                        math_family=MathFamily.FAMILY_SMC,
-                        strategy_regime=StrategyRegime.TREND_MOMENTUM,
-                        symbol=sym,
-                        direction=tradeDir,
-                        entry_time=dt_in,
-                        exit_time=None,
-                        entry_price=entry,
-                        sl_price=sl,
-                        tp1_price=tp1,
-                        tp2_price=tp2,
-                        sub_strategy=str(cand.get("poiType", "SMC_FVG")),
-                        metadata={
-                            "status": "OPEN",
-                            "live_active": True,
-                            "grade": str(cand.get("gradeResult", {}).get("grade", "A+")),
-                            "rr_ratio": 2.0,
-                        }
-                    )
-                    signals.append(sig)
-                    seen.add(sid)
-            except Exception as e:
-                print(f"[StreamLoader] Warning reading Checklist queue: {e}")
 
-        if not self.checklist_live_path.exists():
+        live_path = self.checklist_live_path
+        if live_path == getattr(self, "_default_checklist_live_path", None) and self.checklist_path != getattr(self, "_default_checklist_path", None):
+            live_path = self.checklist_path.parent / "megalord_entry_intents.jsonl"
+        if not live_path.exists():
             return signals
         # First valid origin wins: a repeated publication must not refresh an
         # expired pending order. A malformed append cannot consume other IDs.
-        for line in self.checklist_live_path.read_text(encoding="utf-8").splitlines():
+        for line in live_path.read_text(encoding="utf-8").splitlines():
             try:
                 r = json.loads(line)
                 if r.get("schema_version") != 1 or r.get("source_kind") != "NATIVE_ENTRY_INTENT":
@@ -383,18 +449,105 @@ class ProjectStreamLoader:
     def load_pragma(self) -> List[TradeSignal]:
         """
         Pragma Live Signal Bridge & Cache.
-        Reads live executable signals from PragmaProject/reports/live_signals.json.
-        Strictly restricted to PRAGMA_WHITELIST: CADCHF & EURUSD (FX_MEAN_REVERSION Verified Set).
+        Reads live positions/closed trades from Pragma shadow_trading state.json first,
+        then legacy PragmaProject/reports/live_signals.json and pragma_trades_cache.json.
         """
         signals = []
+        seen_ids = set()
 
-        # 1. Live Signals from Pragma live scanner
+        # 1. New Pragma shadow_trading/state.json (3-tier runner + macro gate)
+        shadow_path = getattr(self, "pragma_shadow_state_path", None)
+        if shadow_path and shadow_path.exists():
+            try:
+                st = json.loads(shadow_path.read_text(encoding="utf-8"))
+                open_dict = st.get("open_positions") or {}
+                open_iter = open_dict.values() if isinstance(open_dict, dict) else open_dict
+                for pos in open_iter:
+                    sym = norm_symbol(pos.get("symbol", ""))
+                    if not sym or (PRAGMA_WHITELIST is not None and sym not in PRAGMA_WHITELIST):
+                        continue
+                    tid = str(pos.get("trade_id") or "")
+                    if not tid or not pos.get("entry_time"):
+                        continue
+                    dt_in = pd.to_datetime(pos["entry_time"], utc=True, errors="coerce")
+                    if pd.isna(dt_in):
+                        continue
+                    sid = f"PRG_SH_{tid}"
+                    if sid in seen_ids:
+                        continue
+                    seen_ids.add(sid)
+                    is_mr = any("MEAN_REVERSION" in str(pos.get(k, "")) for k in ("poi_type", "regime"))
+                    regime = StrategyRegime.MEAN_REVERSION if is_mr else StrategyRegime.TREND_MOMENTUM
+                    signals.append(TradeSignal(
+                        signal_id=sid,
+                        engine_name="Pragma",
+                        math_family=MathFamily.FAMILY_AMT_VWAP,
+                        strategy_regime=regime,
+                        symbol=sym,
+                        direction=norm_direction(pos.get("direction", "LONG")),
+                        entry_time=dt_in,
+                        exit_time=None,
+                        entry_price=float(pos.get("entry_price") or 0.0),
+                        sl_price=float(pos.get("initial_stop") or pos.get("stop_loss") or 0.0),
+                        tp1_price=float(pos.get("take_profit_1") or 0.0),
+                        tp2_price=float(pos.get("take_profit_2") or 0.0),
+                        raw_r_result=0.0,
+                        sub_strategy=f"AMT_{pos.get('poi_type', 'ROTATION')}",
+                        metadata={
+                            "status": "OPEN",
+                            "live_active": True,
+                            "tp1_done": bool(pos.get("tp1_done", False)),
+                            "rr_ratio": float(pos.get("rr_planned") or 2.0),
+                            "source_artifact": "shadow_trading_state.json",
+                        },
+                    ))
+                for tr in st.get("closed_trades") or []:
+                    sym = norm_symbol(tr.get("symbol", ""))
+                    if not sym or (PRAGMA_WHITELIST is not None and sym not in PRAGMA_WHITELIST):
+                        continue
+                    tid = str(tr.get("trade_id") or "")
+                    if not tid or not tr.get("entry_time") or not tr.get("exit_time"):
+                        continue
+                    dt_in = pd.to_datetime(tr["entry_time"], utc=True, errors="coerce")
+                    dt_out = pd.to_datetime(tr["exit_time"], utc=True, errors="coerce")
+                    if pd.isna(dt_in) or pd.isna(dt_out):
+                        continue
+                    sid = f"PRG_SH_{tid}"
+                    if sid in seen_ids:
+                        continue
+                    seen_ids.add(sid)
+                    is_mr = any("MEAN_REVERSION" in str(tr.get(k, "")) for k in ("poi_type", "regime"))
+                    regime = StrategyRegime.MEAN_REVERSION if is_mr else StrategyRegime.TREND_MOMENTUM
+                    signals.append(TradeSignal(
+                        signal_id=sid,
+                        engine_name="Pragma",
+                        math_family=MathFamily.FAMILY_AMT_VWAP,
+                        strategy_regime=regime,
+                        symbol=sym,
+                        direction=norm_direction(tr.get("direction", "LONG")),
+                        entry_time=dt_in,
+                        exit_time=dt_out,
+                        entry_price=float(tr.get("entry_price") or 0.0),
+                        sl_price=float(tr.get("initial_stop") or tr.get("stop_loss") or 0.0),
+                        tp1_price=float(tr.get("take_profit_1") or 0.0),
+                        tp2_price=float(tr.get("take_profit_2") or 0.0),
+                        raw_r_result=float(tr.get("realized_r") or 0.0),
+                        sub_strategy=f"AMT_{tr.get('poi_type', 'ROTATION')}",
+                        metadata={"status": "CLOSED", "outcome": str(tr.get("outcome", "")), "source_artifact": "shadow_trading_state.json"},
+                    ))
+            except Exception as e:
+                print(f"[StreamLoader] Warning loading Pragma shadow_trading state: {e}")
+
+        # 2. Live Signals from Pragma legacy live scanner (ignore synthetic XAUUSD 99.5 test rows)
         if self.pragma_live_path.exists():
             try:
                 live_data = json.loads(self.pragma_live_path.read_text(encoding="utf-8"))
                 for tr in live_data:
                     sym = norm_symbol(tr.get("symbol", ""))
                     if PRAGMA_WHITELIST is not None and sym not in PRAGMA_WHITELIST:
+                        continue
+                    ep = float(tr.get("entry_price", 0.0) or 0.0)
+                    if sym == "XAUUSD" and ep == 99.5:
                         continue
                     source_time = tr.get("bar_time") or tr.get("created_at")
                     if not source_time:
@@ -408,8 +561,12 @@ class ProjectStreamLoader:
                         dt_in += pd.Timedelta(minutes=1)
                     is_mr = any("MEAN_REVERSION" in str(tr.get(k, "")) for k in ("poi_type", "regime"))
                     regime = StrategyRegime.MEAN_REVERSION if is_mr else StrategyRegime.TREND_MOMENTUM
+                    sid = tr.get("signal_id", f"PRG_LIVE_{sym}_{int(dt_in.timestamp())}")
+                    if sid in seen_ids:
+                        continue
+                    seen_ids.add(sid)
                     sig = TradeSignal(
-                        signal_id=tr.get("signal_id", f"PRG_LIVE_{sym}_{int(dt_in.timestamp())}"),
+                        signal_id=sid,
                         engine_name="Pragma",
                         math_family=MathFamily.FAMILY_AMT_VWAP,
                         strategy_regime=regime,
@@ -417,10 +574,10 @@ class ProjectStreamLoader:
                         direction=norm_direction(tr.get("direction", "LONG")),
                         entry_time=dt_in,
                         exit_time=None,
-                        entry_price=float(tr.get("entry_price", 0.0)),
-                        sl_price=float(tr.get("stop_loss", 0.0)),
-                        tp1_price=float(tr.get("tp1", 0.0)),
-                        tp2_price=float(tr.get("tp2", 0.0)),
+                        entry_price=ep,
+                        sl_price=float(tr.get("stop_loss", 0.0) or 0.0),
+                        tp1_price=float(tr.get("tp1", 0.0) or 0.0),
+                        tp2_price=float(tr.get("tp2", 0.0) or 0.0),
                         raw_r_result=0.0,
                         sub_strategy=f"AMT_{tr.get('poi_type', 'ROTATION')}",
                         metadata={"status": tr.get("status", "OPEN"), "live_active": True, "rr_ratio": float(tr.get("rr_ratio", 2.0)),
@@ -430,7 +587,7 @@ class ProjectStreamLoader:
             except Exception as e:
                 print(f"[StreamLoader] Warning loading Pragma live signals: {e}")
 
-        # 2. Historical Cache for context
+        # 3. Historical Cache for context
         if self.pragma_cache_path.exists():
             try:
                 data = json.loads(self.pragma_cache_path.read_text(encoding="utf-8"))
@@ -676,11 +833,97 @@ class ProjectStreamLoader:
             print(f"[StreamLoader] Warning loading Convexity v2: {e}")
         return signals
 
+    def load_reading(self) -> List[TradeSignal]:
+        """READİNG Arm D Bridge (Core PD + >=3.0R Option A shadow ledger)."""
+        if not self.reading_arm_d_db_path.exists():
+            return []
+
+        crypto_syms: Set[str] = set()
+        if self.reading_config_path.exists():
+            try:
+                r_cfg = json.loads(self.reading_config_path.read_text(encoding="utf-8"))
+                crypto_syms = {norm_symbol(k) for k in (r_cfg.get("crypto_symbols") or {})}
+            except Exception:
+                crypto_syms = set()
+
+        signals: List[TradeSignal] = []
+        conn = None
+        try:
+            try:
+                conn = sqlite3.connect(f"file:{self.reading_arm_d_db_path.as_posix()}?mode=ro", uri=True, timeout=3.0)
+            except Exception:
+                conn = sqlite3.connect(str(self.reading_arm_d_db_path), timeout=3.0)
+            rows = conn.execute("SELECT id, symbol, state, data FROM trades").fetchall()
+        except Exception as e:
+            print(f"[StreamLoader] Warning loading Reading Arm D ledger: {e}")
+            return []
+        finally:
+            if conn is not None:
+                try:
+                    conn.close()
+                except Exception:
+                    pass
+
+        for row_id, row_sym, state, data_json in rows:
+            if state not in ("OPEN", "CLOSED"):
+                continue
+            try:
+                t = json.loads(data_json)
+                sym = norm_symbol(t.get("symbol") or row_sym)
+                if not sym or (READING_WHITELIST is not None and sym not in READING_WHITELIST):
+                    continue
+                direction = norm_direction(t.get("direction", ""))
+                if direction not in ("LONG", "SHORT"):
+                    continue
+                entry_p = float(t.get("entry") or 0.0)
+                sl_p = float(t.get("initial_stop") or t.get("stop") or 0.0)
+                tp1_p = float(t.get("tp1") or 0.0)
+                tp2_p = float(t.get("target") or 0.0)
+                opened_ms = int(t["opened_ms"])
+                dt_in = pd.to_datetime(opened_ms, unit="ms", utc=True)
+                if state == "CLOSED":
+                    closed_ms = int(t.get("closed_ms") or (opened_ms + 1000))
+                    dt_out = pd.to_datetime(closed_ms, unit="ms", utc=True)
+                    raw_r = float(t["gross_r"]) if t.get("gross_r") is not None else 0.0
+                else:
+                    dt_out = None
+                    raw_r = 0.0
+                mgmt = t.get("management") or {}
+                sig = TradeSignal(
+                    signal_id=f"RDG_{t.get('id') or row_id}",
+                    engine_name="Reading",
+                    math_family=MathFamily.FAMILY_SMC,
+                    strategy_regime=StrategyRegime.TREND_MOMENTUM,
+                    symbol=sym,
+                    direction=direction,
+                    entry_time=dt_in,
+                    exit_time=dt_out,
+                    entry_price=entry_p,
+                    sl_price=sl_p,
+                    tp1_price=tp1_p,
+                    tp2_price=tp2_p,
+                    raw_r_result=raw_r,
+                    sub_strategy="SMC_OrderFlow_3R_OptA",
+                    metadata={
+                        "status": state,
+                        "live_active": (state == "OPEN"),
+                        "rr_ratio": float(mgmt.get("target_rr") or 3.0),
+                        "tp1_done": bool(t.get("tp1_done", False)),
+                        "setup_id": str(t.get("setup_id", "")),
+                        "price_source": "binance_spot" if sym in crypto_syms else "mt5",
+                    },
+                )
+                signals.append(sig)
+            except Exception:
+                continue
+        return signals
+
     def load_all_signals(self) -> List[TradeSignal]:
         all_sigs = []
         all_sigs.extend(self.load_begonya00())
         all_sigs.extend(self.load_begonya())
         all_sigs.extend(self.load_checklist_trigger())
+        all_sigs.extend(self.load_reading())
         all_sigs.extend(self.load_convexity_v2())
         all_sigs.extend(self.load_pragma())
         all_sigs.extend(self.load_stigma_whitelist())

@@ -37,6 +37,7 @@ import MetaTrader5 as mt5
 from megalord.types import MathFamily, StrategyRegime, TradeSignal, ArbiterDecision
 from megalord.arbiter.signal_arbiter import MegalordSignalArbiter
 from megalord.firewall.risk_firewall import MegalordRiskFirewall
+from megalord.run_2025_quarterly_backtest import HistoricalEngineSignalGenerator
 
 
 # ---------------------------------------------------------------------------
@@ -437,56 +438,16 @@ def run_window_stigma_signals(start_fetch: datetime, end_fetch: datetime) -> Lis
 
 
 def load_window_begonya00_signals(start_eval: datetime, end_eval: datetime) -> List[TradeSignal]:
-    """Load authentic institutional Begonya00 trades for window."""
-    rep_path = MEGALORD_DIR / "megalord_2025_strict_filtered_report.json"
-    if not rep_path.exists():
+    """Generate Begonya00 signals from historical M15 bars, never from a saved report."""
+    if not mt5.initialize():
+        print("      [Begonya00] MT5 historical initialization failed", flush=True)
         return []
-
     try:
-        data = json.loads(rep_path.read_text(encoding="utf-8"))
-    except Exception:
-        return []
-
-    signals = []
-    for window in data:
-        for idx, tr in enumerate(window.get("trades", [])):
-            try:
-                entry_dt = pd.Timestamp(tr["entry_time"])
-                if entry_dt.tzinfo is None:
-                    entry_dt = entry_dt.tz_localize("UTC")
-                else:
-                    entry_dt = entry_dt.tz_convert("UTC")
-
-                exit_dt = pd.Timestamp(tr["exit_time"])
-                if exit_dt.tzinfo is None:
-                    exit_dt = exit_dt.tz_localize("UTC")
-                else:
-                    exit_dt = exit_dt.tz_convert("UTC")
-            except Exception:
-                continue
-
-            if start_eval <= entry_dt.to_pydatetime() < end_eval:
-                sig = TradeSignal(
-                    signal_id=f"Begonya00_{tr['symbol']}_{idx}_{entry_dt.strftime('%m%d_%H%M')}",
-                    engine_name="Begonya00",
-                    math_family=MathFamily.FAMILY_SMC,
-                    strategy_regime=StrategyRegime.TREND_MOMENTUM,
-                    symbol=tr["symbol"],
-                    direction=tr["direction"],
-                    entry_time=entry_dt,
-                    exit_time=exit_dt,
-                    entry_price=float(tr["entry"]),
-                    sl_price=float(tr["current_sl"]),
-                    tp1_price=float(tr["tp1"]),
-                    tp2_price=float(tr["tp2"]),
-                    risk_r=1.0,
-                    raw_r_result=float(tr["net_r"]),
-                    sub_strategy="SFP_MSS_Strict",
-                    metadata={"close_reason": tr.get("close_reason")}
-                )
-                signals.append(sig)
-
-    return signals
+        generated = HistoricalEngineSignalGenerator(start_eval, end_eval).generate_signals()
+        print(f"      [Begonya00] Generated {len(generated)} historical M15 signals", flush=True)
+        return generated
+    finally:
+        mt5.shutdown()
 
 
 # ---------------------------------------------------------------------------

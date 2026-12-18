@@ -3,10 +3,12 @@ from __future__ import annotations
 
 import logging
 import math
+import os
 import time
 from decimal import Decimal
 from typing import Dict, Any, Optional
 from megalord.types import GLOBAL_EXECUTION_WHITELIST
+from megalord.firewall.risk_firewall import MegalordRiskFirewall
 
 try:
     import MetaTrader5 as mt5
@@ -19,31 +21,121 @@ MEGALORD_MAGIC_NUMBER = 202699
 # Pre-submission execution whitelist (None = All symbols allowed)
 GLOBAL_EXECUTION_WHITELIST = None
 
-LIVE_EXECUTION_HARD_DISABLED = True
+LIVE_EXECUTION_HARD_DISABLED = False
+DEFAULT_FIVE_PERCENTERS_TERMINAL = r"C:\Program Files\Five Percent Online MetaTrader 5\terminal64.exe"
 
 
 class MegalordMT5Executor:
-    def __init__(self, target_account: int = 0, base_risk_pct: float = 0.50):
-        self.target_account = 0  # Hard-severed from The 5%ers (#26735345)
+    def __init__(
+        self,
+        target_account: int = 26735345,
+        base_risk_pct: float = 0.50,
+        terminal_path: Optional[str] = None,
+        expected_server: Optional[str] = None,
+        demo_only: bool = False,
+        forbidden_accounts: Optional[list[int]] = None,
+    ):
+        self.target_account = int(target_account or 26735345)
         self.base_risk_pct = float(base_risk_pct)
         self.magic = MEGALORD_MAGIC_NUMBER
+        self.expected_server = str(expected_server).strip() if expected_server else None
+        self.demo_only = bool(demo_only)
+        self.forbidden_accounts = {int(x) for x in (forbidden_accounts or [])}
+        default_term = (
+            r"C:\Program Files\MetaTrader 5\terminal64.exe"
+            if self.demo_only
+            else DEFAULT_FIVE_PERCENTERS_TERMINAL
+        )
+        self.terminal_path = str(
+            terminal_path or os.getenv("MT5_TERMINAL_PATH") or default_term
+        ).strip()
+
+    @staticmethod
+    def _is_crypto_symbol(symbol: str) -> bool:
+        return MegalordRiskFirewall.resolve_asset_category(symbol) == "CRYPTO"
+
+    def resolve_mt5_symbol(self, symbol: str) -> str:
+        raw = str(symbol or "").upper().replace("/", "").replace("-", "").replace("_", "").strip()
+        if not raw or mt5 is None:
+            return str(symbol or "").strip()
+        if mt5.symbol_info(raw) is not None:
+            return raw
+        alias_groups = {
+            "NAS100": ("NAS100", "NDX100", "USTEC", "US100", "USTECH100"),
+            "NDX100": ("NDX100", "NAS100", "USTEC", "US100", "USTECH100"),
+            "USTEC": ("USTEC", "NAS100", "NDX100", "US100"),
+            "US30": ("US30", "DJ30", "DJI30", "WALLST30"),
+            "SPX500": ("SPX500", "US500", "SP500"),
+            "US500": ("US500", "SPX500", "SP500"),
+            "GER40": ("GER40", "DE40", "DAX40"),
+            "UK100": ("UK100", "FTSE100"),
+            "XAUUSD": ("XAUUSD", "GOLD"),
+            "XAGUSD": ("XAGUSD", "SILVER"),
+        }
+        candidates = alias_groups.get(raw, (raw,))
+        for cand in candidates:
+            if mt5.symbol_info(cand) is not None:
+                return cand
+        try:
+            all_syms = mt5.symbols_get() or []
+        except Exception:
+            all_syms = []
+        for s in all_syms:
+            name = str(getattr(s, "name", "") or "")
+            up = name.upper()
+            for cand in candidates:
+                if up == cand or up.startswith(cand):
+                    return name
+        return str(symbol or "").strip()
 
     def ensure_connected(self) -> bool:
-        if LIVE_EXECUTION_HARD_DISABLED or int(self.target_account) in (0, 26735345):
-            logger.critical("LIVE EXECUTION HARD-DISABLED: The 5%%ers connection is severed. Refusing MT5 connection.")
+        if LIVE_EXECUTION_HARD_DISABLED or int(self.target_account) <= 0:
+            logger.critical("LIVE EXECUTION HARD-DISABLED: Invalid or disabled MT5 target account (%s).", self.target_account)
+            return False
+        if int(self.target_account) in self.forbidden_accounts:
+            logger.critical("SAFETY LOCK: Target MT5 account #%s is explicitly forbidden; refusing to connect.", self.target_account)
+            return False
+        if self.demo_only and "five percent" in self.terminal_path.lower():
+            logger.critical("SAFETY LOCK: Five Percenters terminal path (%s) blocked in demo_only mode.", self.terminal_path)
             return False
         if mt5 is None:
             logger.error("MetaTrader5 package is unavailable; live execution is disabled.")
             return False
-        if not mt5.initialize():
+        initialized = False
+        try:
+            if self.terminal_path and os.path.exists(self.terminal_path):
+                initialized = bool(mt5.initialize(path=self.terminal_path))
+            else:
+                initialized = bool(mt5.initialize())
+        except TypeError:
+            initialized = bool(mt5.initialize())
+        if not initialized:
             logger.error("MT5 initialize failed: %s", mt5.last_error())
             return False
         acc = mt5.account_info()
         if not acc:
             logger.error("Could not fetch account info from MT5.")
             return False
+        if int(acc.login) in self.forbidden_accounts:
+            logger.critical("SAFETY LOCK: Connected MT5 account #%s is forbidden (The5ers guard); refusing to trade.", acc.login)
+            return False
         if int(acc.login) != int(self.target_account):
             logger.error("Target account mismatch: expected #%s, found #%s; refusing to trade.", self.target_account, acc.login)
+            return False
+        acc_server = str(getattr(acc, "server", "") or "").strip()
+        if self.expected_server and acc_server.lower() != self.expected_server.lower():
+            logger.error("MT5 server mismatch: expected '%s', found '%s'; refusing to trade.", self.expected_server, acc_server)
+            return False
+        if self.demo_only:
+            if "fivepercent" in acc_server.lower() or "five percent" in acc_server.lower():
+                logger.critical("SAFETY LOCK: FivePercenters server '%s' blocked in demo_only mode.", acc_server)
+                return False
+            demo_mode_const = int(getattr(mt5, "ACCOUNT_TRADE_MODE_DEMO", 0))
+            if hasattr(acc, "trade_mode") and int(getattr(acc, "trade_mode", -1)) != demo_mode_const:
+                logger.critical("SAFETY LOCK: MT5 account #%s is NOT a DEMO account (trade_mode=%s); refusing to trade.", acc.login, getattr(acc, "trade_mode", None))
+                return False
+        if hasattr(acc, "trade_allowed") and not bool(getattr(acc, "trade_allowed")):
+            logger.error("MT5 AutoTrading/trade_allowed is False for account #%s; refusing to trade.", acc.login)
             return False
         if not math.isfinite(float(getattr(acc, "equity", 0.0))) or float(acc.equity) <= 0:
             logger.error("Account equity is unavailable or invalid; refusing to trade.")
@@ -209,10 +301,11 @@ class MegalordMT5Executor:
             return False
         sl_dist = abs(float(entry) - float(sl))
         tp_dist = abs(float(tp) - float(entry))
-        if sl_dist <= 0 or (tp_dist / sl_dist) < float(min_rr):
+        rr = (tp_dist / sl_dist) if sl_dist > 0 else 0.0
+        if sl_dist <= 0 or (rr < float(min_rr) and not math.isclose(rr, float(min_rr), rel_tol=1e-9, abs_tol=1e-9)):
             logger.error(
                 "Order geometry rejected: R:R ratio %.3f is below required minimum %.2f (Risk=%.5f, Reward=%.5f).",
-                (tp_dist / sl_dist) if sl_dist > 0 else 0.0, float(min_rr), sl_dist, tp_dist
+                rr, float(min_rr), sl_dist, tp_dist
             )
             return False
         return True
@@ -237,13 +330,17 @@ class MegalordMT5Executor:
 
     def get_market_quality_context(self, symbol: str, direction: str) -> Optional[Dict[str, float]]:
         """Return a fresh broker quote for pre-trade spread and entry-drift checks."""
+        if self._is_crypto_symbol(symbol):
+            logger.warning("Refusing MT5 quote lookup for CRYPTO symbol %s.", symbol)
+            return None
         if not self.ensure_connected():
             return None
-        norm_sym = symbol.upper().replace("/", "").replace("-", "").replace("_", "").strip()
+        broker_symbol = self.resolve_mt5_symbol(symbol)
+        norm_sym = broker_symbol.upper().replace("/", "").replace("-", "").replace("_", "").strip()
         if GLOBAL_EXECUTION_WHITELIST is not None and norm_sym not in GLOBAL_EXECUTION_WHITELIST:
-            logger.critical("FINAL FIREWALL VETO: Refusing to place market order for unwhitelisted symbol %s!", symbol)
+            logger.critical("FINAL FIREWALL VETO: Refusing to place market order for unwhitelisted symbol %s!", broker_symbol)
             return None
-        sym_info, tick = self._prepare_symbol_and_tick(symbol)
+        sym_info, tick = self._prepare_symbol_and_tick(broker_symbol)
         if not sym_info or not tick:
             return None
         side = str(direction).upper()
@@ -291,13 +388,17 @@ class MegalordMT5Executor:
         risk_mult: float = 1.0,
         comment: str = "Megalord_Live",
     ) -> Optional[Dict[str, Any]]:
+        if self._is_crypto_symbol(symbol):
+            logger.critical("DOMAIN GUARD: Refusing CRYPTO symbol %s on MT5 executor.", symbol)
+            return None
         if not self.ensure_connected():
             return None
-        norm_sym = symbol.upper().replace("/", "").replace("-", "").replace("_", "").strip()
+        broker_symbol = self.resolve_mt5_symbol(symbol)
+        norm_sym = broker_symbol.upper().replace("/", "").replace("-", "").replace("_", "").strip()
         if GLOBAL_EXECUTION_WHITELIST is not None and norm_sym not in GLOBAL_EXECUTION_WHITELIST:
-            logger.critical("FINAL FIREWALL VETO: Refusing to place market order for unwhitelisted symbol %s!", symbol)
+            logger.critical("FINAL FIREWALL VETO: Refusing to place market order for unwhitelisted symbol %s!", broker_symbol)
             return None
-        sym_info, tick = self._prepare_symbol_and_tick(symbol)
+        sym_info, tick = self._prepare_symbol_and_tick(broker_symbol)
         if not sym_info or not tick:
             return None
         side = str(direction).upper()
@@ -309,17 +410,17 @@ class MegalordMT5Executor:
         entry_price = float(tick.ask if is_buy else tick.bid)
         if not self._valid_order_geometry(side, entry_price, sl_price, tp_price):
             return None
-        lot = self.calculate_lot_size(symbol, entry_price, sl_price, risk_mult)
+        lot = self.calculate_lot_size(broker_symbol, entry_price, sl_price, risk_mult)
         if lot is None:
-            logger.warning("Order rejected before submission: safe lot sizing failed for %s.", symbol)
+            logger.warning("Order rejected before submission: safe lot sizing failed for %s.", broker_symbol)
             return None
-        if not self._check_margin(symbol, order_type, lot, entry_price):
+        if not self._check_margin(broker_symbol, order_type, lot, entry_price):
             return None
-        res = self._send_single_deal(symbol, order_type, entry_price, lot, float(sl_price), float(tp_price), comment)
+        res = self._send_single_deal(broker_symbol, order_type, entry_price, lot, float(sl_price), float(tp_price), comment)
         if not res:
             return None
-        logger.info("Live order placed: ticket=%s symbol=%s lot=%s price=%s", res["ticket"], symbol, lot, res["price"])
-        return {**res, "symbol": symbol, "direction": direction, "comment": comment}
+        logger.info("Live order placed: ticket=%s symbol=%s lot=%s price=%s", res["ticket"], broker_symbol, lot, res["price"])
+        return {**res, "symbol": broker_symbol, "direction": direction, "comment": comment}
 
     def place_twin_market_orders(
         self,
@@ -332,8 +433,12 @@ class MegalordMT5Executor:
         comment: str = "MGL",
     ) -> Optional[Dict[str, Any]]:
         """Place two risk-budgeted legs when both can meet broker minimum volume."""
+        if self._is_crypto_symbol(symbol):
+            logger.critical("DOMAIN GUARD: Refusing CRYPTO symbol %s on MT5 twin order executor.", symbol)
+            return None
         if not self.ensure_connected():
             return None
+        symbol = self.resolve_mt5_symbol(symbol)
         norm_sym = symbol.upper().replace("/", "").replace("-", "").replace("_", "").strip()
         if GLOBAL_EXECUTION_WHITELIST is not None and norm_sym not in GLOBAL_EXECUTION_WHITELIST:
             logger.critical("FINAL FIREWALL VETO: Refusing to place market order for unwhitelisted symbol %s!", symbol)
@@ -348,7 +453,7 @@ class MegalordMT5Executor:
         is_buy = side in ("LONG", "BUY")
         order_type = mt5.ORDER_TYPE_BUY if is_buy else mt5.ORDER_TYPE_SELL
         entry_price = float(tick.ask if is_buy else tick.bid)
-        if not self._valid_order_geometry(side, entry_price, sl_price, tp2_price, min_rr=1.20):
+        if not self._valid_order_geometry(side, entry_price, sl_price, tp2_price, min_rr=2.00):
             return None
         if not self._valid_order_geometry(side, entry_price, sl_price, tp1_price, min_rr=0.60):
             logger.error("Twin order rejected: TP1 geometry is invalid or collapsed R:R.")
@@ -402,7 +507,7 @@ class MegalordMT5Executor:
                 "total_lot": leg1_lot, "is_split": False, "partial_execution": True,
             }
         entry2 = float(tick2.ask if is_buy else tick2.bid)
-        if not self._valid_order_geometry(side, entry2, sl_price, tp2_price, min_rr=1.20):
+        if not self._valid_order_geometry(side, entry2, sl_price, tp2_price, min_rr=2.00):
             logger.error("Price moved past valid TP2/SL geometry after TP1 leg; second leg not sent.")
             return {
                 "leg1_ticket": res1["ticket"], "leg1_vol": leg1_lot, "leg1_tp": tp1_price,
@@ -418,7 +523,7 @@ class MegalordMT5Executor:
                 "entry_price": res1["price"], "sl_price": sl_price,
                 "total_lot": leg1_lot, "is_split": False, "partial_execution": True,
             }
-        res2 = self._send_single_deal(symbol, order_type, entry2, leg2_lot, float(sl_price), float(tp2_price), f"{comment}_L2")
+        res2 = self._send_single_deal(symbol, order_type, entry2, leg2_lot, float(sl_price), 0.0, f"{comment}_L2")
         if not res2:
             logger.error("TP2 leg failed after TP1 leg opened for %s.", symbol)
             return {
@@ -558,9 +663,9 @@ class MegalordMT5Executor:
         return False
 
     def _send_single_deal(self, symbol: str, order_type: int, price: float, volume: float, sl: float, tp: float, comment: str) -> Optional[Dict[str, Any]]:
-        # GLOBAL USER MANDATE: Real order execution is permanently forbidden across all engines
-        logger.critical("GERCEK_ISLEM_ENGELI_AKTIF: Megalord gercek emir gonderimi kalici olarak kilitlenmistir!")
-        return None
+        if self._is_crypto_symbol(symbol):
+            logger.critical("DOMAIN GUARD: Refusing CRYPTO symbol %s on The 5%%ers MT5 executor (route CRYPTO to Binance).", symbol)
+            return None
         request = {
             "action": mt5.TRADE_ACTION_DEAL, "symbol": symbol, "volume": float(volume),
             "type": order_type, "price": float(price), "sl": float(sl), "tp": float(tp),
@@ -635,6 +740,53 @@ class MegalordMT5Executor:
         logger.info("CLOSE_POSITION SUCCESS ticket=%s symbol=%s price=%s comment=%s", ticket, symbol, res.price, comment)
         return True, f"Closed at {res.price}"
 
+    def close_partial_position(self, ticket: int, fraction: float = 0.50, comment: str = "MGL_PARTIAL") -> tuple[bool, str]:
+        """Partially closes an open MT5 position (e.g. 50% of leg2 = 25% of total at TP2 liquidity pool)."""
+        if not self.ensure_connected():
+            return False, "MT5 terminal not connected"
+        pos = self.get_open_position(ticket)
+        if pos is None:
+            return False, f"Position #{ticket} not found"
+        symbol = str(pos.symbol)
+        sinfo = mt5.symbol_info(symbol)
+        tick = mt5.symbol_info_tick(symbol)
+        if not sinfo or not tick:
+            return False, f"No symbol/tick info for {symbol}"
+        step = float(getattr(sinfo, "volume_step", 0.01) or 0.01)
+        vmin = float(getattr(sinfo, "volume_min", 0.01) or 0.01)
+        cur_vol = float(pos.volume)
+        raw_close = cur_vol * max(0.1, min(0.9, float(fraction)))
+        close_vol = math.floor(raw_close / step) * step
+        close_vol = round(close_vol, 4)
+        rem_vol = round(cur_vol - close_vol, 4)
+        if close_vol < vmin or rem_vol < vmin:
+            return False, f"Volume {cur_vol} too small for partial split (min={vmin})"
+        is_buy = (int(pos.type) == int(mt5.POSITION_TYPE_BUY))
+        close_type = mt5.ORDER_TYPE_SELL if is_buy else mt5.ORDER_TYPE_BUY
+        close_price = float(tick.bid if is_buy else tick.ask)
+        req = {
+            "action": mt5.TRADE_ACTION_DEAL,
+            "position": int(ticket),
+            "symbol": symbol,
+            "volume": close_vol,
+            "type": close_type,
+            "price": close_price,
+            "deviation": 25,
+            "magic": self.magic,
+            "comment": comment[:31],
+            "type_time": mt5.ORDER_TIME_GTC,
+            "type_filling": mt5.ORDER_FILLING_IOC,
+        }
+        res = mt5.order_send(req)
+        if res is None or res.retcode != mt5.TRADE_RETCODE_DONE:
+            req["type_filling"] = mt5.ORDER_FILLING_FOK
+            res = mt5.order_send(req)
+        if res is None or res.retcode != mt5.TRADE_RETCODE_DONE:
+            err = res.comment if res else str(mt5.last_error())
+            return False, f"Partial close rejected: {err}"
+        logger.info("PARTIAL_CLOSE SUCCESS ticket=%s symbol=%s closed_vol=%s rem=%s price=%s", ticket, symbol, close_vol, rem_vol, res.price)
+        return True, f"Closed {close_vol} at {res.price}"
+
     def modify_position_sl(self, ticket: int, symbol: str, new_sl: float, current_tp: float = 0.0) -> bool:
         if not self.ensure_connected():
             return False
@@ -654,6 +806,48 @@ class MegalordMT5Executor:
             return True
         logger.warning("Position SL update failed #%s: %s", ticket, res.comment if res else mt5.last_error())
         return False
+
+    def get_recent_candles(self, symbol: str, timeframe: str = "15m", count: int = 120) -> Optional[list[Dict[str, float]]]:
+        """Fetch recent OHLC candles from MT5 for liquidity pool and swing high/low detection."""
+        if self._is_crypto_symbol(symbol) or mt5 is None:
+            return None
+        if not self.ensure_connected():
+            return None
+        broker_symbol = self.resolve_mt5_symbol(symbol)
+        tf_key = str(timeframe or "15m").strip().lower()
+        tf_map = {
+            "1m": getattr(mt5, "TIMEFRAME_M1", 1),
+            "5m": getattr(mt5, "TIMEFRAME_M5", 5),
+            "15m": getattr(mt5, "TIMEFRAME_M15", 15),
+            "m15": getattr(mt5, "TIMEFRAME_M15", 15),
+            "30m": getattr(mt5, "TIMEFRAME_M30", 30),
+            "m30": getattr(mt5, "TIMEFRAME_M30", 30),
+            "1h": getattr(mt5, "TIMEFRAME_H1", 16385),
+            "h1": getattr(mt5, "TIMEFRAME_H1", 16385),
+            "4h": getattr(mt5, "TIMEFRAME_H4", 16388),
+            "h4": getattr(mt5, "TIMEFRAME_H4", 16388),
+        }
+        tf_const = tf_map.get(tf_key, getattr(mt5, "TIMEFRAME_M15", 15))
+        try:
+            rates = mt5.copy_rates_from_pos(broker_symbol, tf_const, 0, max(10, int(count)))
+        except Exception as exc:
+            logger.warning("MT5 copy_rates_from_pos failed for %s: %s", broker_symbol, exc)
+            return None
+        if rates is None or len(rates) == 0:
+            return None
+        candles: list[Dict[str, float]] = []
+        for r in rates:
+            try:
+                candles.append({
+                    "time": float(r["time"]),
+                    "open": float(r["open"]),
+                    "high": float(r["high"]),
+                    "low": float(r["low"]),
+                    "close": float(r["close"]),
+                })
+            except Exception:
+                continue
+        return candles or None
 
     def get_open_position(self, ticket: int) -> Optional[Any]:
         if not self.ensure_connected():

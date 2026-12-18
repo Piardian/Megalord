@@ -1,0 +1,295 @@
+{
+  "classification": "READING_MAJOR_CRYPTO_FORWARD_BASELINE",
+  "created_utc": "2026-12-04T06:20:53.408212+00:00",
+  "cutoff_utc_ms": 1796365253380,
+  "runtime_status": {
+    "state": "RUNNING",
+    "pid": 11096,
+    "mode": "READ_ONLY_SHADOW",
+    "order_routing": false,
+    "shadow_ledger": {
+      "total": 7,
+      "open": 0,
+      "closed": 2,
+      "tp": 0,
+      "sl": 1,
+      "be": 1,
+      "unresolved": 5,
+      "gross_r": -0.42351781092077134,
+      "gross_profit_r": 0.6065573770491823,
+      "gross_loss_r": -1.0300751879699537,
+      "tp1_hits": 2,
+      "partial_realized_r_not_closed": 0.5612244897959153,
+      "realized_total_gross_r": 0.13770667887514398,
+      "closed_model_gross_usd": -42.35178109207714,
+      "realized_model_gross_usd": 13.770667887514392,
+      "usd_unavailable_records": 0,
+      "commission": null,
+      "slippage": null,
+      "net_pnl": null,
+      "broker_verified": false
+    },
+    "shadow_experiments": {
+      "A": {
+        "total": 7,
+        "open": 0,
+        "closed": 2,
+        "tp": 0,
+        "sl": 1,
+        "be": 1,
+        "unresolved": 5,
+        "gross_r": -0.42351781092077134,
+        "gross_profit_r": 0.6065573770491823,
+        "gross_loss_r": -1.0300751879699537,
+        "tp1_hits": 2,
+        "partial_realized_r_not_closed": 0.5612244897959153,
+        "realized_total_gross_r": 0.13770667887514398,
+        "closed_model_gross_usd": -42.35178109207714,
+        "realized_model_gross_usd": 13.770667887514392,
+        "usd_unavailable_records": 0,
+        "commission": null,
+        "slippage": null,
+        "net_pnl": null,
+        "broker_verified": false
+      },
+      "B": {
+        "total": 5,
+        "open": 0,
+        "closed": 1,
+        "tp": 0,
+        "sl": 0,
+        "be": 1,
+        "unresolved": 4,
+        "gross_r": 0.6065573770491823,
+        "gross_profit_r": 0.6065573770491823,
+        "gross_loss_r": 0,
+        "tp1_hits": 1,
+        "partial_realized_r_not_closed": 0.0,
+        "realized_total_gross_r": 0.6065573770491823,
+        "closed_model_gross_usd": 60.65573770491823,
+        "realized_model_gross_usd": 60.65573770491823,
+        "usd_unavailable_records": 0,
+        "commission": null,
+        "slippage": null,
+        "net_pnl": null,
+        "broker_verified": false
+      },
+      "C": {
+        "total": 9,
+        "open": 0,
+        "closed": 3,
+        "tp": 1,
+        "sl": 0,
+        "be": 2,
+        "unresolved": 6,
+        "gross_r": 4.14280973109833,
+        "gross_profit_r": 4.14280973109833,
+        "gross_loss_r": 0,
+        "tp1_hits": 3,
+        "partial_realized_r_not_closed": 0.0,
+        "realized_total_gross_r": 4.14280973109833,
+        "closed_model_gross_usd": 414.280973109833,
+        "realized_model_gross_usd": 414.280973109833,
+        "usd_unavailable_records": 0,
+        "commission": null,
+        "slippage": null,
+        "net_pnl": null,
+        "broker_verified": false
+      },
+      "D": {
+        "total": 14,
+        "open": 0,
+        "closed": 6,
+        "tp": 2,
+        "sl": 1,
+        "be": 3,
+        "unresolved": 8,
+        "gross_r": 6.1693688473353525,
+        "gross_profit_r": 7.199444035305306,
+        "gross_loss_r": -1.0300751879699537,
+        "tp1_hits": 6,
+        "partial_realized_r_not_closed": 0.5612244897959153,
+        "realized_total_gross_r": 6.730593337131268,
+        "closed_model_gross_usd": 616.9368847335352,
+        "realized_model_gross_usd": 673.0593337131268,
+        "usd_unavailable_records": 0,
+        "commission": null,
+        "slippage": null,
+        "net_pnl": null,
+        "broker_verified": false
+      }
+    }
+  },
+  "collector": {
+    "connection": "CONNECTED",
+    "analysis_symbols": [
+      "BNBUSD",
+      "BTCUSD",
+      "DOGEUSD",
+      "ETHUSD",
+      "LTCUSD",
+      "SOLUSD",
+      "XRPUSD"
+    ],
+    "source_pending_events": 0,
+    "raw_storage": {
+      "mode": "ROTATING_GZIP_64MIB_OR_5MIN",
+      "total_budget_bytes": 5368709120,
+      "active_file": "2026-12-04.part1796365160871226600.jsonl.gz",
+      "raw_bbo_depth_sampling_ms": 1000,
+      "all_trades_recorded": true
+    }
+  },
+  "crypto_symbol_states": {
+    "BTCUSD": {
+      "tape_state": "RESEARCH_FEATURES_READY",
+      "bbo_age_ms": 103,
+      "entry": {
+        "states": {
+          "EXPIRED": 1,
+          "REJECTED": 7,
+          "CANCELLED": 1,
+          "INVALIDATED": 1
+        },
+        "total_setups": 10,
+        "entry_rule": "AUTOMATIC_PATTERNS_V1",
+        "pattern_gates": {},
+        "quote_rejections": {
+          "OLD_OR_FUTURE_RECEIPT": 45974
+        },
+        "order_routing": false,
+        "execution_permissions": false,
+        "net_pnl": null
+      }
+    },
+    "ETHUSD": {
+      "tape_state": "RESEARCH_FEATURES_READY",
+      "bbo_age_ms": 101,
+      "entry": {
+        "states": {
+          "REJECTED": 4
+        },
+        "total_setups": 4,
+        "entry_rule": "AUTOMATIC_PATTERNS_V1",
+        "pattern_gates": {},
+        "quote_rejections": {
+          "OLD_OR_FUTURE_RECEIPT": 45912
+        },
+        "order_routing": false,
+        "execution_permissions": false,
+        "net_pnl": null
+      }
+    },
+    "LTCUSD": {
+      "tape_state": "RESEARCH_FEATURES_READY",
+      "bbo_age_ms": 84,
+      "entry": {
+        "states": {
+          "REJECTED": 4
+        },
+        "total_setups": 4,
+        "entry_rule": "AUTOMATIC_PATTERNS_V1",
+        "pattern_gates": {
+          "AUTOMATIC_PATTERN_CONFIRMED": 1
+        },
+        "quote_rejections": {
+          "OLD_OR_FUTURE_RECEIPT": 44911
+        },
+        "order_routing": false,
+        "execution_permissions": false,
+        "net_pnl": null
+      }
+    },
+    "SOLUSD": {
+      "tape_state": "RESEARCH_FEATURES_READY",
+      "bbo_age_ms": 355,
+      "entry": {
+        "states": {
+          "REJECTED": 5
+        },
+        "total_setups": 5,
+        "entry_rule": "AUTOMATIC_PATTERNS_V1",
+        "pattern_gates": {},
+        "quote_rejections": {
+          "OLD_OR_FUTURE_RECEIPT": 45663
+        },
+        "order_routing": false,
+        "execution_permissions": false,
+        "net_pnl": null
+      }
+    },
+    "BNBUSD": {
+      "tape_state": "RESEARCH_FEATURES_READY",
+      "bbo_age_ms": 84,
+      "entry": {
+        "states": {
+          "REJECTED": 1
+        },
+        "total_setups": 1,
+        "entry_rule": "AUTOMATIC_PATTERNS_V1",
+        "pattern_gates": {},
+        "quote_rejections": {
+          "OLD_OR_FUTURE_RECEIPT": 45575
+        },
+        "order_routing": false,
+        "execution_permissions": false,
+        "net_pnl": null
+      }
+    },
+    "XRPUSD": {
+      "tape_state": "RESEARCH_FEATURES_READY",
+      "bbo_age_ms": 105,
+      "entry": {
+        "states": {
+          "REJECTED": 9
+        },
+        "total_setups": 9,
+        "entry_rule": "AUTOMATIC_PATTERNS_V1",
+        "pattern_gates": {},
+        "quote_rejections": {
+          "OLD_OR_FUTURE_RECEIPT": 45624
+        },
+        "order_routing": false,
+        "execution_permissions": false,
+        "net_pnl": null
+      }
+    },
+    "DOGEUSD": {
+      "tape_state": "RESEARCH_FEATURES_READY",
+      "bbo_age_ms": 360,
+      "entry": {
+        "states": {},
+        "total_setups": 0,
+        "entry_rule": "AUTOMATIC_PATTERNS_V1",
+        "pattern_gates": {},
+        "quote_rejections": {
+          "OLD_OR_FUTURE_RECEIPT": 45345
+        },
+        "order_routing": false,
+        "execution_permissions": false,
+        "net_pnl": null
+      }
+    }
+  },
+  "baseline_trade_ids": [
+    "f40796b9c986728d6680332c",
+    "4d9c4d35fc55504b2c56198f",
+    "09c0f37af35c042adce54bf2",
+    "a37fd52a5ac8777051c9af9e",
+    "7f636411380f6f458a3a544c",
+    "9bd7f82ee06699514f5b7406",
+    "d5decb5a8e6ddc4ab780a44a"
+  ],
+  "baseline_trade_count": 7,
+  "baseline_trade_symbols": [
+    "ENAUSD",
+    "EURAUD",
+    "GBPAUD",
+    "HYPEUSD",
+    "LDOUSD"
+  ],
+  "baseline_trade_states": {
+    "CLOSED": 2,
+    "UNRESOLVED": 5
+  }
+}

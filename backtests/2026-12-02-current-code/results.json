@@ -1,0 +1,206 @@
+{
+  "as_of_utc": "2026-12-02T10:30:00+00:00",
+  "loaded_source_records": 1364,
+  "closed_outcome_records_available_by_cutoff": 1232,
+  "unresolved_open_source_records": 132,
+  "source_engine_coverage": {
+    "Begonya": {
+      "records": 26,
+      "closed_outcomes_by_cutoff": 26,
+      "unresolved_or_future_close": 0,
+      "first_entry_utc": "2025-11-19T17:45:00+00:00",
+      "last_entry_utc": "2026-09-28T11:45:00+00:00"
+    },
+    "Begonya00": {
+      "records": 220,
+      "closed_outcomes_by_cutoff": 161,
+      "unresolved_or_future_close": 59,
+      "first_entry_utc": "2026-10-09T19:39:30.824365+00:00",
+      "last_entry_utc": "2026-12-01T14:02:00+00:00"
+    },
+    "ChecklistTrigger": {
+      "records": 44,
+      "closed_outcomes_by_cutoff": 0,
+      "unresolved_or_future_close": 44,
+      "first_entry_utc": "2026-11-12T11:45:48.898000+00:00",
+      "last_entry_utc": "2026-12-01T12:00:34.421000+00:00"
+    },
+    "Convexity_v2": {
+      "records": 534,
+      "closed_outcomes_by_cutoff": 534,
+      "unresolved_or_future_close": 0,
+      "first_entry_utc": "2021-12-11T00:00:00+00:00",
+      "last_entry_utc": "2026-11-06T00:00:00+00:00"
+    },
+    "Pragma": {
+      "records": 127,
+      "closed_outcomes_by_cutoff": 106,
+      "unresolved_or_future_close": 21,
+      "first_entry_utc": "2025-11-03T09:44:00+00:00",
+      "last_entry_utc": "2026-12-02T07:30:00+00:00"
+    },
+    "Reading": {
+      "records": 5,
+      "closed_outcomes_by_cutoff": 5,
+      "unresolved_or_future_close": 0,
+      "first_entry_utc": "2026-11-16T02:28:06.017000+00:00",
+      "last_entry_utc": "2026-12-01T02:01:46.386000+00:00"
+    },
+    "Stigma": {
+      "records": 51,
+      "closed_outcomes_by_cutoff": 50,
+      "unresolved_or_future_close": 1,
+      "first_entry_utc": "2026-02-17T19:00:00+00:00",
+      "last_entry_utc": "2026-12-02T09:45:00+00:00"
+    },
+    "Trawma": {
+      "records": 357,
+      "closed_outcomes_by_cutoff": 350,
+      "unresolved_or_future_close": 7,
+      "first_entry_utc": "2026-03-13T20:15:00+00:00",
+      "last_entry_utc": "2026-12-02T10:30:00+00:00"
+    }
+  },
+  "method": "Historical outcome allocation replay over closed native source records only. Current MegalordSimulator policy/config is applied; entry-quality bypass applies to completed historical outcomes. Not OHLC/broker-fill backtest.",
+  "code": {
+    "git_head": "9210632b13b2908e11f8b478ce803f25d5760780",
+    "working_tree_dirty": true,
+    "config_sha256": "309efebf2731621853b7ef45352bdf8c927ab3b84fbaf2ba7ac3b60e938ec3c2"
+  },
+  "windows": {
+    "1_month": {
+      "start_utc": "2026-11-02T10:30:00+00:00",
+      "end_utc": "2026-12-02T10:30:00+00:00",
+      "duration_days": 30,
+      "source_records_in_window": 480,
+      "closed_outcome_candidates": 380,
+      "unresolved_candidates_excluded": 100,
+      "closed_candidates_by_engine": {
+        "Trawma": 268,
+        "Pragma": 17,
+        "Convexity_v2": 2,
+        "Begonya00": 88,
+        "Reading": 5
+      },
+      "warmup_closed_outcomes": 11,
+      "accepted_closed_trades": 65,
+      "rejected_closed_candidates": 315,
+      "accepted_by_engine": {
+        "Trawma": 28,
+        "Pragma": 6,
+        "Begonya00": 27,
+        "Reading": 4
+      },
+      "net_r": 7.3693,
+      "win_rate_pct": 52.31,
+      "profit_factor": 1.2669,
+      "expectancy_r_per_trade": 0.11337,
+      "max_drawdown_r": 9.4823,
+      "calendar_day_closed_r_sharpe_proxy": 2.4912,
+      "rejections_by_action": {
+        "NATURAL_BAND_REQUIRED": 10,
+        "COMPASS_ONLY_RECORDED": 2,
+        "FIREWALL_BLOCKED": 303
+      },
+      "limitations": [
+        "Closed native outcomes only; unresolved open positions are excluded and their historical risk occupancy is unknown.",
+        "Historical entry/exit outcomes and management are supplied by source engines; no candle-by-candle reconstruction.",
+        "Current entry-quality metadata is bypassed for already-completed records.",
+        "No transaction cost, broker fill, slippage, or swap/funding replay.",
+        "Seven-day warmup only; longer-lived cross-window positions are not reconstructed."
+      ]
+    },
+    "3_months": {
+      "start_utc": "2026-09-03T10:30:00+00:00",
+      "end_utc": "2026-12-02T10:30:00+00:00",
+      "duration_days": 90,
+      "source_records_in_window": 687,
+      "closed_outcome_candidates": 555,
+      "unresolved_candidates_excluded": 132,
+      "closed_candidates_by_engine": {
+        "Stigma": 17,
+        "Convexity_v2": 16,
+        "Trawma": 330,
+        "Begonya": 5,
+        "Begonya00": 161,
+        "Pragma": 21,
+        "Reading": 5
+      },
+      "warmup_closed_outcomes": 6,
+      "accepted_closed_trades": 127,
+      "rejected_closed_candidates": 428,
+      "accepted_by_engine": {
+        "Trawma": 65,
+        "Stigma": 5,
+        "Begonya00": 46,
+        "Pragma": 7,
+        "Reading": 4
+      },
+      "net_r": 16.4812,
+      "win_rate_pct": 50.39,
+      "profit_factor": 1.3275,
+      "expectancy_r_per_trade": 0.12977,
+      "max_drawdown_r": 13.943,
+      "calendar_day_closed_r_sharpe_proxy": 2.4256,
+      "rejections_by_action": {
+        "NATURAL_BAND_REQUIRED": 24,
+        "COMPASS_ONLY_RECORDED": 16,
+        "ENGINE_DISABLED": 5,
+        "FIREWALL_BLOCKED": 383
+      },
+      "limitations": [
+        "Closed native outcomes only; unresolved open positions are excluded and their historical risk occupancy is unknown.",
+        "Historical entry/exit outcomes and management are supplied by source engines; no candle-by-candle reconstruction.",
+        "Current entry-quality metadata is bypassed for already-completed records.",
+        "No transaction cost, broker fill, slippage, or swap/funding replay.",
+        "Seven-day warmup only; longer-lived cross-window positions are not reconstructed."
+      ]
+    },
+    "1_year": {
+      "start_utc": "2025-12-02T10:30:00+00:00",
+      "end_utc": "2026-12-02T10:30:00+00:00",
+      "duration_days": 365,
+      "source_records_in_window": 885,
+      "closed_outcome_candidates": 753,
+      "unresolved_candidates_excluded": 132,
+      "closed_candidates_by_engine": {
+        "Pragma": 69,
+        "Convexity_v2": 94,
+        "Begonya": 24,
+        "Stigma": 50,
+        "Trawma": 350,
+        "Begonya00": 161,
+        "Reading": 5
+      },
+      "warmup_closed_outcomes": 11,
+      "accepted_closed_trades": 188,
+      "rejected_closed_candidates": 565,
+      "accepted_by_engine": {
+        "Pragma": 31,
+        "Trawma": 85,
+        "Stigma": 22,
+        "Begonya00": 46,
+        "Reading": 4
+      },
+      "net_r": 18.6674,
+      "win_rate_pct": 46.81,
+      "profit_factor": 1.2591,
+      "expectancy_r_per_trade": 0.09929,
+      "max_drawdown_r": 13.768,
+      "calendar_day_closed_r_sharpe_proxy": 1.234,
+      "rejections_by_action": {
+        "COMPASS_ONLY_RECORDED": 94,
+        "ENGINE_DISABLED": 24,
+        "NATURAL_BAND_REQUIRED": 64,
+        "FIREWALL_BLOCKED": 383
+      },
+      "limitations": [
+        "Closed native outcomes only; unresolved open positions are excluded and their historical risk occupancy is unknown.",
+        "Historical entry/exit outcomes and management are supplied by source engines; no candle-by-candle reconstruction.",
+        "Current entry-quality metadata is bypassed for already-completed records.",
+        "No transaction cost, broker fill, slippage, or swap/funding replay.",
+        "Seven-day warmup only; longer-lived cross-window positions are not reconstructed."
+      ]
+    }
+  }
+}

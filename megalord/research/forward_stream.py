@@ -2,20 +2,48 @@
 from pathlib import Path
 import json
 import math
+import os
 
 import pandas as pd
 
 from megalord.types import TradeSignal, MathFamily, StrategyRegime
-from megalord.adapters.stream_loader import (
-    TRAWMA_WHITELIST, PRAGMA_WHITELIST, STIGMA_WHITELIST, CHECKLIST_WHITELIST,
-)
+from megalord.adapters.stream_loader import norm_symbol
+from megalord.firewall.risk_firewall import MegalordRiskFirewall
+
+ROOT = Path(__file__).resolve().parents[2]
+POLICY = json.loads((ROOT/'config/megalord_config.json').read_text(encoding='utf-8'))
+PROFILE_PATH = os.environ.get('MEGALORD_RESEARCH_PROFILE')
+RESEARCH_PROFILE = None
+if PROFILE_PATH:
+    profile_file = Path(PROFILE_PATH).expanduser().resolve()
+    if not profile_file.exists():
+        raise FileNotFoundError(f'Megalord research profile not found: {profile_file}')
+    RESEARCH_PROFILE = json.loads(profile_file.read_text(encoding='utf-8'))
 
 SPECS = {
-    'Trawma': (MathFamily.FAMILY_ORDERFLOW, TRAWMA_WHITELIST),
-    'Pragma': (MathFamily.FAMILY_AMT_VWAP, PRAGMA_WHITELIST),
-    'Stigma': (MathFamily.FAMILY_STAT_QUANT, STIGMA_WHITELIST),
-    'ChecklistTrigger': (MathFamily.FAMILY_SMC, CHECKLIST_WHITELIST),
+    'Trawma': (MathFamily.FAMILY_ORDERFLOW, None),
+    'Pragma': (MathFamily.FAMILY_AMT_VWAP, None),
+    'Stigma': (MathFamily.FAMILY_STAT_QUANT, None),
+    'ChecklistTrigger': (MathFamily.FAMILY_SMC, None),
 }
+
+
+def symbol_allowed(engine, symbol):
+    allocator = POLICY.get('allocator', {})
+    if not allocator.get('engine_execution_enabled', {}).get(engine, False):
+        return False
+    normalized = norm_symbol(symbol)
+    category = MegalordRiskFirewall.resolve_asset_category(normalized)
+    if category not in set(allocator.get('engine_allowed_categories', {}).get(engine, [])):
+        return False
+    explicit = allocator.get('engine_allowed_symbols', {}).get(engine)
+    if explicit and normalized not in {norm_symbol(value) for value in explicit}:
+        return False
+    if RESEARCH_PROFILE and str(RESEARCH_PROFILE.get('engine', '')).strip() == engine:
+        profile_symbols = {norm_symbol(value) for value in RESEARCH_PROFILE.get('symbols', [])}
+        if profile_symbols and normalized not in profile_symbols:
+            return False
+    return True
 
 
 def parse_intent(row, *, observed_at):
@@ -27,7 +55,7 @@ def parse_intent(row, *, observed_at):
     at=pd.Timestamp(observed_at);origin=pd.Timestamp(row['origin_at']);available=pd.Timestamp(row['available_at'])
     if any(t.tzinfo is None for t in (at,origin,available)) or not origin<=available<=at:
         raise ValueError('Causal timezone-aware origin/publication required')
-    if row['symbol'] not in whitelist or row['direction'] not in ('LONG','SHORT'):
+    if not symbol_allowed(engine,row['symbol']) or row['direction'] not in ('LONG','SHORT'):
         raise ValueError('Native symbol/direction outside frozen Megalord universe')
     entry,stop,tp1,tp2=[float(row[k]) for k in ('entry_price','sl_price','tp1_price','tp2_price')]
     sign=1 if row['direction']=='LONG' else -1
@@ -36,6 +64,11 @@ def parse_intent(row, *, observed_at):
     if tp2<=0 or sign*(tp2-entry)<=0 or (tp1 and sign*(tp1-entry)<=0):
         raise ValueError('Invalid target geometry')
     sub=row.get('sub_strategy','');meta=dict(row.get('metadata') or {})
+    if RESEARCH_PROFILE and str(RESEARCH_PROFILE.get('engine', '')).strip() == engine:
+        expected_tf = str(RESEARCH_PROFILE.get('timeframe') or '').upper().strip()
+        actual_tf = str(meta.get('timeframe') or '').upper().strip()
+        if expected_tf and actual_tf != expected_tf:
+            raise ValueError(f'Research profile timeframe requires {expected_tf}; received {actual_tf or "missing"}')
     mr=engine=='Pragma' and 'MEAN_REVERSION' in sub or engine=='Stigma' and 'OU' in sub
     meta.update(forward_publication_at=available.isoformat(),upstream_causality_verified=False)
     return TradeSignal(row['signal_id'],engine,family,

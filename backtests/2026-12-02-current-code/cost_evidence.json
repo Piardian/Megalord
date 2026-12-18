@@ -1,0 +1,33 @@
+{
+  "audit_as_of_utc": "2026-12-02T10:50:13.309100+00:00",
+  "source_records": 1364,
+  "source_closed_outcome_records": 1237,
+  "source_cost_coverage_labels": {
+    "not_recorded": 1211,
+    "unverified": 26
+  },
+  "source_records_with_unverified_cost_label": 26,
+  "current_megalord_mode": "live",
+  "current_megalord_shadow_closed_records": 30,
+  "current_megalord_shadow_open_positions": 4,
+  "shadow_closed_rows_with_any_cost_cash_field": 0,
+  "shadow_closed_rows_with_actual_broker_link": 0,
+  "account_observer": {
+    "captured_at_utc": "2026-10-23T23:19:49.564756+00:00",
+    "read_only": true,
+    "orders_sent": 0,
+    "linked_megalord_signals": 0,
+    "unlinked_broker_deals": 4,
+    "complete_venue_net_cash_available": false,
+    "complete_operating_net_cash_available": false
+  },
+  "required_cost_components": [
+    "commission",
+    "carry/swap/funding",
+    "spread",
+    "slippage",
+    "conversion",
+    "operating_costs"
+  ],
+  "verdict": "INSUFFICIENT_EVIDENCE: no real-cost-adjusted backtest run; unknown costs were not set to zero."
+}

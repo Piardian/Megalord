@@ -1,0 +1,72 @@
+{
+  "classification": "PROSPECTIVE_STIGMA_H1_FOREX_SHADOW_REPORT",
+  "protocol_path": "C:\\Users\\piard\\Desktop\\MegalordProject\\backtests\\2026-12-04-stigma-h1-forex-forward-protocol-v5.json",
+  "protocol_version": 5,
+  "status": "COLLECTING",
+  "generated_utc": "2026-12-04T14:10:42+00:00",
+  "cohort_entry_cutoff_utc": "2026-12-04T06:06:50+00:00",
+  "source_integrity": {
+    "whitelist_path": {
+      "path": "C:\\Users\\piard\\Desktop\\StigmaProject\\reports\\whitelist.json",
+      "unchanged_since_freeze": true
+    },
+    "position_engine_path": {
+      "path": "C:\\Users\\piard\\Desktop\\StigmaProject\\stigma\\position_engine.py",
+      "unchanged_since_freeze": true
+    },
+    "pipeline_path": {
+      "path": "C:\\Users\\piard\\Desktop\\StigmaProject\\run_pipeline.py",
+      "unchanged_since_freeze": true
+    },
+    "performance_writer_path": {
+      "path": "C:\\Users\\piard\\Desktop\\StigmaProject\\stigma\\execution_notifier.py",
+      "unchanged_since_freeze": true
+    },
+    "report_generator": {
+      "path": "C:\\Users\\piard\\Desktop\\MegalordProject\\megalord\\research\\report_stigma_h1_fx_forward.py",
+      "unchanged_since_freeze": true
+    },
+    "live_positions_state": {
+      "path": "C:\\Users\\piard\\Desktop\\StigmaProject\\reports\\live_positions.json",
+      "current_position_count": 0
+    },
+    "pending_positions_state": {
+      "path": "C:\\Users\\piard\\Desktop\\StigmaProject\\reports\\live_positions.pending.json",
+      "current_position_count": 0
+    }
+  },
+  "positions_at_cutoff_state_matches_start": true,
+  "new_positions_since_cutoff": [],
+  "tracker_sha256_current": "37471db1a5cd65777d7bfa146bc9ad540c1e2f717b44c06514449397a76830bc",
+  "elapsed_calendar_days": 0.336,
+  "counts": {
+    "history_rows": 161,
+    "wrong_timeframe": 132,
+    "not_fx": 21,
+    "missing_entry_time": 0,
+    "invalid_entry_time": 0,
+    "before_cutoff": 0,
+    "invalid_exit_time": 0,
+    "legacy_schema_rows": 8,
+    "eligible_new_closed_trades": 0
+  },
+  "metrics": {
+    "gross_r": 0,
+    "modeled_net_r": 0,
+    "modeled_cost_r": 0,
+    "net_pf": null,
+    "net_r_at_1_5x_cost": 0,
+    "pf_at_1_5x_cost": null,
+    "net_r_at_2x_cost": 0,
+    "pf_at_2x_cost": null,
+    "max_drawdown_r_base": 0.0,
+    "bootstrap_1_5x_cost_mean_r_per_trade": null
+  },
+  "by_symbol_at_1_5x_cost": {},
+  "broker_cash": {
+    "linked_fills": 0,
+    "eligible_trades": 0,
+    "actual_commission_swap_coverage": "UNAVAILABLE unless linked rows include both cash fields"
+  },
+  "interpretation": "A pass is research-candidate status only. Fixed cost proxies are not broker net cash and do not authorize real trading."
+}

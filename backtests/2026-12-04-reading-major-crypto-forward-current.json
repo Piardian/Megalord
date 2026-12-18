@@ -1,0 +1,199 @@
+{
+  "classification": "PROSPECTIVE_READING_MAJOR_CRYPTO_SHADOW_REPORT",
+  "generated_utc": "2026-12-04T14:10:42.341073+00:00",
+  "protocol_path": "C:\\Users\\piard\\Desktop\\MegalordProject\\backtests\\2026-12-04-reading-major-crypto-forward-protocol-v1.json",
+  "protocol_version": 1,
+  "status": "STOP_SOURCE_HASH_CHANGED",
+  "source_integrity": {
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\config.json": {
+      "matches": true,
+      "exists": true
+    },
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\crypto_feed.py": {
+      "matches": true,
+      "exists": true
+    },
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\crypto_live.py": {
+      "matches": true,
+      "exists": true
+    },
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\crypto_process.py": {
+      "matches": true,
+      "exists": true
+    },
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\entry_tracker.py": {
+      "matches": true,
+      "exists": true
+    },
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\reading_patterns.py": {
+      "matches": true,
+      "exists": true
+    },
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\service.py": {
+      "matches": true,
+      "exists": true
+    },
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\shadow_arms.py": {
+      "matches": true,
+      "exists": true
+    },
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\shadow_ledger.py": {
+      "matches": true,
+      "exists": true
+    },
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\smc_shadow.js": {
+      "matches": true,
+      "exists": true
+    },
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\trade_management.py": {
+      "matches": true,
+      "exists": true
+    },
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\shared\\macro_bias_gate.json": {
+      "matches": false,
+      "exists": true
+    },
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\smc_engine\\dist\\server\\macroGateAdapter.js": {
+      "matches": true,
+      "exists": true
+    },
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\smc_engine\\dist\\server\\pipeline.js": {
+      "matches": true,
+      "exists": true
+    },
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\smc_engine\\server\\pipeline.ts": {
+      "matches": true,
+      "exists": true
+    },
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\smc_engine\\src\\assetMetrics.ts": {
+      "matches": true,
+      "exists": true
+    }
+  },
+  "baseline_integrity": {
+    "matches": true,
+    "path": "C:\\Users\\piard\\Desktop\\MegalordProject\\backtests\\2026-12-04-reading-major-crypto-forward-baseline.json"
+  },
+  "elapsed_calendar_days": 0.326261,
+  "universe": {
+    "venue": "BINANCE_SPOT_PUBLIC",
+    "symbols": [
+      "BTCUSD",
+      "ETHUSD",
+      "LTCUSD",
+      "SOLUSD",
+      "BNBUSD",
+      "XRPUSD",
+      "DOGEUSD"
+    ],
+    "raw_capture_symbol_count": 73,
+    "raw_capture_preserved_for_all_symbols": true,
+    "equivalent_to_the5ers_or_broker_cfd": false
+  },
+  "runtime": {
+    "state": "RUNNING",
+    "mode": "READ_ONLY_SHADOW",
+    "order_routing": false,
+    "collector": {
+      "connection": "CONNECTED",
+      "analysis_symbols": [
+        "BNBUSD",
+        "BTCUSD",
+        "DOGEUSD",
+        "ETHUSD",
+        "LTCUSD",
+        "SOLUSD",
+        "XRPUSD"
+      ],
+      "ipc_queue_batches": 0,
+      "source_pending_events": 0,
+      "source_events_polled": 29412991,
+      "analysis_events_forwarded": 16089577,
+      "non_analysis_events_filtered": 13323414,
+      "raw_storage": {
+        "mode": "ROTATING_GZIP_64MIB_OR_5MIN",
+        "total_budget_bytes": 5368709120,
+        "active_file": "2026-12-04.part1796393244111450400.jsonl.gz",
+        "raw_bbo_depth_sampling_ms": 1000,
+        "all_trades_recorded": true
+      },
+      "updated_utc_ms": 1796393442025
+    }
+  },
+  "counts": {
+    "baseline_trades_excluded": 7,
+    "new_trades": 0,
+    "new_closed_with_gross_result": 0,
+    "new_open": 0,
+    "new_unresolved": 0
+  },
+  "metrics": {
+    "gross_r": 0,
+    "gross_pf": null,
+    "base_net_proxy_r": 0,
+    "base_net_proxy_pf": null,
+    "base_max_drawdown_r": 0.0,
+    "stress_net_proxy_r": 0,
+    "stress_net_proxy_pf": null,
+    "stress_max_drawdown_r": 0.0,
+    "broker_cash_net": null,
+    "broker_cash_status": "UNAVAILABLE; public spot quote shadow, no broker fills or account cash ledger"
+  },
+  "by_symbol": {
+    "BNBUSD": {
+      "closed": 0,
+      "gross_r": 0,
+      "base_net_proxy_r": 0,
+      "stress_net_proxy_r": 0
+    },
+    "BTCUSD": {
+      "closed": 0,
+      "gross_r": 0,
+      "base_net_proxy_r": 0,
+      "stress_net_proxy_r": 0
+    },
+    "DOGEUSD": {
+      "closed": 0,
+      "gross_r": 0,
+      "base_net_proxy_r": 0,
+      "stress_net_proxy_r": 0
+    },
+    "ETHUSD": {
+      "closed": 0,
+      "gross_r": 0,
+      "base_net_proxy_r": 0,
+      "stress_net_proxy_r": 0
+    },
+    "LTCUSD": {
+      "closed": 0,
+      "gross_r": 0,
+      "base_net_proxy_r": 0,
+      "stress_net_proxy_r": 0
+    },
+    "SOLUSD": {
+      "closed": 0,
+      "gross_r": 0,
+      "base_net_proxy_r": 0,
+      "stress_net_proxy_r": 0
+    },
+    "XRPUSD": {
+      "closed": 0,
+      "gross_r": 0,
+      "base_net_proxy_r": 0,
+      "stress_net_proxy_r": 0
+    }
+  },
+  "decision_gate": {
+    "minimum_completed_new_trades": 50,
+    "minimum_calendar_days": 56,
+    "required_for_candidate_review": [
+      "positive quote-based gross R",
+      "positive modeled net R in base assumption",
+      "positive modeled net R in stress assumption",
+      "profit factor and drawdown reported",
+      "all unresolved/open trades disclosed"
+    ],
+    "status": "CANDIDATE_REVIEW_ONLY; not live authorization or broker-net proof"
+  },
+  "interpretation": "Quote-based research proxy only. A favorable result does not prove realized broker net or authorize live orders."
+}

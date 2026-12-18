@@ -1,0 +1,345 @@
+{
+  "classified_as": "READ_ONLY_MT5_DEMO_BROKER_DEAL_RECONCILIATION",
+  "broker_server": "FivePercentOnline-Real",
+  "trade_mode": "DEMO",
+  "currency": "USD",
+  "account_login_matches_runtime_state": false,
+  "configured_server": "MetaQuotes-Demo",
+  "account_login_matches_current_config": false,
+  "reported_epoch_offset_seconds": 7200,
+  "closed_mt5_records": 8,
+  "complete_broker_position_groups": 8,
+  "cash_matched_records": 8,
+  "matched_broker_net_usd": -110.63,
+  "matched_stored_cash_usd": -110.63,
+  "records": [
+    {
+      "signal_id": "MT5_SYNC_639607153",
+      "engine_name": "MT5_Synced",
+      "symbol": "EURUSD",
+      "ticket_ids": [
+        639607153
+      ],
+      "status": "MATCHED_CASH",
+      "broker_net_usd": 271.74,
+      "stored_cash_usd": 271.74,
+      "cash_match": true,
+      "broker_entry_times_utc": [
+        "2026-12-01T12:18:50.695000+00:00"
+      ],
+      "broker_exit_times_utc": [
+        "2026-12-01T15:04:54.460000+00:00"
+      ],
+      "legs": [
+        {
+          "position_id": 639607153,
+          "status": "MATCHED",
+          "symbol": "EURUSD",
+          "broker_net_usd": 271.74,
+          "gross_profit_usd": 275.86,
+          "commission_usd": -4.12,
+          "swap_usd": 0.0,
+          "fee_usd": 0.0,
+          "entry_time_utc": "2026-12-01T12:18:50.695000+00:00",
+          "exit_time_utc": "2026-12-01T15:04:54.460000+00:00",
+          "deal_tickets": [
+            449406640,
+            449466084,
+            449532236,
+            449532563,
+            449574872
+          ],
+          "entered_volume": 1.03,
+          "exited_volume": 1.03
+        }
+      ]
+    },
+    {
+      "signal_id": "MT5_SYNC_640662644",
+      "engine_name": "MT5_Synced",
+      "symbol": "AUDJPY",
+      "ticket_ids": [
+        640662644
+      ],
+      "status": "MATCHED_CASH",
+      "broker_net_usd": -33.54,
+      "stored_cash_usd": -33.54,
+      "cash_match": true,
+      "broker_entry_times_utc": [
+        "2026-12-02T17:18:40.684000+00:00"
+      ],
+      "broker_exit_times_utc": [
+        "2026-12-02T17:54:56.582000+00:00"
+      ],
+      "legs": [
+        {
+          "position_id": 640662644,
+          "status": "MATCHED",
+          "symbol": "AUDJPY",
+          "broker_net_usd": -33.54,
+          "gross_profit_usd": -31.18,
+          "commission_usd": -2.36,
+          "swap_usd": 0.0,
+          "fee_usd": 0.0,
+          "entry_time_utc": "2026-12-02T17:18:40.684000+00:00",
+          "exit_time_utc": "2026-12-02T17:54:56.582000+00:00",
+          "deal_tickets": [
+            450375062,
+            450387245
+          ],
+          "entered_volume": 0.59,
+          "exited_volume": 0.59
+        }
+      ]
+    },
+    {
+      "signal_id": "MT5_SYNC_640582589",
+      "engine_name": "MT5_Synced",
+      "symbol": "AUDJPY",
+      "ticket_ids": [
+        640582589
+      ],
+      "status": "MATCHED_CASH",
+      "broker_net_usd": -53.8,
+      "stored_cash_usd": -53.8,
+      "cash_match": true,
+      "broker_entry_times_utc": [
+        "2026-12-02T15:20:52.311000+00:00"
+      ],
+      "broker_exit_times_utc": [
+        "2026-12-02T23:55:08.374000+00:00"
+      ],
+      "legs": [
+        {
+          "position_id": 640582589,
+          "status": "MATCHED",
+          "symbol": "AUDJPY",
+          "broker_net_usd": -53.8,
+          "gross_profit_usd": -49.83,
+          "commission_usd": -1.16,
+          "swap_usd": -2.81,
+          "fee_usd": 0.0,
+          "entry_time_utc": "2026-12-02T15:20:52.311000+00:00",
+          "exit_time_utc": "2026-12-02T23:55:08.374000+00:00",
+          "deal_tickets": [
+            450302414,
+            450447112
+          ],
+          "entered_volume": 0.29,
+          "exited_volume": 0.29
+        }
+      ]
+    },
+    {
+      "signal_id": "MT5_SYNC_640593832",
+      "engine_name": "MT5_Synced",
+      "symbol": "AUDJPY",
+      "ticket_ids": [
+        640593832
+      ],
+      "status": "MATCHED_CASH",
+      "broker_net_usd": -24.41,
+      "stored_cash_usd": -24.41,
+      "cash_match": true,
+      "broker_entry_times_utc": [
+        "2026-12-02T15:28:09.774000+00:00"
+      ],
+      "broker_exit_times_utc": [
+        "2026-12-02T23:55:08.374000+00:00"
+      ],
+      "legs": [
+        {
+          "position_id": 640593832,
+          "status": "MATCHED",
+          "symbol": "AUDJPY",
+          "broker_net_usd": -24.41,
+          "gross_profit_usd": -21.67,
+          "commission_usd": -0.8,
+          "swap_usd": -1.94,
+          "fee_usd": 0.0,
+          "entry_time_utc": "2026-12-02T15:28:09.774000+00:00",
+          "exit_time_utc": "2026-12-02T23:55:08.374000+00:00",
+          "deal_tickets": [
+            450311854,
+            450447113
+          ],
+          "entered_volume": 0.2,
+          "exited_volume": 0.2
+        }
+      ]
+    },
+    {
+      "signal_id": "MT5_SYNC_640595393",
+      "engine_name": "MT5_Synced",
+      "symbol": "AUDJPY",
+      "ticket_ids": [
+        640595393
+      ],
+      "status": "MATCHED_CASH",
+      "broker_net_usd": -28.21,
+      "stored_cash_usd": -28.21,
+      "cash_match": true,
+      "broker_entry_times_utc": [
+        "2026-12-02T15:29:04.496000+00:00"
+      ],
+      "broker_exit_times_utc": [
+        "2026-12-02T23:55:08.374000+00:00"
+      ],
+      "legs": [
+        {
+          "position_id": 640595393,
+          "status": "MATCHED",
+          "symbol": "AUDJPY",
+          "broker_net_usd": -28.21,
+          "gross_profit_usd": -25.2,
+          "commission_usd": -0.88,
+          "swap_usd": -2.13,
+          "fee_usd": 0.0,
+          "entry_time_utc": "2026-12-02T15:29:04.496000+00:00",
+          "exit_time_utc": "2026-12-02T23:55:08.374000+00:00",
+          "deal_tickets": [
+            450313282,
+            450447114
+          ],
+          "entered_volume": 0.22,
+          "exited_volume": 0.22
+        }
+      ]
+    },
+    {
+      "signal_id": "MT5_SYNC_640727199",
+      "engine_name": "MT5_Synced",
+      "symbol": "AUDJPY",
+      "ticket_ids": [
+        640727199
+      ],
+      "status": "MATCHED_CASH",
+      "broker_net_usd": -75.46,
+      "stored_cash_usd": -75.46,
+      "cash_match": true,
+      "broker_entry_times_utc": [
+        "2026-12-02T23:04:07.578000+00:00"
+      ],
+      "broker_exit_times_utc": [
+        "2026-12-02T23:55:08.364000+00:00"
+      ],
+      "legs": [
+        {
+          "position_id": 640727199,
+          "status": "MATCHED",
+          "symbol": "AUDJPY",
+          "broker_net_usd": -75.46,
+          "gross_profit_usd": -73.1,
+          "commission_usd": -2.36,
+          "swap_usd": 0.0,
+          "fee_usd": 0.0,
+          "entry_time_utc": "2026-12-02T23:04:07.578000+00:00",
+          "exit_time_utc": "2026-12-02T23:55:08.364000+00:00",
+          "deal_tickets": [
+            450434376,
+            450447111
+          ],
+          "entered_volume": 0.59,
+          "exited_volume": 0.59
+        }
+      ]
+    },
+    {
+      "signal_id": "CLT_NATIVE_USDJPY_15m_OB_1796186700000_1796191200000",
+      "engine_name": "ChecklistTrigger",
+      "symbol": "USDJPY",
+      "ticket_ids": [
+        641013179,
+        641013228
+      ],
+      "status": "MATCHED_CASH",
+      "broker_net_usd": -66.02,
+      "stored_cash_usd": -66.02,
+      "cash_match": true,
+      "broker_entry_times_utc": [
+        "2026-12-03T08:46:47.611000+00:00",
+        "2026-12-03T08:46:47.800000+00:00"
+      ],
+      "broker_exit_times_utc": [
+        "2026-12-03T08:47:30.510000+00:00",
+        "2026-12-03T08:47:30.511000+00:00"
+      ],
+      "legs": [
+        {
+          "position_id": 641013179,
+          "status": "MATCHED",
+          "symbol": "USDJPY",
+          "broker_net_usd": -34.02,
+          "gross_profit_usd": -30.78,
+          "commission_usd": -3.24,
+          "swap_usd": 0.0,
+          "fee_usd": 0.0,
+          "entry_time_utc": "2026-12-03T08:46:47.611000+00:00",
+          "exit_time_utc": "2026-12-03T08:47:30.510000+00:00",
+          "deal_tickets": [
+            450696294,
+            450697194
+          ],
+          "entered_volume": 0.81,
+          "exited_volume": 0.81
+        },
+        {
+          "position_id": 641013228,
+          "status": "MATCHED",
+          "symbol": "USDJPY",
+          "broker_net_usd": -32.0,
+          "gross_profit_usd": -28.76,
+          "commission_usd": -3.24,
+          "swap_usd": 0.0,
+          "fee_usd": 0.0,
+          "entry_time_utc": "2026-12-03T08:46:47.800000+00:00",
+          "exit_time_utc": "2026-12-03T08:47:30.511000+00:00",
+          "deal_tickets": [
+            450696345,
+            450697195
+          ],
+          "entered_volume": 0.81,
+          "exited_volume": 0.81
+        }
+      ]
+    },
+    {
+      "signal_id": "MT5_SYNC_641094359",
+      "engine_name": "MT5_Synced",
+      "symbol": "CHFJPY",
+      "ticket_ids": [
+        641094359
+      ],
+      "status": "MATCHED_CASH",
+      "broker_net_usd": -100.93,
+      "stored_cash_usd": -100.93,
+      "cash_match": true,
+      "broker_entry_times_utc": [
+        "2026-12-03T10:14:21.645000+00:00"
+      ],
+      "broker_exit_times_utc": [
+        "2026-12-03T11:03:13.626000+00:00"
+      ],
+      "legs": [
+        {
+          "position_id": 641094359,
+          "status": "MATCHED",
+          "symbol": "CHFJPY",
+          "broker_net_usd": -100.93,
+          "gross_profit_usd": -96.25,
+          "commission_usd": -4.68,
+          "swap_usd": 0.0,
+          "fee_usd": 0.0,
+          "entry_time_utc": "2026-12-03T10:14:21.645000+00:00",
+          "exit_time_utc": "2026-12-03T11:03:13.626000+00:00",
+          "deal_tickets": [
+            450777133,
+            450809299
+          ],
+          "entered_volume": 1.17,
+          "exited_volume": 1.17
+        }
+      ]
+    }
+  ]
+}

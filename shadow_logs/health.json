@@ -1,0 +1,10 @@
+{
+  "last_run_utc": "2026-12-18T16:43:39.980207+00:00",
+  "status": "OK",
+  "consecutive_failures": 0,
+  "last_valid_snapshot": {
+    "period_key": "2026-12-18",
+    "idempotent_skip": true
+  },
+  "next_expected_action": "Next hourly check"
+}

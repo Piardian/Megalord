@@ -5,6 +5,8 @@ import math
 from typing import Dict, List, Any, Optional
 from megalord.types import TradeSignal, ArbiterDecision, MathFamily, StrategyRegime, GLOBAL_EXECUTION_WHITELIST
 from megalord.filters.signal_quality_filter import SignalQualityFilter
+from megalord.firewall.risk_firewall import MegalordRiskFirewall
+from megalord.arbiter.bayesian_allocator import EmpiricalBayesAllocator
 
 
 class MegalordSignalArbiter:
@@ -24,6 +26,7 @@ class MegalordSignalArbiter:
             "Begonya00": 1.0,
             "Begonya": 0.0,
             "ChecklistTrigger": 1.0,
+            "Reading": 0.50,
             "Convexity_v2": 0.0,
             "Pragma": 0.90,
             "Trawma": 0.85,
@@ -33,6 +36,7 @@ class MegalordSignalArbiter:
             "Begonya00": True,
             "Begonya": False,
             "ChecklistTrigger": True,
+            "Reading": True,
             "Convexity_v2": False,
             "Pragma": True,
             "Trawma": True,
@@ -40,23 +44,41 @@ class MegalordSignalArbiter:
         })
         self.compass_only_engines = set(alloc_cfg.get("compass_only_engines", ["Convexity_v2"]))
         self.orthogonal_boost = float(alloc_cfg.get("orthogonal_confluence_multiplier", 1.30))
+        self.clone_cap_enabled = bool(alloc_cfg.get("clone_cap_enabled", True))
         self.clone_cap = float(alloc_cfg.get("clone_confluence_cap", 1.0))
         self.mr_counter_trend_mult = float(alloc_cfg.get("counter_trend_mean_reversion_multiplier", 0.50))
         self.begonya00_aplus_mult = float(alloc_cfg.get("begonya00_aplus_multiplier", 0.80))
         self.cooldown_threshold = int(alloc_cfg.get("consecutive_loss_cooldown_threshold", 3))
         self.cooldown_multiplier = float(alloc_cfg.get("consecutive_loss_cooldown_multiplier", 0.50))
-        
+        self.engine_allowed_categories = alloc_cfg.get("engine_allowed_categories", {})
+        self.engine_weekend_allowed_categories = alloc_cfg.get("engine_weekend_allowed_categories", {})
+        self.engine_allowed_symbols = alloc_cfg.get("engine_allowed_symbols", {})
+        self.engine_allowed_crypto_exceptions = alloc_cfg.get("engine_allowed_crypto_exceptions", {})
+        self.symbol_cooldown_hours = float(alloc_cfg.get("symbol_cooldown_hours", 0.0))
+        self.symbol_cooldown_categories = {
+            str(c).upper() for c in alloc_cfg.get("symbol_cooldown_categories", [])
+        }
+        self.bayesian_allocation_enabled = bool(alloc_cfg.get("bayesian_allocation_enabled", False))
+        self.bayesian_allocator = EmpiricalBayesAllocator(alloc_cfg.get("bayesian_allocator", {}))
+
         q_cfg = dict(cfg.get("signal_quality_filter", {}))
         if "weekend_trading" in cfg:
             q_cfg["weekend_trading"] = cfg["weekend_trading"]
         self.quality_filter = SignalQualityFilter(q_cfg)
         self.engine_loss_streaks: Dict[str, int] = {}
+        self.last_symbol_entry_times: Dict[str, Any] = {}
 
-    def record_trade_outcome(self, engine_name: str, pnl_r: float):
+    def record_trade_entry(self, symbol: str, entry_time: Any) -> None:
+        norm_sym = str(symbol).upper().replace("/", "").replace("-", "").replace("_", "").strip()
+        if norm_sym and entry_time is not None:
+            self.last_symbol_entry_times[norm_sym] = entry_time
+
+    def record_trade_outcome(self, engine_name: str, pnl_r: float, symbol: str = "EURUSD"):
         if pnl_r < 0:
             self.engine_loss_streaks[engine_name] = self.engine_loss_streaks.get(engine_name, 0) + 1
         else:
             self.engine_loss_streaks[engine_name] = 0
+        self.bayesian_allocator.record_outcome(engine_name, symbol, pnl_r)
 
     def evaluate_signal(
         self,
@@ -113,6 +135,58 @@ class MegalordSignalArbiter:
                 reason=f"{engine} has base risk weight {base_w} (disabled).",
             )
 
+        # 0b. Engine Domain Specialization Guard (live execution only)
+        if not allow_historical and engine in self.engine_allowed_categories:
+            allowed_cats = {str(c).upper() for c in self.engine_allowed_categories.get(engine, [])}
+            if engine in self.engine_weekend_allowed_categories and self.quality_filter.is_weekend_session(now_utc):
+                allowed_cats |= {str(c).upper() for c in self.engine_weekend_allowed_categories.get(engine, [])}
+            cat = MegalordRiskFirewall.resolve_asset_category(norm_sym)
+            crypto_exceptions = {
+                str(s).upper().replace("/", "").replace("-", "").replace("_", "").strip()
+                for s in self.engine_allowed_crypto_exceptions.get(engine, [])
+            }
+            if cat not in allowed_cats and not (cat == "CRYPTO" and norm_sym in crypto_exceptions):
+                return ArbiterDecision(
+                    allowed=False,
+                    final_risk_mult=0.0,
+                    action="ENGINE_DOMAIN_RESTRICTED",
+                    reason=f"{engine} live execution is restricted to {sorted(allowed_cats)}"
+                    + (f" (+{sorted(crypto_exceptions)})" if crypto_exceptions else "")
+                    + f"; {candidate.symbol} ({cat}) blocked.",
+                )
+
+        # 0c. Engine Symbol Whitelist Guard
+        if engine in self.engine_allowed_symbols:
+            allowed_syms = {
+                str(s).upper().replace("/", "").replace("-", "").replace("_", "").strip()
+                for s in self.engine_allowed_symbols.get(engine, [])
+            }
+            if allowed_syms and norm_sym not in allowed_syms:
+                return ArbiterDecision(
+                    allowed=False,
+                    final_risk_mult=0.0,
+                    action="ENGINE_SYMBOL_RESTRICTED",
+                    reason=f"{engine} execution is restricted to approved symbols; {candidate.symbol} ({norm_sym}) blocked.",
+                )
+
+        # 0d. Symbol Cooldown Guard
+        if self.symbol_cooldown_hours > 0 and candidate.entry_time is not None:
+            cand_cat = MegalordRiskFirewall.resolve_asset_category(norm_sym)
+            if not self.symbol_cooldown_categories or cand_cat in self.symbol_cooldown_categories:
+                prev_ts = self.last_symbol_entry_times.get(norm_sym)
+                if prev_ts is not None:
+                    try:
+                        elapsed_h = (candidate.entry_time - prev_ts).total_seconds() / 3600.0
+                        if elapsed_h < self.symbol_cooldown_hours:
+                            return ArbiterDecision(
+                                allowed=False,
+                                final_risk_mult=0.0,
+                                action="SYMBOL_COOLDOWN_BLOCKED",
+                                reason=f"{candidate.symbol} entered {elapsed_h:.1f}h ago (< {self.symbol_cooldown_hours:.1f}h cooldown).",
+                            )
+                    except Exception:
+                        pass
+
         # 1. Quality filter is a veto layer; it does not modify engine entry logic.
         quality = self.quality_filter.evaluate(candidate, now_utc=now_utc, allow_historical=allow_historical)
         if not quality.allowed:
@@ -133,6 +207,19 @@ class MegalordSignalArbiter:
         cooldown_applied = streak >= self.cooldown_threshold
         if cooldown_applied:
             base_w *= self.cooldown_multiplier
+
+        if self.bayesian_allocation_enabled and not allow_historical:
+            b_allowed, b_weight, b_action, b_reason = self.bayesian_allocator.evaluate_allocation(
+                engine, norm_sym, candidate.direction, base_w, active_positions
+            )
+            if not b_allowed:
+                return ArbiterDecision(
+                    allowed=False,
+                    final_risk_mult=0.0,
+                    action=b_action,
+                    reason=b_reason,
+                )
+            base_w = b_weight
 
         # 3. Macro Trend & Natural Band Regime Arbitration
         # Macro gates: LONG_ONLY (LONG), SHORT_ONLY (SHORT), or NATURAL_BAND / NEUTRAL_RANGE.
@@ -189,7 +276,24 @@ class MegalordSignalArbiter:
                     reason=f"Opposite direction ({candidate.direction}) to active HTF Trend ({htf_trend_dir}) for Trend/Momentum engine.",
                 )
 
-        # 4. Confluence and clone anti-collision among positions on same symbol/direction.
+        # 4. Opposite-direction same-pair guard (NEVER allow simultaneous LONG + SHORT on the same symbol)
+        opposite_sym_positions = [
+            pos for pos in active_positions
+            if pos.get("symbol") == candidate.symbol
+            and pos.get("direction")
+            and str(pos.get("direction")).upper() != str(candidate.direction).upper()
+        ]
+        if opposite_sym_positions:
+            opp_engines = [str(pos.get("engine_name", "")) for pos in opposite_sym_positions]
+            opp_dir = str(opposite_sym_positions[0].get("direction", "")).upper()
+            return ArbiterDecision(
+                allowed=False,
+                final_risk_mult=0.0,
+                action="OPPOSITE_DIRECTION_BLOCKED",
+                reason=f"Opposite direction ({candidate.direction}) blocked: {candidate.symbol} already has active {opp_dir} position(s) ({', '.join(opp_engines)}).",
+            )
+
+        # 5. Confluence and optional clone anti-collision among positions on same symbol/direction.
         same_sym_dir_positions = [
             pos for pos in active_positions
             if pos.get("symbol") == candidate.symbol and pos.get("direction") == candidate.direction
@@ -208,6 +312,15 @@ class MegalordSignalArbiter:
         existing_engines = [pos.get("engine_name") for pos in same_sym_dir_positions]
 
         if candidate.math_family.value in existing_families:
+            if not self.clone_cap_enabled:
+                return ArbiterDecision(
+                    allowed=True,
+                    final_risk_mult=round(base_w, 4),
+                    action="PROCEED",
+                    reason=f"Same-family stacking permitted (clone_cap_enabled=false) with weight {base_w:.2f}. Quality score={quality.score}.",
+                    confluent_engines=existing_engines,
+                    confluent_families=list(existing_families),
+                )
             current_family_risk = sum(
                 # The daemon stores the actual allocation under this key;
                 # older simulator records use risk_mult or risk_r instead.

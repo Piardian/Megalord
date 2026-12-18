@@ -14,6 +14,8 @@ from megalord.firewall.risk_firewall import MegalordRiskFirewall
 from megalord.research.trade_contract import ENGINES, utc_time
 from megalord.types import MathFamily, StrategyRegime, TradeSignal
 
+LIVE_DECISION_ENGINES = ENGINES + ("Reading",)
+
 
 SIGNAL_FIELDS = (
     "signal_id", "engine_name", "symbol", "direction", "entry_price",
@@ -54,8 +56,8 @@ def capture_entry_context(config, candidate, *, decided_at, active_positions,
     origin = utc_time(candidate.entry_time)
     if candidate.exit_time is not None:
         raise ValueError("Completed outcome is not an entry snapshot")
-    if candidate.engine_name not in ENGINES:
-        raise ValueError("Only the six trading engines enter this audit")
+    if candidate.engine_name not in LIVE_DECISION_ENGINES:
+        raise ValueError("Only the live trading engines enter this audit")
     if origin > now:
         raise ValueError("Signal origin is later than decision availability")
     if daily_realized_loss_r < 0:
@@ -99,7 +101,7 @@ def replay_entry_context(record):
     if set(sig.get("metadata", {})) - set(METADATA_FIELDS):
         raise ValueError("Unexpected decision metadata")
     sig["entry_time"] = utc_time(sig["entry_time"])
-    if sig["entry_time"] > now or sig["engine_name"] not in ENGINES:
+    if sig["entry_time"] > now or sig["engine_name"] not in LIVE_DECISION_ENGINES:
         raise ValueError("Invalid signal origin or engine")
     sig["math_family"] = MathFamily(sig["math_family"])
     sig["strategy_regime"] = StrategyRegime(sig["strategy_regime"])
@@ -187,13 +189,13 @@ def audit_entry_archive(path):
     target = Path(path)
     report = {"path": str(target), "exists": target.is_file(), "records": 0,
         "parity_equal": 0, "mismatches": [], "invalid": [],
-        "engines": {name: {"records": 0, "allowed": 0, "unique_signals": 0} for name in ENGINES},
+        "engines": {name: {"records": 0, "allowed": 0, "unique_signals": 0} for name in LIVE_DECISION_ENGINES},
         "live_approved": False, "performance_evaluated": False}
     if not target.is_file():
         return report
     raw = target.read_bytes()
     report["sha256"] = sha256(raw).hexdigest()
-    identities = {name: set() for name in ENGINES}
+    identities = {name: set() for name in LIVE_DECISION_ENGINES}
     for line_no, line in enumerate(raw.decode("utf-8").splitlines(), 1):
         if not line.strip():
             continue
@@ -211,7 +213,7 @@ def audit_entry_archive(path):
                 report["mismatches"].append({"line": line_no, "signal_id": identity})
         except (ValueError, TypeError, KeyError) as error:
             report["invalid"].append({"line": line_no, "reason": str(error)})
-    for name in ENGINES:
+    for name in LIVE_DECISION_ENGINES:
         report["engines"][name]["unique_signals"] = len(identities[name])
     return report
 

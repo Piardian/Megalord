@@ -1,7 +1,7 @@
 {
   "system_name": "Megalord Meta-Allocator & Multi-Strategy Orchestrator",
   "version": "2.2.0",
-  "target_account": 0,
+  "target_account": 5059625313,
   "telegram": {
     "bot_username": "Piardian_bot",
     "bot_token": "",
@@ -10,8 +10,24 @@
   },
   "risk_sizing": {
     "risk_basis": "equity",
-    "base_risk_pct": 0.5,
+    "base_risk_pct": 1.0,
+    "fixed_risk_per_trade": true,
     "require_order_calc_profit": true
+  },
+  "trade_management": {
+    "fixed_risk_mt5_pct": 1.0,
+    "fixed_risk_binance_usd": 5.0,
+    "min_liquidity_pool_rr": 2.0,
+    "tp1_rr": 1.0,
+    "tp1_close_pct": 0.50,
+    "tp2_close_pct": 0.25,
+    "runner_pct": 0.25,
+    "move_to_be_after_tp1": true,
+    "trailing_mode": "swing_hl",
+    "structure_timeframe": "15m",
+    "structure_lookback_bars": 120,
+    "swing_pivot_left": 2,
+    "swing_pivot_right": 2
   },
   "weekend_trading": {
     "enabled": true,
@@ -21,7 +37,12 @@
       "CHZUSD", "DASHUSD", "DOTUSD", "FETUSD", "FLOKIUSD", "GALAUSD", "INJUSD", "IOUSD",
       "LINKUSD", "NEARUSD", "OPUSD", "PENDLEUSD", "PENGUUSD", "PEPEUSD", "RENDERUSD",
       "RVNUSD", "SANDUSD", "SEIUSD", "SHIBUSD", "SUIUSD", "TAOUSD", "UNIUSD", "VIRTUALUSD",
-      "WIFUSD", "WLDUSD", "DOGEUSD"
+      "WIFUSD", "WLDUSD", "DOGEUSD",
+      "BNBUSD", "ZECUSD", "ENAUSD", "TRXUSD", "HBARUSD", "ONDOUSD", "FILUSD", "ZROUSD",
+      "ICPUSD", "POLUSD", "CAKEUSD", "STRKUSD", "RAYUSD", "BLURUSD", "TIAUSD", "CRVUSD",
+      "ALGOUSD", "ATOMUSD", "MANAUSD", "AXSUSD", "DYDXUSD", "JTOUSD", "PYTHUSD", "JUPUSD",
+      "RUNEUSD", "KAVAUSD", "HYPEUSD", "XLMUSD", "PUMPUSD", "TRUMPUSD", "ASTERUSD",
+      "WLFIUSD", "LDOUSD", "ORDIUSD"
     ],
     "friday_close_hour_utc": 21,
     "sunday_open_hour_utc": 21
@@ -32,17 +53,20 @@
     "max_pending_limit_age_seconds": 14400,
     "max_spread_to_sl_ratio": 0.1,
     "max_entry_drift_r": 0.25,
-    "min_tp1_rr": 1.0,
-    "min_tp2_rr": 1.5,
+    "min_tp1_rr": 0.6,
+    "min_tp2_rr": 2.0,
+    "require_tp2": true,
     "min_score": 60,
     "require_sl": true,
     "require_entry": true,
-    "veto_trend_htf_conflict": true
+    "veto_trend_htf_conflict": true,
+    "max_estimated_cost_r": 0.25
   },
   "firewall": {
     "max_daily_loss_pct": 2.5,
     "max_worst_case_exposure_pct": 2.5,
     "max_global_heat_pct": 4.5,
+    "engine_category_cap_enabled": false,
     "currency_cluster_caps": {
       "USD": 2.5,
       "JPY": 2.0,
@@ -57,7 +81,8 @@
     "FAMILY_SMC": [
       "Begonya00",
       "Begonya",
-      "ChecklistTrigger"
+      "ChecklistTrigger",
+      "Reading"
     ],
     "FAMILY_MACRO_TREND": [
       "Convexity_v2"
@@ -74,18 +99,76 @@
   },
   "allocator": {
     "base_engine_weights": {
-      "Begonya00": 0.45,
+      "Begonya00": 1.0,
       "Begonya": 0.0,
-      "ChecklistTrigger": 0.5,
+      "ChecklistTrigger": 1.0,
+      "Reading": 1.0,
       "Convexity_v2": 0.0,
-      "Pragma": 0.45,
-      "Trawma": 0.45,
-      "Stigma": 0.45
+      "Pragma": 1.0,
+      "Trawma": 1.0,
+      "Stigma": 1.0
+    },
+    "engine_allowed_categories": {
+      "Trawma": [
+        "CRYPTO"
+      ],
+      "Reading": [
+        "CRYPTO",
+        "FOREX",
+        "COMMODITY",
+        "INDEX"
+      ],
+      "Begonya00": [
+        "FOREX",
+        "COMMODITY",
+        "INDEX"
+      ],
+      "ChecklistTrigger": [
+        "FOREX",
+        "COMMODITY",
+        "INDEX"
+      ],
+      "Pragma": [
+        "FOREX",
+        "COMMODITY",
+        "INDEX"
+      ],
+      "Stigma": [
+        "FOREX"
+      ]
+    },
+    "engine_allowed_symbols": {
+      "Trawma": [
+        "BTCUSD",
+        "BTCUSDT",
+        "ETHUSD",
+        "ETHUSDT",
+        "SOLUSD",
+        "SOLUSDT",
+        "XRPUSD",
+        "XRPUSDT",
+        "LTCUSD",
+        "LTCUSDT",
+        "DOGUSD",
+        "DOGEUSD",
+        "DOGEUSDT"
+      ]
+    },
+    "symbol_cooldown_hours": 12.0,
+    "symbol_cooldown_categories": [
+      "CRYPTO"
+    ],
+    "engine_allowed_crypto_exceptions": {},
+    "engine_weekend_allowed_categories": {
+      "Begonya00": [
+        "CRYPTO"
+      ]
     },
     "engine_execution_enabled": {
       "Begonya00": true,
       "Begonya": false,
       "ChecklistTrigger": true,
+      "Reading": true,
       "Convexity_v2": false,
       "Pragma": true,
       "Trawma": true,
@@ -95,11 +178,43 @@
       "Convexity_v2"
     ],
     "orthogonal_confluence_multiplier": 1.3,
+    "clone_cap_enabled": true,
     "clone_confluence_cap": 0.6,
-    "counter_trend_mean_reversion_multiplier": 0.5,
-    "begonya00_aplus_multiplier": 0.8,
+    "counter_trend_mean_reversion_multiplier": 1.0,
+    "begonya00_aplus_multiplier": 1.0,
     "consecutive_loss_cooldown_threshold": 3,
-    "consecutive_loss_cooldown_multiplier": 0.5
+    "consecutive_loss_cooldown_multiplier": 0.5,
+    "bayesian_allocation_enabled": false,
+    "bayesian_allocator": {
+      "prior_strength": 10.0,
+      "quarantine_threshold_r": -0.05,
+      "min_quarantine_samples": 6.0,
+      "max_factor_risk_r": 1.5
+    }
   },
-  "live_execution_disabled": true
+  "mt5_execution": {
+    "terminal_path": "C:\\Program Files\\MetaTrader 5\\terminal64.exe",
+    "server": "MetaQuotes-Demo",
+    "demo_only": true,
+    "forbidden_accounts": [
+      26735345
+    ],
+    "allowed_categories": [
+      "FOREX",
+      "COMMODITY",
+      "INDEX"
+    ]
+  },
+  "binance_execution": {
+    "enabled": true,
+    "testnet": false,
+    "allowed_categories": [
+      "CRYPTO"
+    ],
+    "fixed_risk_usd": 5.0,
+    "min_risk_usd": 5.0,
+    "max_risk_usd": 5.0
+  },
+  "live_execution_disabled": false,
+  "upgrade_shadow_watch_to_live": true
 }

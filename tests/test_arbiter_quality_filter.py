@@ -4,6 +4,9 @@ from megalord.arbiter.signal_arbiter import MegalordSignalArbiter
 from megalord.types import MathFamily, StrategyRegime, TradeSignal
 
 
+WEEKDAY_UTC = pd.Timestamp("2026-10-21T12:00:00Z")
+
+
 def test_arbiter_vetoes_new_signal_without_stop():
     config = {
         "allocator": {
@@ -15,10 +18,10 @@ def test_arbiter_vetoes_new_signal_without_stop():
     signal = TradeSignal(
         signal_id="missing-sl", engine_name="Begonya00", math_family=MathFamily.FAMILY_SMC,
         strategy_regime=StrategyRegime.TREND_MOMENTUM, symbol="EURUSD", direction="LONG",
-        entry_time=pd.Timestamp.now(tz="UTC"), exit_time=None, entry_price=1.1,
+        entry_time=WEEKDAY_UTC, exit_time=None, entry_price=1.1,
         sl_price=0.0, tp2_price=1.103,
     )
-    decision = MegalordSignalArbiter(config).evaluate_signal(signal, [])
+    decision = MegalordSignalArbiter(config).evaluate_signal(signal, [], now_utc=WEEKDAY_UTC)
     assert decision.allowed is False
     assert decision.action == "QUALITY_MISSING_SL"
 

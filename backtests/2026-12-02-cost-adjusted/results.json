@@ -1,0 +1,4789 @@
+{
+  "classification": "MODELED_COST_NET_SIMULATION",
+  "as_of_utc": "2026-12-02T13:15:00+00:00",
+  "source_records": 1376,
+  "closed_source_records": 1240,
+  "unresolved_source_records_excluded": 136,
+  "cost_model": {
+    "FOREX": {
+      "spread_slippage_r": 0.08,
+      "commission_r": 0.04,
+      "carry_per_day_r": 0.01
+    },
+    "COMMODITY": {
+      "spread_slippage_r": 0.12,
+      "commission_r": 0.05,
+      "carry_per_day_r": 0.015
+    },
+    "INDEX": {
+      "spread_slippage_r": 0.12,
+      "commission_r": 0.05,
+      "carry_per_day_r": 0.015
+    },
+    "CRYPTO": {
+      "spread_slippage_r": 0.18,
+      "commission_r": 0.08,
+      "carry_per_day_r": 0.02
+    }
+  },
+  "cost_basis": "Per-trade R deductions: spread+slippage proxy plus commission proxy plus carry proxy by elapsed holding day. Conservative assumptions; not broker-confirmed.",
+  "code": {
+    "git_head": "9210632b13b2908e11f8b478ce803f25d5760780",
+    "config_sha256": "2a16a29e46ba1b3bb1d207c1961d4422d67210033628bbe079afa0d0bd5e9295"
+  },
+  "windows": {
+    "1_month": {
+      "start_utc": "2026-11-02T13:15:00+00:00",
+      "end_utc": "2026-12-02T13:15:00+00:00",
+      "days": 30,
+      "trades": 87,
+      "gross_net_r_before_modeled_cost": 7.5055,
+      "modeled_cost_r": 18.456,
+      "net_r_after_modeled_cost": -10.9505,
+      "win_rate_pct": 48.28,
+      "profit_factor": 0.7589,
+      "expectancy_r": -0.12587,
+      "max_drawdown_r": 18.6265,
+      "by_engine": {
+        "Trawma": 43,
+        "Begonya00": 35,
+        "Pragma": 6,
+        "Reading": 3
+      },
+      "by_category": {
+        "CRYPTO": 50,
+        "FOREX": 25,
+        "COMMODITY": 8,
+        "INDEX": 4
+      },
+      "trade_rows": [
+        {
+          "signal_id": "TRW_paper_33_1793635224",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.65,
+          "holding_days": 0.8333,
+          "modeled_cost_r": 0.27667,
+          "net_modeled_r": 0.37333
+        },
+        {
+          "signal_id": "TRW_paper_35_1793804478",
+          "engine": "Trawma",
+          "symbol": "DOGUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.1073,
+          "holding_days": 0.7917,
+          "modeled_cost_r": 0.27583,
+          "net_modeled_r": -0.16853
+        },
+        {
+          "signal_id": "B00_GBPCHF_1793870277",
+          "engine": "Begonya00",
+          "symbol": "GBPCHF",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0598,
+          "modeled_cost_r": 0.1206,
+          "net_modeled_r": -1.2006
+        },
+        {
+          "signal_id": "TRW_paper_34_1793804467",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.65,
+          "holding_days": 0.9583,
+          "modeled_cost_r": 0.27917,
+          "net_modeled_r": 0.37083
+        },
+        {
+          "signal_id": "PRG_SH_c65f2c25e91af0fe",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -0.35,
+          "holding_days": 0.3556,
+          "modeled_cost_r": 0.17533,
+          "net_modeled_r": -0.52533
+        },
+        {
+          "signal_id": "PRG_SH_db6a223e11e3e051",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -0.35,
+          "holding_days": 0.0229,
+          "modeled_cost_r": 0.17034,
+          "net_modeled_r": -0.52034
+        },
+        {
+          "signal_id": "TRW_paper_44_1793973638",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.65,
+          "holding_days": 0.0833,
+          "modeled_cost_r": 0.26167,
+          "net_modeled_r": 0.38833
+        },
+        {
+          "signal_id": "TRW_paper_46_1794067233",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.6257,
+          "holding_days": 0.7917,
+          "modeled_cost_r": 0.27583,
+          "net_modeled_r": -0.90153
+        },
+        {
+          "signal_id": "TRW_paper_39_1793890847",
+          "engine": "Trawma",
+          "symbol": "SOLUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.9,
+          "holding_days": 3.25,
+          "modeled_cost_r": 0.325,
+          "net_modeled_r": 1.575
+        },
+        {
+          "signal_id": "TRW_paper_49_1794175214",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.26083,
+          "net_modeled_r": -1.26083
+        },
+        {
+          "signal_id": "B00_OPUSD_1794224720",
+          "engine": "Begonya00",
+          "symbol": "OPUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0317,
+          "modeled_cost_r": 0.26063,
+          "net_modeled_r": -1.34063
+        },
+        {
+          "signal_id": "PRG_SH_2613905ff4f5d831",
+          "engine": "Pragma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.35,
+          "holding_days": 0.016,
+          "modeled_cost_r": 0.12016,
+          "net_modeled_r": -0.47016
+        },
+        {
+          "signal_id": "B00_NEARUSD_1794233833",
+          "engine": "Begonya00",
+          "symbol": "NEARUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.437073,
+          "holding_days": 0.0436,
+          "modeled_cost_r": 0.26087,
+          "net_modeled_r": 1.1762
+        },
+        {
+          "signal_id": "B00_EURAUD_1794236524",
+          "engine": "Begonya00",
+          "symbol": "EURAUD",
+          "category": "FOREX",
+          "gross_effective_r": 0.42,
+          "holding_days": 0.3708,
+          "modeled_cost_r": 0.12371,
+          "net_modeled_r": 0.29629
+        },
+        {
+          "signal_id": "TRW_paper_53_1794308419",
+          "engine": "Trawma",
+          "symbol": "SOLUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.65,
+          "holding_days": 0.125,
+          "modeled_cost_r": 0.2625,
+          "net_modeled_r": 0.3875
+        },
+        {
+          "signal_id": "TRW_paper_54_1794326439",
+          "engine": "Trawma",
+          "symbol": "SP500",
+          "category": "INDEX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0729,
+          "modeled_cost_r": 0.17109,
+          "net_modeled_r": -1.17109
+        },
+        {
+          "signal_id": "B00_SEIUSD_1794319376",
+          "engine": "Begonya00",
+          "symbol": "SEIUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.373103,
+          "holding_days": 0.0565,
+          "modeled_cost_r": 0.26113,
+          "net_modeled_r": -0.63423
+        },
+        {
+          "signal_id": "B00_ADAUSD_1794241835",
+          "engine": "Begonya00",
+          "symbol": "ADAUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.488831,
+          "holding_days": 0.9683,
+          "modeled_cost_r": 0.27937,
+          "net_modeled_r": 1.20946
+        },
+        {
+          "signal_id": "TRW_paper_61_1794326503",
+          "engine": "Trawma",
+          "symbol": "GBPAUD",
+          "category": "FOREX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.12,
+          "net_modeled_r": -1.12
+        },
+        {
+          "signal_id": "TRW_paper_55_1794326464",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.599,
+          "holding_days": 0.7917,
+          "modeled_cost_r": 0.27583,
+          "net_modeled_r": -0.87483
+        },
+        {
+          "signal_id": "B00_NZDCAD_1794396966",
+          "engine": "Begonya00",
+          "symbol": "NZDCAD",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0145,
+          "modeled_cost_r": 0.12015,
+          "net_modeled_r": -1.20015
+        },
+        {
+          "signal_id": "PRG_SH_e4b398edea2c2a2f",
+          "engine": "Pragma",
+          "symbol": "GBPJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.175,
+          "holding_days": 0.0535,
+          "modeled_cost_r": 0.12053,
+          "net_modeled_r": -0.29553
+        },
+        {
+          "signal_id": "B00_GALAUSD_1794480410",
+          "engine": "Begonya00",
+          "symbol": "GALAUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.42,
+          "holding_days": 0.0983,
+          "modeled_cost_r": 0.26197,
+          "net_modeled_r": 1.15803
+        },
+        {
+          "signal_id": "B00_AVAXUSD_1794479438",
+          "engine": "Begonya00",
+          "symbol": "AVAXUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 2.055338,
+          "holding_days": 0.1105,
+          "modeled_cost_r": 0.26221,
+          "net_modeled_r": 1.79313
+        },
+        {
+          "signal_id": "B00_NZDCAD_1794493926",
+          "engine": "Begonya00",
+          "symbol": "NZDCAD",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0194,
+          "modeled_cost_r": 0.12019,
+          "net_modeled_r": -1.20019
+        },
+        {
+          "signal_id": "TRW_paper_62_1794484819",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.95,
+          "holding_days": 0.5,
+          "modeled_cost_r": 0.27,
+          "net_modeled_r": 0.68
+        },
+        {
+          "signal_id": "B00_AVAXUSD_1794554120",
+          "engine": "Begonya00",
+          "symbol": "AVAXUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.99483,
+          "holding_days": 0.2659,
+          "modeled_cost_r": 0.26532,
+          "net_modeled_r": 1.72951
+        },
+        {
+          "signal_id": "B00_WIFUSD_1794554391",
+          "engine": "Begonya00",
+          "symbol": "WIFUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.266154,
+          "holding_days": 0.3216,
+          "modeled_cost_r": 0.26643,
+          "net_modeled_r": -0.00028
+        },
+        {
+          "signal_id": "B00_NAS100_1794495890",
+          "engine": "Begonya00",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.9987,
+          "modeled_cost_r": 0.18498,
+          "net_modeled_r": -1.26498
+        },
+        {
+          "signal_id": "PRG_SH_147287fd77e629a1",
+          "engine": "Pragma",
+          "symbol": "GBPJPY",
+          "category": "FOREX",
+          "gross_effective_r": 0.7487162887396616,
+          "holding_days": 0.0799,
+          "modeled_cost_r": 0.1208,
+          "net_modeled_r": 0.62792
+        },
+        {
+          "signal_id": "B00_SUIUSD_1794585154",
+          "engine": "Begonya00",
+          "symbol": "SUIUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 2.02,
+          "holding_days": 0.2385,
+          "modeled_cost_r": 0.26477,
+          "net_modeled_r": 1.75523
+        },
+        {
+          "signal_id": "PRG_SH_0151aaf99877291b",
+          "engine": "Pragma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.8431999035008224,
+          "holding_days": 0.5799,
+          "modeled_cost_r": 0.2716,
+          "net_modeled_r": 0.5716
+        },
+        {
+          "signal_id": "B00_GALAUSD_1794639635",
+          "engine": "Begonya00",
+          "symbol": "GALAUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.6075,
+          "holding_days": 0.3108,
+          "modeled_cost_r": 0.26622,
+          "net_modeled_r": 1.34128
+        },
+        {
+          "signal_id": "TRW_paper_76_1794669932",
+          "engine": "Trawma",
+          "symbol": "DOGUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.8405,
+          "holding_days": 0.3333,
+          "modeled_cost_r": 0.26667,
+          "net_modeled_r": 1.57383
+        },
+        {
+          "signal_id": "TRW_paper_74_1794669884",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.7896,
+          "holding_days": 0.4583,
+          "modeled_cost_r": 0.26917,
+          "net_modeled_r": 1.52043
+        },
+        {
+          "signal_id": "B00_LINKUSD_1794727809",
+          "engine": "Begonya00",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.115088,
+          "holding_days": 0.0049,
+          "modeled_cost_r": 0.2601,
+          "net_modeled_r": -1.37519
+        },
+        {
+          "signal_id": "B00_WIFUSD_1794729615",
+          "engine": "Begonya00",
+          "symbol": "WIFUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.185263,
+          "holding_days": 0.0439,
+          "modeled_cost_r": 0.26088,
+          "net_modeled_r": -1.44614
+        },
+        {
+          "signal_id": "RDG_fb8df980f0ae344f6edfbb94",
+          "engine": "Reading",
+          "symbol": "SOLUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 2.5566343042071606,
+          "holding_days": 0.1059,
+          "modeled_cost_r": 0.26212,
+          "net_modeled_r": 2.29452
+        },
+        {
+          "signal_id": "TRW_paper_65_1794817824",
+          "engine": "Trawma",
+          "symbol": "NZDCHF",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0208,
+          "modeled_cost_r": 0.12021,
+          "net_modeled_r": 0.37979
+        },
+        {
+          "signal_id": "TRW_paper_66_1794818700",
+          "engine": "Trawma",
+          "symbol": "XPTUSD",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0208,
+          "modeled_cost_r": 0.12021,
+          "net_modeled_r": 0.37979
+        },
+        {
+          "signal_id": "TRW_paper_72_1794819618",
+          "engine": "Trawma",
+          "symbol": "USDCHF",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": 0.3799
+        },
+        {
+          "signal_id": "TRW_paper_73_1794820543",
+          "engine": "Trawma",
+          "symbol": "EURUSD",
+          "category": "FOREX",
+          "gross_effective_r": 1.5107,
+          "holding_days": 0.0312,
+          "modeled_cost_r": 0.12031,
+          "net_modeled_r": 1.39039
+        },
+        {
+          "signal_id": "TRW_paper_74_1794820543",
+          "engine": "Trawma",
+          "symbol": "GBPUSD",
+          "category": "FOREX",
+          "gross_effective_r": 1.4146,
+          "holding_days": 0.0312,
+          "modeled_cost_r": 0.12031,
+          "net_modeled_r": 1.29429
+        },
+        {
+          "signal_id": "TRW_paper_80_1794823221",
+          "engine": "Trawma",
+          "symbol": "US30",
+          "category": "INDEX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.17,
+          "net_modeled_r": -1.17
+        },
+        {
+          "signal_id": "B00_SUIUSD_1794817822",
+          "engine": "Begonya00",
+          "symbol": "SUIUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.091236,
+          "holding_days": 0.1084,
+          "modeled_cost_r": 0.26217,
+          "net_modeled_r": -1.3534
+        },
+        {
+          "signal_id": "TRW_paper_79_1794823221",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0833,
+          "modeled_cost_r": 0.17125,
+          "net_modeled_r": -1.17125
+        },
+        {
+          "signal_id": "B00_RENDERUSD_1794817833",
+          "engine": "Begonya00",
+          "symbol": "RENDERUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.18,
+          "holding_days": 0.2521,
+          "modeled_cost_r": 0.26504,
+          "net_modeled_r": -1.44504
+        },
+        {
+          "signal_id": "TRW_paper_123_1794904517",
+          "engine": "Trawma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0035,
+          "modeled_cost_r": 0.17005,
+          "net_modeled_r": -1.17005
+        },
+        {
+          "signal_id": "TRW_paper_121_1794904210",
+          "engine": "Trawma",
+          "symbol": "GBPAUD",
+          "category": "FOREX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0312,
+          "modeled_cost_r": 0.12031,
+          "net_modeled_r": -1.12031
+        },
+        {
+          "signal_id": "B00_LINKUSD_1794899718",
+          "engine": "Begonya00",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.561127,
+          "holding_days": 0.0833,
+          "modeled_cost_r": 0.26167,
+          "net_modeled_r": -0.82279
+        },
+        {
+          "signal_id": "TRW_paper_124_1794905117",
+          "engine": "Trawma",
+          "symbol": "XBRUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": 0.25,
+          "holding_days": 0.0729,
+          "modeled_cost_r": 0.17109,
+          "net_modeled_r": 0.07891
+        },
+        {
+          "signal_id": "TRW_paper_177_1795006813",
+          "engine": "Trawma",
+          "symbol": "XPDUSD",
+          "category": "FOREX",
+          "gross_effective_r": 1.4958,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.12042,
+          "net_modeled_r": 1.37538
+        },
+        {
+          "signal_id": "TRW_paper_178_1795006818",
+          "engine": "Trawma",
+          "symbol": "NZDCAD",
+          "category": "FOREX",
+          "gross_effective_r": 1.4397,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.12042,
+          "net_modeled_r": 1.31928
+        },
+        {
+          "signal_id": "B00_NEARUSD_1795002312",
+          "engine": "Begonya00",
+          "symbol": "NEARUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.54,
+          "holding_days": 0.1188,
+          "modeled_cost_r": 0.26238,
+          "net_modeled_r": -0.80238
+        },
+        {
+          "signal_id": "B00_BCHUSD_1794989065",
+          "engine": "Begonya00",
+          "symbol": "BCHUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.5827225,
+          "holding_days": 0.2738,
+          "modeled_cost_r": 0.26548,
+          "net_modeled_r": -0.8482
+        },
+        {
+          "signal_id": "TRW_paper_176_1794999704",
+          "engine": "Trawma",
+          "symbol": "LTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.65,
+          "holding_days": 0.5417,
+          "modeled_cost_r": 0.27083,
+          "net_modeled_r": 0.37917
+        },
+        {
+          "signal_id": "TRW_paper_182_1795075817",
+          "engine": "Trawma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0069,
+          "modeled_cost_r": 0.1701,
+          "net_modeled_r": -1.1701
+        },
+        {
+          "signal_id": "TRW_paper_183_1795076105",
+          "engine": "Trawma",
+          "symbol": "XTIUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0312,
+          "modeled_cost_r": 0.17047,
+          "net_modeled_r": 0.32953
+        },
+        {
+          "signal_id": "TRW_paper_186_1795078808",
+          "engine": "Trawma",
+          "symbol": "XBRUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.17,
+          "net_modeled_r": -1.17
+        },
+        {
+          "signal_id": "B00_LTCUSD_1795083319",
+          "engine": "Begonya00",
+          "symbol": "LTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.21,
+          "holding_days": 0.1076,
+          "modeled_cost_r": 0.26215,
+          "net_modeled_r": -0.05215
+        },
+        {
+          "signal_id": "B00_PENGUUSD_1795164321",
+          "engine": "Begonya00",
+          "symbol": "PENGUUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.102173,
+          "holding_days": 0.023,
+          "modeled_cost_r": 0.26046,
+          "net_modeled_r": -1.36263
+        },
+        {
+          "signal_id": "B00_OPUSD_1795161622",
+          "engine": "Begonya00",
+          "symbol": "OPUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.092531,
+          "holding_days": 0.1705,
+          "modeled_cost_r": 0.26341,
+          "net_modeled_r": -1.35594
+        },
+        {
+          "signal_id": "B00_UNIUSD_1795267168",
+          "engine": "Begonya00",
+          "symbol": "UNIUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.287547,
+          "holding_days": 0.0053,
+          "modeled_cost_r": 0.26011,
+          "net_modeled_r": -1.54765
+        },
+        {
+          "signal_id": "B00_AVAXUSD_1795267172",
+          "engine": "Begonya00",
+          "symbol": "AVAXUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.370909,
+          "holding_days": 0.0107,
+          "modeled_cost_r": 0.26021,
+          "net_modeled_r": -1.63112
+        },
+        {
+          "signal_id": "B00_NEARUSD_1795438950",
+          "engine": "Begonya00",
+          "symbol": "NEARUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.54,
+          "holding_days": 0.0161,
+          "modeled_cost_r": 0.26032,
+          "net_modeled_r": -0.80032
+        },
+        {
+          "signal_id": "B00_RENDERUSD_1795439026",
+          "engine": "Begonya00",
+          "symbol": "RENDERUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.5222825,
+          "holding_days": 0.0362,
+          "modeled_cost_r": 0.26072,
+          "net_modeled_r": -0.78301
+        },
+        {
+          "signal_id": "B00_AAVEUSD_1795439064",
+          "engine": "Begonya00",
+          "symbol": "AAVEUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.5931915,
+          "holding_days": 0.0358,
+          "modeled_cost_r": 0.26072,
+          "net_modeled_r": -0.85391
+        },
+        {
+          "signal_id": "B00_PENDLEUSD_1795440635",
+          "engine": "Begonya00",
+          "symbol": "PENDLEUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.578467,
+          "holding_days": 0.0179,
+          "modeled_cost_r": 0.26036,
+          "net_modeled_r": -0.83883
+        },
+        {
+          "signal_id": "TRW_paper_214_1795528822",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.5,
+          "holding_days": 1.1667,
+          "modeled_cost_r": 0.28333,
+          "net_modeled_r": 0.21667
+        },
+        {
+          "signal_id": "TRW_paper_215_1795528823",
+          "engine": "Trawma",
+          "symbol": "SOLUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.5,
+          "holding_days": 1.1667,
+          "modeled_cost_r": 0.28333,
+          "net_modeled_r": 0.21667
+        },
+        {
+          "signal_id": "B00_XMRUSD_1795623310",
+          "engine": "Begonya00",
+          "symbol": "XMRUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.3818115,
+          "holding_days": 0.328,
+          "modeled_cost_r": 0.26656,
+          "net_modeled_r": 0.11525
+        },
+        {
+          "signal_id": "B00_CRVUSD_1795771824",
+          "engine": "Begonya00",
+          "symbol": "CRVUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.995,
+          "holding_days": 0.218,
+          "modeled_cost_r": 0.26436,
+          "net_modeled_r": 1.73064
+        },
+        {
+          "signal_id": "B00_PENDLEUSD_1795769111",
+          "engine": "Begonya00",
+          "symbol": "PENDLEUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.681026,
+          "holding_days": 0.2678,
+          "modeled_cost_r": 0.26536,
+          "net_modeled_r": 1.41567
+        },
+        {
+          "signal_id": "TRW_paper_228_1795791612",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.26083,
+          "net_modeled_r": -1.26083
+        },
+        {
+          "signal_id": "TRW_paper_229_1795799711",
+          "engine": "Trawma",
+          "symbol": "CADJPY",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.1562,
+          "modeled_cost_r": 0.12156,
+          "net_modeled_r": 0.37844
+        },
+        {
+          "signal_id": "TRW_paper_233_1795874420",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.875,
+          "modeled_cost_r": 0.2775,
+          "net_modeled_r": 0.2225
+        },
+        {
+          "signal_id": "TRW_paper_234_1795874425",
+          "engine": "Trawma",
+          "symbol": "SUIUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.9583,
+          "modeled_cost_r": 0.27917,
+          "net_modeled_r": 0.22083
+        },
+        {
+          "signal_id": "RDG_09c0f37af35c042adce54bf2",
+          "engine": "Reading",
+          "symbol": "LDOUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.6065573770491823,
+          "holding_days": 0.019,
+          "modeled_cost_r": 0.26038,
+          "net_modeled_r": 0.34618
+        },
+        {
+          "signal_id": "B00_EURCHF_1796059841",
+          "engine": "Begonya00",
+          "symbol": "EURCHF",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0169,
+          "modeled_cost_r": 0.12017,
+          "net_modeled_r": -1.20017
+        },
+        {
+          "signal_id": "RDG_7f636411380f6f458a3a544c",
+          "engine": "Reading",
+          "symbol": "GBPAUD",
+          "category": "FOREX",
+          "gross_effective_r": -1.0300751879699537,
+          "holding_days": 0.0155,
+          "modeled_cost_r": 0.12016,
+          "net_modeled_r": -1.15023
+        },
+        {
+          "signal_id": "TRW_paper_236_1796113818",
+          "engine": "Trawma",
+          "symbol": "CADCHF",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": 0.3799
+        },
+        {
+          "signal_id": "TRW_paper_239_1796115812",
+          "engine": "Trawma",
+          "symbol": "EURNZD",
+          "category": "FOREX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": -1.1201
+        },
+        {
+          "signal_id": "TRW_paper_290_1796201116",
+          "engine": "Trawma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0069,
+          "modeled_cost_r": 0.1701,
+          "net_modeled_r": 0.3299
+        },
+        {
+          "signal_id": "TRW_paper_298_1796202016",
+          "engine": "Trawma",
+          "symbol": "EURCHF",
+          "category": "FOREX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": -1.1201
+        },
+        {
+          "signal_id": "TRW_paper_291_1796201116",
+          "engine": "Trawma",
+          "symbol": "XPDUSD",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.12042,
+          "net_modeled_r": 0.37958
+        },
+        {
+          "signal_id": "TRW_paper_303_1796207409",
+          "engine": "Trawma",
+          "symbol": "GBPUSD",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0521,
+          "modeled_cost_r": 0.12052,
+          "net_modeled_r": 0.37948
+        },
+        {
+          "signal_id": "TRW_paper_304_1796212820",
+          "engine": "Trawma",
+          "symbol": "USDCAD",
+          "category": "FOREX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.12,
+          "net_modeled_r": -1.12
+        }
+      ]
+    },
+    "3_months": {
+      "start_utc": "2026-09-03T13:15:00+00:00",
+      "end_utc": "2026-12-02T13:15:00+00:00",
+      "days": 90,
+      "trades": 160,
+      "gross_net_r_before_modeled_cost": 12.5366,
+      "modeled_cost_r": 34.2031,
+      "net_r_after_modeled_cost": -21.6663,
+      "win_rate_pct": 44.38,
+      "profit_factor": 0.7391,
+      "expectancy_r": -0.13541,
+      "max_drawdown_r": 28.2214,
+      "by_engine": {
+        "Trawma": 85,
+        "Stigma": 5,
+        "Begonya00": 60,
+        "Pragma": 7,
+        "Reading": 3
+      },
+      "by_category": {
+        "INDEX": 7,
+        "FOREX": 45,
+        "CRYPTO": 96,
+        "COMMODITY": 12
+      },
+      "trade_rows": [
+        {
+          "signal_id": "TRW_NAS_20",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": 1.2630097705727816,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.17062,
+          "net_modeled_r": 1.09238
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_17",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.12068965517242303,
+          "holding_days": 0.0521,
+          "modeled_cost_r": 0.12052,
+          "net_modeled_r": -0.24121
+        },
+        {
+          "signal_id": "TRW_LINK_0",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.8413979901579909,
+          "holding_days": 0.25,
+          "modeled_cost_r": 0.265,
+          "net_modeled_r": 1.5764
+        },
+        {
+          "signal_id": "TRW_BTC_0",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.1818356593270711,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.26,
+          "net_modeled_r": -1.44184
+        },
+        {
+          "signal_id": "TRW_LINK_1",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.003004943696791454,
+          "holding_days": 0.2083,
+          "modeled_cost_r": 0.26417,
+          "net_modeled_r": -0.26116
+        },
+        {
+          "signal_id": "TRW_LINK_2",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.05287358897027,
+          "holding_days": 0.0208,
+          "modeled_cost_r": 0.26042,
+          "net_modeled_r": -1.31329
+        },
+        {
+          "signal_id": "TRW_LINK_3",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.05409312421021,
+          "holding_days": 0.0521,
+          "modeled_cost_r": 0.26104,
+          "net_modeled_r": -1.31513
+        },
+        {
+          "signal_id": "TRW_BTC_1",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.27856800000000004,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.26021,
+          "net_modeled_r": 0.01836
+        },
+        {
+          "signal_id": "TRW_LINK_4",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.842908760330579,
+          "holding_days": 0.2083,
+          "modeled_cost_r": 0.26417,
+          "net_modeled_r": 1.57874
+        },
+        {
+          "signal_id": "TRW_NAS_21",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": -1.2321200054377537,
+          "holding_days": 0.0312,
+          "modeled_cost_r": 0.17047,
+          "net_modeled_r": -1.40259
+        },
+        {
+          "signal_id": "TRW_BTC_2",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.2940946126241317,
+          "holding_days": 0.125,
+          "modeled_cost_r": 0.2625,
+          "net_modeled_r": 1.03159
+        },
+        {
+          "signal_id": "TRW_BTC_3",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.0760012368708649,
+          "holding_days": 0.1667,
+          "modeled_cost_r": 0.26333,
+          "net_modeled_r": -0.33933
+        },
+        {
+          "signal_id": "TRW_LINK_5",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.6080322558922568,
+          "holding_days": 0.0833,
+          "modeled_cost_r": 0.26167,
+          "net_modeled_r": 0.34637
+        },
+        {
+          "signal_id": "TRW_BTC_4",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.2016825011382626,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.26021,
+          "net_modeled_r": -1.46189
+        },
+        {
+          "signal_id": "TRW_NAS_22",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": 1.2730503432861215,
+          "holding_days": 0.1354,
+          "modeled_cost_r": 0.17203,
+          "net_modeled_r": 1.10102
+        },
+        {
+          "signal_id": "TRW_BTC_5",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.3459720879300372,
+          "holding_days": 0.0312,
+          "modeled_cost_r": 0.26062,
+          "net_modeled_r": 1.08535
+        },
+        {
+          "signal_id": "TRW_LINK_6",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.0356824641887463,
+          "holding_days": 0.1875,
+          "modeled_cost_r": 0.26375,
+          "net_modeled_r": -1.29943
+        },
+        {
+          "signal_id": "TRW_BTC_6",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.4497062986553818,
+          "holding_days": 0.1667,
+          "modeled_cost_r": 0.26333,
+          "net_modeled_r": 0.18637
+        },
+        {
+          "signal_id": "TRW_LINK_7",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.5793784902921443,
+          "holding_days": 0.1875,
+          "modeled_cost_r": 0.26375,
+          "net_modeled_r": 0.31563
+        },
+        {
+          "signal_id": "TRW_BTC_7",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.2555278790031932,
+          "holding_days": 0.0208,
+          "modeled_cost_r": 0.26042,
+          "net_modeled_r": 0.99511
+        },
+        {
+          "signal_id": "TRW_LINK_8",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.172800727272728,
+          "holding_days": 0.2083,
+          "modeled_cost_r": 0.26417,
+          "net_modeled_r": -0.43697
+        },
+        {
+          "signal_id": "TRW_LINK_9",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.8083035018442168,
+          "holding_days": 0.6979,
+          "modeled_cost_r": 0.27396,
+          "net_modeled_r": 1.53435
+        },
+        {
+          "signal_id": "TRW_BTC_8",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.245489960053273,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.26021,
+          "net_modeled_r": -1.5057
+        },
+        {
+          "signal_id": "TRW_LINK_10",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.8106391979333274,
+          "holding_days": 0.1771,
+          "modeled_cost_r": 0.26354,
+          "net_modeled_r": 1.5471
+        },
+        {
+          "signal_id": "TRW_LINK_11",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.611940008772891,
+          "holding_days": 0.1667,
+          "modeled_cost_r": 0.26333,
+          "net_modeled_r": 0.34861
+        },
+        {
+          "signal_id": "TRW_LINK_12",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.103109492400344,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.26083,
+          "net_modeled_r": -1.36394
+        },
+        {
+          "signal_id": "TRW_LINK_13",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.613202876219819,
+          "holding_days": 0.2083,
+          "modeled_cost_r": 0.26417,
+          "net_modeled_r": -0.87737
+        },
+        {
+          "signal_id": "TRW_LINK_14",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.8248476033057903,
+          "holding_days": 0.3438,
+          "modeled_cost_r": 0.26688,
+          "net_modeled_r": 1.55797
+        },
+        {
+          "signal_id": "B00_NZDUSD_1791788430",
+          "engine": "Begonya00",
+          "symbol": "NZDUSD",
+          "category": "FOREX",
+          "gross_effective_r": 1.92,
+          "holding_days": 0.729,
+          "modeled_cost_r": 0.12729,
+          "net_modeled_r": 1.79271
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_18",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.1387787470261608,
+          "holding_days": 0.1458,
+          "modeled_cost_r": 0.12146,
+          "net_modeled_r": -0.26024
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_19",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": 0.5108348968105295,
+          "holding_days": 0.0208,
+          "modeled_cost_r": 0.12021,
+          "net_modeled_r": 0.39063
+        },
+        {
+          "signal_id": "B00_CHFJPY_1791789363",
+          "engine": "Begonya00",
+          "symbol": "CHFJPY",
+          "category": "FOREX",
+          "gross_effective_r": 1.92,
+          "holding_days": 1.0716,
+          "modeled_cost_r": 0.13072,
+          "net_modeled_r": 1.78928
+        },
+        {
+          "signal_id": "TRW_LINK_15",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.5624476173263433,
+          "holding_days": 0.2083,
+          "modeled_cost_r": 0.26417,
+          "net_modeled_r": -0.82661
+        },
+        {
+          "signal_id": "TRW_BTC_10",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.2057189578196943,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.26,
+          "net_modeled_r": -1.46572
+        },
+        {
+          "signal_id": "TRW_LINK_16",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.83862367977772,
+          "holding_days": 0.0729,
+          "modeled_cost_r": 0.26146,
+          "net_modeled_r": 1.57717
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_20",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -1.099093997734998,
+          "holding_days": 0.0208,
+          "modeled_cost_r": 0.12021,
+          "net_modeled_r": -1.2193
+        },
+        {
+          "signal_id": "TRW_LINK_17",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.068853322462294,
+          "holding_days": 0.0521,
+          "modeled_cost_r": 0.26104,
+          "net_modeled_r": -1.32989
+        },
+        {
+          "signal_id": "B00_AUDCHF_1792159312",
+          "engine": "Begonya00",
+          "symbol": "AUDCHF",
+          "category": "FOREX",
+          "gross_effective_r": 0.45,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.12042,
+          "net_modeled_r": 0.32958
+        },
+        {
+          "signal_id": "B00_AUDCHF_1792162943",
+          "engine": "Begonya00",
+          "symbol": "AUDCHF",
+          "category": "FOREX",
+          "gross_effective_r": 0.46,
+          "holding_days": 0.0517,
+          "modeled_cost_r": 0.12052,
+          "net_modeled_r": 0.33948
+        },
+        {
+          "signal_id": "B00_AVAXUSD_1792230557",
+          "engine": "Begonya00",
+          "symbol": "AVAXUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 2.25,
+          "holding_days": 0.0992,
+          "modeled_cost_r": 0.26198,
+          "net_modeled_r": 1.98802
+        },
+        {
+          "signal_id": "B00_NEARUSD_1792243776",
+          "engine": "Begonya00",
+          "symbol": "NEARUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.8,
+          "holding_days": 0.0547,
+          "modeled_cost_r": 0.26109,
+          "net_modeled_r": 0.53891
+        },
+        {
+          "signal_id": "B00_BTCUSD_1792231275",
+          "engine": "Begonya00",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.86,
+          "holding_days": 0.3459,
+          "modeled_cost_r": 0.26692,
+          "net_modeled_r": 0.59308
+        },
+        {
+          "signal_id": "B00_XRPUSD_1792314091",
+          "engine": "Begonya00",
+          "symbol": "XRPUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.8,
+          "holding_days": 0.0839,
+          "modeled_cost_r": 0.26168,
+          "net_modeled_r": 0.53832
+        },
+        {
+          "signal_id": "B00_INJUSD_1792314611",
+          "engine": "Begonya00",
+          "symbol": "INJUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0781,
+          "modeled_cost_r": 0.26156,
+          "net_modeled_r": -1.34156
+        },
+        {
+          "signal_id": "B00_DASHUSD_1792329427",
+          "engine": "Begonya00",
+          "symbol": "DASHUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.0,
+          "holding_days": 0.0045,
+          "modeled_cost_r": 0.26009,
+          "net_modeled_r": -0.26009
+        },
+        {
+          "signal_id": "B00_UNIUSD_1792330261",
+          "engine": "Begonya00",
+          "symbol": "UNIUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.0,
+          "holding_days": 0.0234,
+          "modeled_cost_r": 0.26047,
+          "net_modeled_r": -0.26047
+        },
+        {
+          "signal_id": "B00_SANDUSD_1792335909",
+          "engine": "Begonya00",
+          "symbol": "SANDUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.8,
+          "holding_days": 0.0261,
+          "modeled_cost_r": 0.26052,
+          "net_modeled_r": 0.53948
+        },
+        {
+          "signal_id": "B00_SANDUSD_1792338684",
+          "engine": "Begonya00",
+          "symbol": "SANDUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.98,
+          "holding_days": 0.1496,
+          "modeled_cost_r": 0.26299,
+          "net_modeled_r": 0.71701
+        },
+        {
+          "signal_id": "TRW_paper_2_1792402836",
+          "engine": "Trawma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": 1.5,
+          "holding_days": 0.0139,
+          "modeled_cost_r": 0.17021,
+          "net_modeled_r": 1.32979
+        },
+        {
+          "signal_id": "TRW_paper_3_1792407914",
+          "engine": "Trawma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.17,
+          "net_modeled_r": -1.17
+        },
+        {
+          "signal_id": "TRW_paper_4_1792408506",
+          "engine": "Trawma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.17,
+          "net_modeled_r": -1.17
+        },
+        {
+          "signal_id": "PRG_SH_39b429646f64f937",
+          "engine": "Pragma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.35,
+          "holding_days": 0.0229,
+          "modeled_cost_r": 0.26046,
+          "net_modeled_r": -0.61046
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_22",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -1.146812080536909,
+          "holding_days": 0.0521,
+          "modeled_cost_r": 0.12052,
+          "net_modeled_r": -1.26733
+        },
+        {
+          "signal_id": "TRW_paper_7_1792492269",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0625,
+          "modeled_cost_r": 0.26125,
+          "net_modeled_r": -1.26125
+        },
+        {
+          "signal_id": "B00_AUDJPY_1792479685",
+          "engine": "Begonya00",
+          "symbol": "AUDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.1044,
+          "modeled_cost_r": 0.12104,
+          "net_modeled_r": -1.20104
+        },
+        {
+          "signal_id": "B00_CHFJPY_1792566085",
+          "engine": "Begonya00",
+          "symbol": "CHFJPY",
+          "category": "FOREX",
+          "gross_effective_r": 0.0,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": -0.1201
+        },
+        {
+          "signal_id": "TRW_paper_18_1792575916",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.5,
+          "holding_days": 0.125,
+          "modeled_cost_r": 0.2625,
+          "net_modeled_r": -0.7625
+        },
+        {
+          "signal_id": "B00_CADCHF_1792576022",
+          "engine": "Begonya00",
+          "symbol": "CADCHF",
+          "category": "FOREX",
+          "gross_effective_r": 0.0,
+          "holding_days": 0.0205,
+          "modeled_cost_r": 0.12021,
+          "net_modeled_r": -0.12021
+        },
+        {
+          "signal_id": "TRW_paper_19_1792590372",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.25,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.26021,
+          "net_modeled_r": -0.01021
+        },
+        {
+          "signal_id": "B00_GBPCHF_1792582301",
+          "engine": "Begonya00",
+          "symbol": "GBPCHF",
+          "category": "FOREX",
+          "gross_effective_r": 0.0,
+          "holding_days": 0.0521,
+          "modeled_cost_r": 0.12052,
+          "net_modeled_r": -0.12052
+        },
+        {
+          "signal_id": "B00_XAUUSD_1792567918",
+          "engine": "Begonya00",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": 0.8,
+          "holding_days": 0.2189,
+          "modeled_cost_r": 0.17328,
+          "net_modeled_r": 0.62672
+        },
+        {
+          "signal_id": "B00_EURAUD_1792590547",
+          "engine": "Begonya00",
+          "symbol": "EURAUD",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0507,
+          "modeled_cost_r": 0.12051,
+          "net_modeled_r": -1.20051
+        },
+        {
+          "signal_id": "B00_EURGBP_1792590445",
+          "engine": "Begonya00",
+          "symbol": "EURGBP",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0717,
+          "modeled_cost_r": 0.12072,
+          "net_modeled_r": -1.20072
+        },
+        {
+          "signal_id": "B00_EURUSD_1792656107",
+          "engine": "Begonya00",
+          "symbol": "EURUSD",
+          "category": "FOREX",
+          "gross_effective_r": 0.0,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": -0.1201
+        },
+        {
+          "signal_id": "B00_CHFJPY_1792655250",
+          "engine": "Begonya00",
+          "symbol": "CHFJPY",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0407,
+          "modeled_cost_r": 0.12041,
+          "net_modeled_r": -1.20041
+        },
+        {
+          "signal_id": "B00_EURUSD_1792660573",
+          "engine": "Begonya00",
+          "symbol": "EURUSD",
+          "category": "FOREX",
+          "gross_effective_r": 0.0,
+          "holding_days": 0.0309,
+          "modeled_cost_r": 0.12031,
+          "net_modeled_r": -0.12031
+        },
+        {
+          "signal_id": "B00_GBPUSD_1792664148",
+          "engine": "Begonya00",
+          "symbol": "GBPUSD",
+          "category": "FOREX",
+          "gross_effective_r": 0.0,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": -0.1201
+        },
+        {
+          "signal_id": "B00_USDCAD_1792668670",
+          "engine": "Begonya00",
+          "symbol": "USDCAD",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0309,
+          "modeled_cost_r": 0.12031,
+          "net_modeled_r": -1.20031
+        },
+        {
+          "signal_id": "TRW_paper_20_1793178051",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.125,
+          "modeled_cost_r": 0.2625,
+          "net_modeled_r": -1.2625
+        },
+        {
+          "signal_id": "TRW_paper_21_1793192432",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.25,
+          "modeled_cost_r": 0.265,
+          "net_modeled_r": -1.265
+        },
+        {
+          "signal_id": "TRW_paper_25_1793286030",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.2083,
+          "modeled_cost_r": 0.26417,
+          "net_modeled_r": -1.26417
+        },
+        {
+          "signal_id": "TRW_paper_26_1793300428",
+          "engine": "Trawma",
+          "symbol": "XRPUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.9,
+          "holding_days": 0.2083,
+          "modeled_cost_r": 0.26417,
+          "net_modeled_r": 1.63583
+        },
+        {
+          "signal_id": "TRW_paper_27_1793307624",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.325,
+          "holding_days": 3.25,
+          "modeled_cost_r": 0.325,
+          "net_modeled_r": 0.0
+        },
+        {
+          "signal_id": "TRW_paper_33_1793635224",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.65,
+          "holding_days": 0.8333,
+          "modeled_cost_r": 0.27667,
+          "net_modeled_r": 0.37333
+        },
+        {
+          "signal_id": "TRW_paper_35_1793804478",
+          "engine": "Trawma",
+          "symbol": "DOGUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.1073,
+          "holding_days": 0.7917,
+          "modeled_cost_r": 0.27583,
+          "net_modeled_r": -0.16853
+        },
+        {
+          "signal_id": "B00_GBPCHF_1793870277",
+          "engine": "Begonya00",
+          "symbol": "GBPCHF",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0598,
+          "modeled_cost_r": 0.1206,
+          "net_modeled_r": -1.2006
+        },
+        {
+          "signal_id": "TRW_paper_34_1793804467",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.65,
+          "holding_days": 0.9583,
+          "modeled_cost_r": 0.27917,
+          "net_modeled_r": 0.37083
+        },
+        {
+          "signal_id": "PRG_SH_c65f2c25e91af0fe",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -0.35,
+          "holding_days": 0.3556,
+          "modeled_cost_r": 0.17533,
+          "net_modeled_r": -0.52533
+        },
+        {
+          "signal_id": "PRG_SH_db6a223e11e3e051",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -0.35,
+          "holding_days": 0.0229,
+          "modeled_cost_r": 0.17034,
+          "net_modeled_r": -0.52034
+        },
+        {
+          "signal_id": "TRW_paper_44_1793973638",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.65,
+          "holding_days": 0.0833,
+          "modeled_cost_r": 0.26167,
+          "net_modeled_r": 0.38833
+        },
+        {
+          "signal_id": "TRW_paper_46_1794067233",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.6257,
+          "holding_days": 0.7917,
+          "modeled_cost_r": 0.27583,
+          "net_modeled_r": -0.90153
+        },
+        {
+          "signal_id": "TRW_paper_39_1793890847",
+          "engine": "Trawma",
+          "symbol": "SOLUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.9,
+          "holding_days": 3.25,
+          "modeled_cost_r": 0.325,
+          "net_modeled_r": 1.575
+        },
+        {
+          "signal_id": "TRW_paper_49_1794175214",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.26083,
+          "net_modeled_r": -1.26083
+        },
+        {
+          "signal_id": "B00_OPUSD_1794224720",
+          "engine": "Begonya00",
+          "symbol": "OPUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0317,
+          "modeled_cost_r": 0.26063,
+          "net_modeled_r": -1.34063
+        },
+        {
+          "signal_id": "PRG_SH_2613905ff4f5d831",
+          "engine": "Pragma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.175,
+          "holding_days": 0.016,
+          "modeled_cost_r": 0.12016,
+          "net_modeled_r": -0.29516
+        },
+        {
+          "signal_id": "B00_NEARUSD_1794233833",
+          "engine": "Begonya00",
+          "symbol": "NEARUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.7185365,
+          "holding_days": 0.0436,
+          "modeled_cost_r": 0.26087,
+          "net_modeled_r": 0.45766
+        },
+        {
+          "signal_id": "B00_XRPUSD_1794236421",
+          "engine": "Begonya00",
+          "symbol": "XRPUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.54,
+          "holding_days": 0.1359,
+          "modeled_cost_r": 0.26272,
+          "net_modeled_r": -0.80272
+        },
+        {
+          "signal_id": "B00_EURAUD_1794236524",
+          "engine": "Begonya00",
+          "symbol": "EURAUD",
+          "category": "FOREX",
+          "gross_effective_r": 0.21,
+          "holding_days": 0.3708,
+          "modeled_cost_r": 0.12371,
+          "net_modeled_r": 0.08629
+        },
+        {
+          "signal_id": "TRW_paper_53_1794308419",
+          "engine": "Trawma",
+          "symbol": "SOLUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.65,
+          "holding_days": 0.125,
+          "modeled_cost_r": 0.2625,
+          "net_modeled_r": 0.3875
+        },
+        {
+          "signal_id": "TRW_paper_54_1794326439",
+          "engine": "Trawma",
+          "symbol": "SP500",
+          "category": "INDEX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0729,
+          "modeled_cost_r": 0.17109,
+          "net_modeled_r": -1.17109
+        },
+        {
+          "signal_id": "B00_SEIUSD_1794319376",
+          "engine": "Begonya00",
+          "symbol": "SEIUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.373103,
+          "holding_days": 0.0565,
+          "modeled_cost_r": 0.26113,
+          "net_modeled_r": -0.63423
+        },
+        {
+          "signal_id": "TRW_paper_61_1794326503",
+          "engine": "Trawma",
+          "symbol": "GBPAUD",
+          "category": "FOREX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.12,
+          "net_modeled_r": -1.12
+        },
+        {
+          "signal_id": "TRW_paper_55_1794326464",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.599,
+          "holding_days": 0.7917,
+          "modeled_cost_r": 0.27583,
+          "net_modeled_r": -0.87483
+        },
+        {
+          "signal_id": "B00_NZDCAD_1794396966",
+          "engine": "Begonya00",
+          "symbol": "NZDCAD",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0145,
+          "modeled_cost_r": 0.12015,
+          "net_modeled_r": -1.20015
+        },
+        {
+          "signal_id": "PRG_SH_e4b398edea2c2a2f",
+          "engine": "Pragma",
+          "symbol": "GBPJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.175,
+          "holding_days": 0.0535,
+          "modeled_cost_r": 0.12053,
+          "net_modeled_r": -0.29553
+        },
+        {
+          "signal_id": "B00_GALAUSD_1794480410",
+          "engine": "Begonya00",
+          "symbol": "GALAUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.42,
+          "holding_days": 0.0983,
+          "modeled_cost_r": 0.26197,
+          "net_modeled_r": 1.15803
+        },
+        {
+          "signal_id": "B00_AVAXUSD_1794479438",
+          "engine": "Begonya00",
+          "symbol": "AVAXUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 2.055338,
+          "holding_days": 0.1105,
+          "modeled_cost_r": 0.26221,
+          "net_modeled_r": 1.79313
+        },
+        {
+          "signal_id": "B00_NZDCAD_1794493926",
+          "engine": "Begonya00",
+          "symbol": "NZDCAD",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0194,
+          "modeled_cost_r": 0.12019,
+          "net_modeled_r": -1.20019
+        },
+        {
+          "signal_id": "TRW_paper_62_1794484819",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.95,
+          "holding_days": 0.5,
+          "modeled_cost_r": 0.27,
+          "net_modeled_r": 0.68
+        },
+        {
+          "signal_id": "B00_AVAXUSD_1794554120",
+          "engine": "Begonya00",
+          "symbol": "AVAXUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.99483,
+          "holding_days": 0.2659,
+          "modeled_cost_r": 0.26532,
+          "net_modeled_r": 1.72951
+        },
+        {
+          "signal_id": "B00_WIFUSD_1794554391",
+          "engine": "Begonya00",
+          "symbol": "WIFUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.266154,
+          "holding_days": 0.3216,
+          "modeled_cost_r": 0.26643,
+          "net_modeled_r": -0.00028
+        },
+        {
+          "signal_id": "B00_NAS100_1794495890",
+          "engine": "Begonya00",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.9987,
+          "modeled_cost_r": 0.18498,
+          "net_modeled_r": -1.26498
+        },
+        {
+          "signal_id": "PRG_SH_147287fd77e629a1",
+          "engine": "Pragma",
+          "symbol": "GBPJPY",
+          "category": "FOREX",
+          "gross_effective_r": 0.7487162887396616,
+          "holding_days": 0.0799,
+          "modeled_cost_r": 0.1208,
+          "net_modeled_r": 0.62792
+        },
+        {
+          "signal_id": "B00_SUIUSD_1794585154",
+          "engine": "Begonya00",
+          "symbol": "SUIUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 2.02,
+          "holding_days": 0.2385,
+          "modeled_cost_r": 0.26477,
+          "net_modeled_r": 1.75523
+        },
+        {
+          "signal_id": "PRG_SH_0151aaf99877291b",
+          "engine": "Pragma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.8431999035008224,
+          "holding_days": 0.5799,
+          "modeled_cost_r": 0.2716,
+          "net_modeled_r": 0.5716
+        },
+        {
+          "signal_id": "B00_GALAUSD_1794639635",
+          "engine": "Begonya00",
+          "symbol": "GALAUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.6075,
+          "holding_days": 0.3108,
+          "modeled_cost_r": 0.26622,
+          "net_modeled_r": 1.34128
+        },
+        {
+          "signal_id": "TRW_paper_76_1794669932",
+          "engine": "Trawma",
+          "symbol": "DOGUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.8405,
+          "holding_days": 0.3333,
+          "modeled_cost_r": 0.26667,
+          "net_modeled_r": 1.57383
+        },
+        {
+          "signal_id": "TRW_paper_74_1794669884",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.7896,
+          "holding_days": 0.4583,
+          "modeled_cost_r": 0.26917,
+          "net_modeled_r": 1.52043
+        },
+        {
+          "signal_id": "B00_LINKUSD_1794727809",
+          "engine": "Begonya00",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.115088,
+          "holding_days": 0.0049,
+          "modeled_cost_r": 0.2601,
+          "net_modeled_r": -1.37519
+        },
+        {
+          "signal_id": "B00_WIFUSD_1794729615",
+          "engine": "Begonya00",
+          "symbol": "WIFUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.185263,
+          "holding_days": 0.0439,
+          "modeled_cost_r": 0.26088,
+          "net_modeled_r": -1.44614
+        },
+        {
+          "signal_id": "RDG_fb8df980f0ae344f6edfbb94",
+          "engine": "Reading",
+          "symbol": "SOLUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 2.5566343042071606,
+          "holding_days": 0.1059,
+          "modeled_cost_r": 0.26212,
+          "net_modeled_r": 2.29452
+        },
+        {
+          "signal_id": "TRW_paper_65_1794817824",
+          "engine": "Trawma",
+          "symbol": "NZDCHF",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0208,
+          "modeled_cost_r": 0.12021,
+          "net_modeled_r": 0.37979
+        },
+        {
+          "signal_id": "TRW_paper_66_1794818700",
+          "engine": "Trawma",
+          "symbol": "XPTUSD",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0208,
+          "modeled_cost_r": 0.12021,
+          "net_modeled_r": 0.37979
+        },
+        {
+          "signal_id": "TRW_paper_72_1794819618",
+          "engine": "Trawma",
+          "symbol": "USDCHF",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": 0.3799
+        },
+        {
+          "signal_id": "TRW_paper_73_1794820543",
+          "engine": "Trawma",
+          "symbol": "EURUSD",
+          "category": "FOREX",
+          "gross_effective_r": 1.5107,
+          "holding_days": 0.0312,
+          "modeled_cost_r": 0.12031,
+          "net_modeled_r": 1.39039
+        },
+        {
+          "signal_id": "TRW_paper_74_1794820543",
+          "engine": "Trawma",
+          "symbol": "GBPUSD",
+          "category": "FOREX",
+          "gross_effective_r": 1.4146,
+          "holding_days": 0.0312,
+          "modeled_cost_r": 0.12031,
+          "net_modeled_r": 1.29429
+        },
+        {
+          "signal_id": "TRW_paper_80_1794823221",
+          "engine": "Trawma",
+          "symbol": "US30",
+          "category": "INDEX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.17,
+          "net_modeled_r": -1.17
+        },
+        {
+          "signal_id": "B00_SUIUSD_1794817822",
+          "engine": "Begonya00",
+          "symbol": "SUIUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.091236,
+          "holding_days": 0.1084,
+          "modeled_cost_r": 0.26217,
+          "net_modeled_r": -1.3534
+        },
+        {
+          "signal_id": "TRW_paper_79_1794823221",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0833,
+          "modeled_cost_r": 0.17125,
+          "net_modeled_r": -1.17125
+        },
+        {
+          "signal_id": "B00_RENDERUSD_1794817833",
+          "engine": "Begonya00",
+          "symbol": "RENDERUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.18,
+          "holding_days": 0.2521,
+          "modeled_cost_r": 0.26504,
+          "net_modeled_r": -1.44504
+        },
+        {
+          "signal_id": "TRW_paper_123_1794904517",
+          "engine": "Trawma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0035,
+          "modeled_cost_r": 0.17005,
+          "net_modeled_r": -1.17005
+        },
+        {
+          "signal_id": "TRW_paper_121_1794904210",
+          "engine": "Trawma",
+          "symbol": "GBPAUD",
+          "category": "FOREX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0312,
+          "modeled_cost_r": 0.12031,
+          "net_modeled_r": -1.12031
+        },
+        {
+          "signal_id": "B00_LINKUSD_1794899718",
+          "engine": "Begonya00",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.561127,
+          "holding_days": 0.0833,
+          "modeled_cost_r": 0.26167,
+          "net_modeled_r": -0.82279
+        },
+        {
+          "signal_id": "TRW_paper_124_1794905117",
+          "engine": "Trawma",
+          "symbol": "XBRUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": 0.25,
+          "holding_days": 0.0729,
+          "modeled_cost_r": 0.17109,
+          "net_modeled_r": 0.07891
+        },
+        {
+          "signal_id": "TRW_paper_177_1795006813",
+          "engine": "Trawma",
+          "symbol": "XPDUSD",
+          "category": "FOREX",
+          "gross_effective_r": 1.4958,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.12042,
+          "net_modeled_r": 1.37538
+        },
+        {
+          "signal_id": "TRW_paper_178_1795006818",
+          "engine": "Trawma",
+          "symbol": "NZDCAD",
+          "category": "FOREX",
+          "gross_effective_r": 1.4397,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.12042,
+          "net_modeled_r": 1.31928
+        },
+        {
+          "signal_id": "B00_NEARUSD_1795002312",
+          "engine": "Begonya00",
+          "symbol": "NEARUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.54,
+          "holding_days": 0.1188,
+          "modeled_cost_r": 0.26238,
+          "net_modeled_r": -0.80238
+        },
+        {
+          "signal_id": "B00_BCHUSD_1794989065",
+          "engine": "Begonya00",
+          "symbol": "BCHUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.5827225,
+          "holding_days": 0.2738,
+          "modeled_cost_r": 0.26548,
+          "net_modeled_r": -0.8482
+        },
+        {
+          "signal_id": "TRW_paper_176_1794999704",
+          "engine": "Trawma",
+          "symbol": "LTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.65,
+          "holding_days": 0.5417,
+          "modeled_cost_r": 0.27083,
+          "net_modeled_r": 0.37917
+        },
+        {
+          "signal_id": "TRW_paper_182_1795075817",
+          "engine": "Trawma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0069,
+          "modeled_cost_r": 0.1701,
+          "net_modeled_r": -1.1701
+        },
+        {
+          "signal_id": "TRW_paper_183_1795076105",
+          "engine": "Trawma",
+          "symbol": "XTIUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0312,
+          "modeled_cost_r": 0.17047,
+          "net_modeled_r": 0.32953
+        },
+        {
+          "signal_id": "TRW_paper_186_1795078808",
+          "engine": "Trawma",
+          "symbol": "XBRUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.17,
+          "net_modeled_r": -1.17
+        },
+        {
+          "signal_id": "B00_LTCUSD_1795083319",
+          "engine": "Begonya00",
+          "symbol": "LTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.21,
+          "holding_days": 0.1076,
+          "modeled_cost_r": 0.26215,
+          "net_modeled_r": -0.05215
+        },
+        {
+          "signal_id": "B00_PENGUUSD_1795164321",
+          "engine": "Begonya00",
+          "symbol": "PENGUUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.102173,
+          "holding_days": 0.023,
+          "modeled_cost_r": 0.26046,
+          "net_modeled_r": -1.36263
+        },
+        {
+          "signal_id": "B00_OPUSD_1795161622",
+          "engine": "Begonya00",
+          "symbol": "OPUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.092531,
+          "holding_days": 0.1705,
+          "modeled_cost_r": 0.26341,
+          "net_modeled_r": -1.35594
+        },
+        {
+          "signal_id": "B00_UNIUSD_1795267168",
+          "engine": "Begonya00",
+          "symbol": "UNIUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.287547,
+          "holding_days": 0.0053,
+          "modeled_cost_r": 0.26011,
+          "net_modeled_r": -1.54765
+        },
+        {
+          "signal_id": "B00_AVAXUSD_1795267172",
+          "engine": "Begonya00",
+          "symbol": "AVAXUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.370909,
+          "holding_days": 0.0107,
+          "modeled_cost_r": 0.26021,
+          "net_modeled_r": -1.63112
+        },
+        {
+          "signal_id": "B00_NEARUSD_1795438950",
+          "engine": "Begonya00",
+          "symbol": "NEARUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.54,
+          "holding_days": 0.0161,
+          "modeled_cost_r": 0.26032,
+          "net_modeled_r": -0.80032
+        },
+        {
+          "signal_id": "B00_RENDERUSD_1795439026",
+          "engine": "Begonya00",
+          "symbol": "RENDERUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.5222825,
+          "holding_days": 0.0362,
+          "modeled_cost_r": 0.26072,
+          "net_modeled_r": -0.78301
+        },
+        {
+          "signal_id": "B00_AAVEUSD_1795439064",
+          "engine": "Begonya00",
+          "symbol": "AAVEUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.5931915,
+          "holding_days": 0.0358,
+          "modeled_cost_r": 0.26072,
+          "net_modeled_r": -0.85391
+        },
+        {
+          "signal_id": "B00_PENDLEUSD_1795440635",
+          "engine": "Begonya00",
+          "symbol": "PENDLEUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.578467,
+          "holding_days": 0.0179,
+          "modeled_cost_r": 0.26036,
+          "net_modeled_r": -0.83883
+        },
+        {
+          "signal_id": "TRW_paper_214_1795528822",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.5,
+          "holding_days": 1.1667,
+          "modeled_cost_r": 0.28333,
+          "net_modeled_r": 0.21667
+        },
+        {
+          "signal_id": "TRW_paper_215_1795528823",
+          "engine": "Trawma",
+          "symbol": "SOLUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.5,
+          "holding_days": 1.1667,
+          "modeled_cost_r": 0.28333,
+          "net_modeled_r": 0.21667
+        },
+        {
+          "signal_id": "B00_XMRUSD_1795623310",
+          "engine": "Begonya00",
+          "symbol": "XMRUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.3818115,
+          "holding_days": 0.328,
+          "modeled_cost_r": 0.26656,
+          "net_modeled_r": 0.11525
+        },
+        {
+          "signal_id": "B00_CRVUSD_1795771824",
+          "engine": "Begonya00",
+          "symbol": "CRVUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.995,
+          "holding_days": 0.218,
+          "modeled_cost_r": 0.26436,
+          "net_modeled_r": 1.73064
+        },
+        {
+          "signal_id": "B00_PENDLEUSD_1795769111",
+          "engine": "Begonya00",
+          "symbol": "PENDLEUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.681026,
+          "holding_days": 0.2678,
+          "modeled_cost_r": 0.26536,
+          "net_modeled_r": 1.41567
+        },
+        {
+          "signal_id": "TRW_paper_228_1795791612",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.26083,
+          "net_modeled_r": -1.26083
+        },
+        {
+          "signal_id": "TRW_paper_229_1795799711",
+          "engine": "Trawma",
+          "symbol": "CADJPY",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.1562,
+          "modeled_cost_r": 0.12156,
+          "net_modeled_r": 0.37844
+        },
+        {
+          "signal_id": "TRW_paper_233_1795874420",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.875,
+          "modeled_cost_r": 0.2775,
+          "net_modeled_r": 0.2225
+        },
+        {
+          "signal_id": "TRW_paper_234_1795874425",
+          "engine": "Trawma",
+          "symbol": "SUIUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.9583,
+          "modeled_cost_r": 0.27917,
+          "net_modeled_r": 0.22083
+        },
+        {
+          "signal_id": "RDG_09c0f37af35c042adce54bf2",
+          "engine": "Reading",
+          "symbol": "LDOUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.6065573770491823,
+          "holding_days": 0.019,
+          "modeled_cost_r": 0.26038,
+          "net_modeled_r": 0.34618
+        },
+        {
+          "signal_id": "B00_EURCHF_1796059841",
+          "engine": "Begonya00",
+          "symbol": "EURCHF",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0169,
+          "modeled_cost_r": 0.12017,
+          "net_modeled_r": -1.20017
+        },
+        {
+          "signal_id": "RDG_7f636411380f6f458a3a544c",
+          "engine": "Reading",
+          "symbol": "GBPAUD",
+          "category": "FOREX",
+          "gross_effective_r": -1.0300751879699537,
+          "holding_days": 0.0155,
+          "modeled_cost_r": 0.12016,
+          "net_modeled_r": -1.15023
+        },
+        {
+          "signal_id": "TRW_paper_236_1796113818",
+          "engine": "Trawma",
+          "symbol": "CADCHF",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": 0.3799
+        },
+        {
+          "signal_id": "TRW_paper_239_1796115812",
+          "engine": "Trawma",
+          "symbol": "EURNZD",
+          "category": "FOREX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": -1.1201
+        },
+        {
+          "signal_id": "TRW_paper_290_1796201116",
+          "engine": "Trawma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0069,
+          "modeled_cost_r": 0.1701,
+          "net_modeled_r": 0.3299
+        },
+        {
+          "signal_id": "TRW_paper_298_1796202016",
+          "engine": "Trawma",
+          "symbol": "EURCHF",
+          "category": "FOREX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": -1.1201
+        },
+        {
+          "signal_id": "TRW_paper_291_1796201116",
+          "engine": "Trawma",
+          "symbol": "XPDUSD",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.12042,
+          "net_modeled_r": 0.37958
+        },
+        {
+          "signal_id": "TRW_paper_303_1796207409",
+          "engine": "Trawma",
+          "symbol": "GBPUSD",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0521,
+          "modeled_cost_r": 0.12052,
+          "net_modeled_r": 0.37948
+        },
+        {
+          "signal_id": "TRW_paper_304_1796212820",
+          "engine": "Trawma",
+          "symbol": "USDCAD",
+          "category": "FOREX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.12,
+          "net_modeled_r": -1.12
+        }
+      ]
+    },
+    "1_year": {
+      "start_utc": "2025-12-02T13:15:00+00:00",
+      "end_utc": "2026-12-02T13:15:00+00:00",
+      "days": 365,
+      "trades": 220,
+      "gross_net_r_before_modeled_cost": 15.0729,
+      "modeled_cost_r": 43.1846,
+      "net_r_after_modeled_cost": -28.1117,
+      "win_rate_pct": 43.18,
+      "profit_factor": 0.7436,
+      "expectancy_r": -0.12778,
+      "max_drawdown_r": 28.1117,
+      "by_engine": {
+        "Pragma": 30,
+        "Trawma": 105,
+        "Stigma": 22,
+        "Begonya00": 60,
+        "Reading": 3
+      },
+      "by_category": {
+        "FOREX": 71,
+        "COMMODITY": 26,
+        "INDEX": 27,
+        "CRYPTO": 96
+      },
+      "trade_rows": [
+        {
+          "signal_id": "PRG_USDJPY_17",
+          "engine": "Pragma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.35,
+          "holding_days": 0.0764,
+          "modeled_cost_r": 0.12076,
+          "net_modeled_r": -0.47076
+        },
+        {
+          "signal_id": "PRG_USDJPY_18",
+          "engine": "Pragma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.175,
+          "holding_days": 0.0035,
+          "modeled_cost_r": 0.12003,
+          "net_modeled_r": -0.29503
+        },
+        {
+          "signal_id": "PRG_USDJPY_19",
+          "engine": "Pragma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.175,
+          "holding_days": 0.0625,
+          "modeled_cost_r": 0.12062,
+          "net_modeled_r": -0.29562
+        },
+        {
+          "signal_id": "PRG_XAUUSD_21",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": 0.32263001670420316,
+          "holding_days": 0.0736,
+          "modeled_cost_r": 0.1711,
+          "net_modeled_r": 0.15153
+        },
+        {
+          "signal_id": "PRG_XAUUSD_22",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -0.35,
+          "holding_days": 0.0021,
+          "modeled_cost_r": 0.17003,
+          "net_modeled_r": -0.52003
+        },
+        {
+          "signal_id": "PRG_XAUUSD_23",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -0.35,
+          "holding_days": 0.0007,
+          "modeled_cost_r": 0.17001,
+          "net_modeled_r": -0.52001
+        },
+        {
+          "signal_id": "PRG_XAUUSD_24",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -0.35,
+          "holding_days": 0.0063,
+          "modeled_cost_r": 0.17009,
+          "net_modeled_r": -0.52009
+        },
+        {
+          "signal_id": "PRG_XAUUSD_25",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -0.175,
+          "holding_days": 0.0049,
+          "modeled_cost_r": 0.17007,
+          "net_modeled_r": -0.34507
+        },
+        {
+          "signal_id": "PRG_XAUUSD_26",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -0.175,
+          "holding_days": 0.0014,
+          "modeled_cost_r": 0.17002,
+          "net_modeled_r": -0.34502
+        },
+        {
+          "signal_id": "PRG_XAUUSD_27",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -0.175,
+          "holding_days": 0.0042,
+          "modeled_cost_r": 0.17006,
+          "net_modeled_r": -0.34506
+        },
+        {
+          "signal_id": "PRG_XAUUSD_28",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -0.175,
+          "holding_days": 0.0014,
+          "modeled_cost_r": 0.17002,
+          "net_modeled_r": -0.34502
+        },
+        {
+          "signal_id": "PRG_XAUUSD_29",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -0.175,
+          "holding_days": 0.0056,
+          "modeled_cost_r": 0.17008,
+          "net_modeled_r": -0.34508
+        },
+        {
+          "signal_id": "PRG_XAUUSD_30",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -0.175,
+          "holding_days": 0.0021,
+          "modeled_cost_r": 0.17003,
+          "net_modeled_r": -0.34503
+        },
+        {
+          "signal_id": "PRG_USDJPY_20",
+          "engine": "Pragma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.175,
+          "holding_days": 0.0042,
+          "modeled_cost_r": 0.12004,
+          "net_modeled_r": -0.29504
+        },
+        {
+          "signal_id": "PRG_USDJPY_21",
+          "engine": "Pragma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.175,
+          "holding_days": 0.0625,
+          "modeled_cost_r": 0.12062,
+          "net_modeled_r": -0.29562
+        },
+        {
+          "signal_id": "PRG_USDJPY_22",
+          "engine": "Pragma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.175,
+          "holding_days": 0.0167,
+          "modeled_cost_r": 0.12017,
+          "net_modeled_r": -0.29517
+        },
+        {
+          "signal_id": "PRG_XAUUSD_31",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -0.175,
+          "holding_days": 0.584,
+          "modeled_cost_r": 0.17876,
+          "net_modeled_r": -0.35376
+        },
+        {
+          "signal_id": "PRG_USDJPY_23",
+          "engine": "Pragma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.175,
+          "holding_days": 0.0132,
+          "modeled_cost_r": 0.12013,
+          "net_modeled_r": -0.29513
+        },
+        {
+          "signal_id": "PRG_XAUUSD_32",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": 0.4200233276762646,
+          "holding_days": 0.0833,
+          "modeled_cost_r": 0.17125,
+          "net_modeled_r": 0.24877
+        },
+        {
+          "signal_id": "PRG_XAUUSD_33",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -0.35,
+          "holding_days": 0.0056,
+          "modeled_cost_r": 0.17008,
+          "net_modeled_r": -0.52008
+        },
+        {
+          "signal_id": "PRG_XAUUSD_34",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": 0.6280015825460032,
+          "holding_days": 2.2229,
+          "modeled_cost_r": 0.20334,
+          "net_modeled_r": 0.42466
+        },
+        {
+          "signal_id": "PRG_USDJPY_24",
+          "engine": "Pragma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": 0.5951737784152551,
+          "holding_days": 0.0563,
+          "modeled_cost_r": 0.12056,
+          "net_modeled_r": 0.47461
+        },
+        {
+          "signal_id": "PRG_USDJPY_25",
+          "engine": "Pragma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.35,
+          "holding_days": 0.0201,
+          "modeled_cost_r": 0.1202,
+          "net_modeled_r": -0.4702
+        },
+        {
+          "signal_id": "TRW_NAS_0",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": -1.1402336029230573,
+          "holding_days": 0.0208,
+          "modeled_cost_r": 0.17031,
+          "net_modeled_r": -1.31055
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_0",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -1.1205234159779651,
+          "holding_days": 0.0833,
+          "modeled_cost_r": 0.12083,
+          "net_modeled_r": -1.24136
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_1",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": 1.8661014312384672,
+          "holding_days": 0.0521,
+          "modeled_cost_r": 0.12052,
+          "net_modeled_r": 1.74558
+        },
+        {
+          "signal_id": "TRW_NAS_1",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": -1.1590216653288559,
+          "holding_days": 0.0312,
+          "modeled_cost_r": 0.17047,
+          "net_modeled_r": -1.32949
+        },
+        {
+          "signal_id": "TRW_NAS_2",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": 0.3503539776016309,
+          "holding_days": 0.0938,
+          "modeled_cost_r": 0.17141,
+          "net_modeled_r": 0.17895
+        },
+        {
+          "signal_id": "TRW_NAS_3",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": 0.33064374902793914,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.17062,
+          "net_modeled_r": 0.16002
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_2",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": 0.8643706344798001,
+          "holding_days": 0.1667,
+          "modeled_cost_r": 0.12167,
+          "net_modeled_r": 0.7427
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_3",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": 1.7862189859764424,
+          "holding_days": 0.0208,
+          "modeled_cost_r": 0.12021,
+          "net_modeled_r": 1.66601
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_4",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -1.094238018309102,
+          "holding_days": 0.125,
+          "modeled_cost_r": 0.12125,
+          "net_modeled_r": -1.21549
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_5",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -1.1365054602184053,
+          "holding_days": 0.0625,
+          "modeled_cost_r": 0.12062,
+          "net_modeled_r": -1.25713
+        },
+        {
+          "signal_id": "TRW_NAS_4",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": 1.3339321315511876,
+          "holding_days": 0.125,
+          "modeled_cost_r": 0.17187,
+          "net_modeled_r": 1.16206
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_6",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": 0.16488818254056287,
+          "holding_days": 0.25,
+          "modeled_cost_r": 0.1225,
+          "net_modeled_r": 0.04239
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_7",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": 0.6377976495230836,
+          "holding_days": 0.0833,
+          "modeled_cost_r": 0.12083,
+          "net_modeled_r": 0.51696
+        },
+        {
+          "signal_id": "TRW_NAS_5",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": 0.3366392939239913,
+          "holding_days": 0.4792,
+          "modeled_cost_r": 0.17719,
+          "net_modeled_r": 0.15945
+        },
+        {
+          "signal_id": "TRW_NAS_6",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": 1.284366490106901,
+          "holding_days": 0.0521,
+          "modeled_cost_r": 0.17078,
+          "net_modeled_r": 1.11359
+        },
+        {
+          "signal_id": "TRW_NAS_7",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": -1.1719339120312937,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.17,
+          "net_modeled_r": -1.34193
+        },
+        {
+          "signal_id": "TRW_NAS_8",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": 1.254605925068728,
+          "holding_days": 0.0208,
+          "modeled_cost_r": 0.17031,
+          "net_modeled_r": 1.08429
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_8",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -1.1351351351351386,
+          "holding_days": 0.1458,
+          "modeled_cost_r": 0.12146,
+          "net_modeled_r": -1.25659
+        },
+        {
+          "signal_id": "TRW_NAS_9",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": 1.3334406271197372,
+          "holding_days": 0.0208,
+          "modeled_cost_r": 0.17031,
+          "net_modeled_r": 1.16313
+        },
+        {
+          "signal_id": "TRW_NAS_10",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": -1.0805048419897982,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.17,
+          "net_modeled_r": -1.2505
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_9",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -1.140449438202238,
+          "holding_days": 0.0521,
+          "modeled_cost_r": 0.12052,
+          "net_modeled_r": -1.26097
+        },
+        {
+          "signal_id": "TRW_NAS_11",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": 0.5212822121416808,
+          "holding_days": 0.1667,
+          "modeled_cost_r": 0.1725,
+          "net_modeled_r": 0.34878
+        },
+        {
+          "signal_id": "TRW_NAS_12",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": 0.4251939280488039,
+          "holding_days": 0.0521,
+          "modeled_cost_r": 0.17078,
+          "net_modeled_r": 0.25441
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_10",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.5121184919209293,
+          "holding_days": 0.0625,
+          "modeled_cost_r": 0.12062,
+          "net_modeled_r": -0.63274
+        },
+        {
+          "signal_id": "TRW_NAS_13",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": 1.3184529256794282,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.17016,
+          "net_modeled_r": 1.1483
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_11",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.5438816449348035,
+          "holding_days": 0.0833,
+          "modeled_cost_r": 0.12083,
+          "net_modeled_r": -0.66471
+        },
+        {
+          "signal_id": "TRW_NAS_14",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": -1.1355738172920238,
+          "holding_days": 0.0208,
+          "modeled_cost_r": 0.17031,
+          "net_modeled_r": -1.30589
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_12",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.11792452830188496,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": -0.23803
+        },
+        {
+          "signal_id": "TRW_NAS_15",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": -1.1870178353303096,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.17,
+          "net_modeled_r": -1.35702
+        },
+        {
+          "signal_id": "TRW_NAS_16",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": 0.3758634573914405,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.17062,
+          "net_modeled_r": 0.20524
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_13",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": 3.187605752961233,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": 3.0675
+        },
+        {
+          "signal_id": "TRW_NAS_17",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": 1.3986443061297842,
+          "holding_days": 0.0729,
+          "modeled_cost_r": 0.17109,
+          "net_modeled_r": 1.22755
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_14",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -1.212488967343276,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": -1.33259
+        },
+        {
+          "signal_id": "TRW_NAS_18",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": -1.1700178385731033,
+          "holding_days": 0.0833,
+          "modeled_cost_r": 0.17125,
+          "net_modeled_r": -1.34127
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_15",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -1.1062537947783873,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": -1.22636
+        },
+        {
+          "signal_id": "TRW_NAS_19",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": 1.254712581793355,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.17062,
+          "net_modeled_r": 1.08409
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_16",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": 1.909161023325838,
+          "holding_days": 0.0625,
+          "modeled_cost_r": 0.12062,
+          "net_modeled_r": 1.78854
+        },
+        {
+          "signal_id": "TRW_NAS_20",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": 1.2630097705727816,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.17062,
+          "net_modeled_r": 1.09238
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_17",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.12068965517242303,
+          "holding_days": 0.0521,
+          "modeled_cost_r": 0.12052,
+          "net_modeled_r": -0.24121
+        },
+        {
+          "signal_id": "TRW_LINK_0",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.8413979901579909,
+          "holding_days": 0.25,
+          "modeled_cost_r": 0.265,
+          "net_modeled_r": 1.5764
+        },
+        {
+          "signal_id": "TRW_BTC_0",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.1818356593270711,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.26,
+          "net_modeled_r": -1.44184
+        },
+        {
+          "signal_id": "TRW_LINK_1",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.003004943696791454,
+          "holding_days": 0.2083,
+          "modeled_cost_r": 0.26417,
+          "net_modeled_r": -0.26116
+        },
+        {
+          "signal_id": "TRW_LINK_2",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.05287358897027,
+          "holding_days": 0.0208,
+          "modeled_cost_r": 0.26042,
+          "net_modeled_r": -1.31329
+        },
+        {
+          "signal_id": "TRW_LINK_3",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.05409312421021,
+          "holding_days": 0.0521,
+          "modeled_cost_r": 0.26104,
+          "net_modeled_r": -1.31513
+        },
+        {
+          "signal_id": "TRW_BTC_1",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.27856800000000004,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.26021,
+          "net_modeled_r": 0.01836
+        },
+        {
+          "signal_id": "TRW_LINK_4",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.842908760330579,
+          "holding_days": 0.2083,
+          "modeled_cost_r": 0.26417,
+          "net_modeled_r": 1.57874
+        },
+        {
+          "signal_id": "TRW_NAS_21",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": -1.2321200054377537,
+          "holding_days": 0.0312,
+          "modeled_cost_r": 0.17047,
+          "net_modeled_r": -1.40259
+        },
+        {
+          "signal_id": "TRW_BTC_2",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.2940946126241317,
+          "holding_days": 0.125,
+          "modeled_cost_r": 0.2625,
+          "net_modeled_r": 1.03159
+        },
+        {
+          "signal_id": "TRW_BTC_3",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.0760012368708649,
+          "holding_days": 0.1667,
+          "modeled_cost_r": 0.26333,
+          "net_modeled_r": -0.33933
+        },
+        {
+          "signal_id": "TRW_LINK_5",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.6080322558922568,
+          "holding_days": 0.0833,
+          "modeled_cost_r": 0.26167,
+          "net_modeled_r": 0.34637
+        },
+        {
+          "signal_id": "TRW_BTC_4",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.2016825011382626,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.26021,
+          "net_modeled_r": -1.46189
+        },
+        {
+          "signal_id": "TRW_NAS_22",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": 1.2730503432861215,
+          "holding_days": 0.1354,
+          "modeled_cost_r": 0.17203,
+          "net_modeled_r": 1.10102
+        },
+        {
+          "signal_id": "TRW_BTC_5",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.3459720879300372,
+          "holding_days": 0.0312,
+          "modeled_cost_r": 0.26062,
+          "net_modeled_r": 1.08535
+        },
+        {
+          "signal_id": "TRW_LINK_6",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.0356824641887463,
+          "holding_days": 0.1875,
+          "modeled_cost_r": 0.26375,
+          "net_modeled_r": -1.29943
+        },
+        {
+          "signal_id": "TRW_BTC_6",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.4497062986553818,
+          "holding_days": 0.1667,
+          "modeled_cost_r": 0.26333,
+          "net_modeled_r": 0.18637
+        },
+        {
+          "signal_id": "TRW_LINK_7",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.5793784902921443,
+          "holding_days": 0.1875,
+          "modeled_cost_r": 0.26375,
+          "net_modeled_r": 0.31563
+        },
+        {
+          "signal_id": "TRW_BTC_7",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.2555278790031932,
+          "holding_days": 0.0208,
+          "modeled_cost_r": 0.26042,
+          "net_modeled_r": 0.99511
+        },
+        {
+          "signal_id": "TRW_LINK_8",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.172800727272728,
+          "holding_days": 0.2083,
+          "modeled_cost_r": 0.26417,
+          "net_modeled_r": -0.43697
+        },
+        {
+          "signal_id": "TRW_LINK_9",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.8083035018442168,
+          "holding_days": 0.6979,
+          "modeled_cost_r": 0.27396,
+          "net_modeled_r": 1.53435
+        },
+        {
+          "signal_id": "TRW_BTC_8",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.245489960053273,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.26021,
+          "net_modeled_r": -1.5057
+        },
+        {
+          "signal_id": "TRW_LINK_10",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.8106391979333274,
+          "holding_days": 0.1771,
+          "modeled_cost_r": 0.26354,
+          "net_modeled_r": 1.5471
+        },
+        {
+          "signal_id": "TRW_LINK_11",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.611940008772891,
+          "holding_days": 0.1667,
+          "modeled_cost_r": 0.26333,
+          "net_modeled_r": 0.34861
+        },
+        {
+          "signal_id": "TRW_LINK_12",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.103109492400344,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.26083,
+          "net_modeled_r": -1.36394
+        },
+        {
+          "signal_id": "TRW_LINK_13",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.613202876219819,
+          "holding_days": 0.2083,
+          "modeled_cost_r": 0.26417,
+          "net_modeled_r": -0.87737
+        },
+        {
+          "signal_id": "TRW_LINK_14",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.8248476033057903,
+          "holding_days": 0.3438,
+          "modeled_cost_r": 0.26688,
+          "net_modeled_r": 1.55797
+        },
+        {
+          "signal_id": "B00_NZDUSD_1791788430",
+          "engine": "Begonya00",
+          "symbol": "NZDUSD",
+          "category": "FOREX",
+          "gross_effective_r": 1.92,
+          "holding_days": 0.729,
+          "modeled_cost_r": 0.12729,
+          "net_modeled_r": 1.79271
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_18",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.1387787470261608,
+          "holding_days": 0.1458,
+          "modeled_cost_r": 0.12146,
+          "net_modeled_r": -0.26024
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_19",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": 0.5108348968105295,
+          "holding_days": 0.0208,
+          "modeled_cost_r": 0.12021,
+          "net_modeled_r": 0.39063
+        },
+        {
+          "signal_id": "B00_CHFJPY_1791789363",
+          "engine": "Begonya00",
+          "symbol": "CHFJPY",
+          "category": "FOREX",
+          "gross_effective_r": 1.92,
+          "holding_days": 1.0716,
+          "modeled_cost_r": 0.13072,
+          "net_modeled_r": 1.78928
+        },
+        {
+          "signal_id": "TRW_LINK_15",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.5624476173263433,
+          "holding_days": 0.2083,
+          "modeled_cost_r": 0.26417,
+          "net_modeled_r": -0.82661
+        },
+        {
+          "signal_id": "TRW_BTC_10",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.2057189578196943,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.26,
+          "net_modeled_r": -1.46572
+        },
+        {
+          "signal_id": "TRW_LINK_16",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.83862367977772,
+          "holding_days": 0.0729,
+          "modeled_cost_r": 0.26146,
+          "net_modeled_r": 1.57717
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_20",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -1.099093997734998,
+          "holding_days": 0.0208,
+          "modeled_cost_r": 0.12021,
+          "net_modeled_r": -1.2193
+        },
+        {
+          "signal_id": "TRW_LINK_17",
+          "engine": "Trawma",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.068853322462294,
+          "holding_days": 0.0521,
+          "modeled_cost_r": 0.26104,
+          "net_modeled_r": -1.32989
+        },
+        {
+          "signal_id": "B00_AUDCHF_1792159312",
+          "engine": "Begonya00",
+          "symbol": "AUDCHF",
+          "category": "FOREX",
+          "gross_effective_r": 0.45,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.12042,
+          "net_modeled_r": 0.32958
+        },
+        {
+          "signal_id": "B00_AUDCHF_1792162943",
+          "engine": "Begonya00",
+          "symbol": "AUDCHF",
+          "category": "FOREX",
+          "gross_effective_r": 0.46,
+          "holding_days": 0.0517,
+          "modeled_cost_r": 0.12052,
+          "net_modeled_r": 0.33948
+        },
+        {
+          "signal_id": "B00_AVAXUSD_1792230557",
+          "engine": "Begonya00",
+          "symbol": "AVAXUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 2.25,
+          "holding_days": 0.0992,
+          "modeled_cost_r": 0.26198,
+          "net_modeled_r": 1.98802
+        },
+        {
+          "signal_id": "B00_NEARUSD_1792243776",
+          "engine": "Begonya00",
+          "symbol": "NEARUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.8,
+          "holding_days": 0.0547,
+          "modeled_cost_r": 0.26109,
+          "net_modeled_r": 0.53891
+        },
+        {
+          "signal_id": "B00_BTCUSD_1792231275",
+          "engine": "Begonya00",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.86,
+          "holding_days": 0.3459,
+          "modeled_cost_r": 0.26692,
+          "net_modeled_r": 0.59308
+        },
+        {
+          "signal_id": "B00_XRPUSD_1792314091",
+          "engine": "Begonya00",
+          "symbol": "XRPUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.8,
+          "holding_days": 0.0839,
+          "modeled_cost_r": 0.26168,
+          "net_modeled_r": 0.53832
+        },
+        {
+          "signal_id": "B00_INJUSD_1792314611",
+          "engine": "Begonya00",
+          "symbol": "INJUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0781,
+          "modeled_cost_r": 0.26156,
+          "net_modeled_r": -1.34156
+        },
+        {
+          "signal_id": "B00_DASHUSD_1792329427",
+          "engine": "Begonya00",
+          "symbol": "DASHUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.0,
+          "holding_days": 0.0045,
+          "modeled_cost_r": 0.26009,
+          "net_modeled_r": -0.26009
+        },
+        {
+          "signal_id": "B00_UNIUSD_1792330261",
+          "engine": "Begonya00",
+          "symbol": "UNIUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.0,
+          "holding_days": 0.0234,
+          "modeled_cost_r": 0.26047,
+          "net_modeled_r": -0.26047
+        },
+        {
+          "signal_id": "B00_SANDUSD_1792335909",
+          "engine": "Begonya00",
+          "symbol": "SANDUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.8,
+          "holding_days": 0.0261,
+          "modeled_cost_r": 0.26052,
+          "net_modeled_r": 0.53948
+        },
+        {
+          "signal_id": "B00_SANDUSD_1792338684",
+          "engine": "Begonya00",
+          "symbol": "SANDUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.98,
+          "holding_days": 0.1496,
+          "modeled_cost_r": 0.26299,
+          "net_modeled_r": 0.71701
+        },
+        {
+          "signal_id": "TRW_paper_2_1792402836",
+          "engine": "Trawma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": 1.5,
+          "holding_days": 0.0139,
+          "modeled_cost_r": 0.17021,
+          "net_modeled_r": 1.32979
+        },
+        {
+          "signal_id": "TRW_paper_3_1792407914",
+          "engine": "Trawma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.17,
+          "net_modeled_r": -1.17
+        },
+        {
+          "signal_id": "TRW_paper_4_1792408506",
+          "engine": "Trawma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.17,
+          "net_modeled_r": -1.17
+        },
+        {
+          "signal_id": "PRG_SH_39b429646f64f937",
+          "engine": "Pragma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.35,
+          "holding_days": 0.0229,
+          "modeled_cost_r": 0.26046,
+          "net_modeled_r": -0.61046
+        },
+        {
+          "signal_id": "STG_USDJPY_M15_MOM_22",
+          "engine": "Stigma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -1.146812080536909,
+          "holding_days": 0.0521,
+          "modeled_cost_r": 0.12052,
+          "net_modeled_r": -1.26733
+        },
+        {
+          "signal_id": "TRW_paper_7_1792492269",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0625,
+          "modeled_cost_r": 0.26125,
+          "net_modeled_r": -1.26125
+        },
+        {
+          "signal_id": "B00_AUDJPY_1792479685",
+          "engine": "Begonya00",
+          "symbol": "AUDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.1044,
+          "modeled_cost_r": 0.12104,
+          "net_modeled_r": -1.20104
+        },
+        {
+          "signal_id": "B00_CHFJPY_1792566085",
+          "engine": "Begonya00",
+          "symbol": "CHFJPY",
+          "category": "FOREX",
+          "gross_effective_r": 0.0,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": -0.1201
+        },
+        {
+          "signal_id": "TRW_paper_18_1792575916",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.5,
+          "holding_days": 0.125,
+          "modeled_cost_r": 0.2625,
+          "net_modeled_r": -0.7625
+        },
+        {
+          "signal_id": "B00_CADCHF_1792576022",
+          "engine": "Begonya00",
+          "symbol": "CADCHF",
+          "category": "FOREX",
+          "gross_effective_r": 0.0,
+          "holding_days": 0.0205,
+          "modeled_cost_r": 0.12021,
+          "net_modeled_r": -0.12021
+        },
+        {
+          "signal_id": "TRW_paper_19_1792590372",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.25,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.26021,
+          "net_modeled_r": -0.01021
+        },
+        {
+          "signal_id": "B00_GBPCHF_1792582301",
+          "engine": "Begonya00",
+          "symbol": "GBPCHF",
+          "category": "FOREX",
+          "gross_effective_r": 0.0,
+          "holding_days": 0.0521,
+          "modeled_cost_r": 0.12052,
+          "net_modeled_r": -0.12052
+        },
+        {
+          "signal_id": "B00_XAUUSD_1792567918",
+          "engine": "Begonya00",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": 0.8,
+          "holding_days": 0.2189,
+          "modeled_cost_r": 0.17328,
+          "net_modeled_r": 0.62672
+        },
+        {
+          "signal_id": "B00_EURAUD_1792590547",
+          "engine": "Begonya00",
+          "symbol": "EURAUD",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0507,
+          "modeled_cost_r": 0.12051,
+          "net_modeled_r": -1.20051
+        },
+        {
+          "signal_id": "B00_EURGBP_1792590445",
+          "engine": "Begonya00",
+          "symbol": "EURGBP",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0717,
+          "modeled_cost_r": 0.12072,
+          "net_modeled_r": -1.20072
+        },
+        {
+          "signal_id": "B00_EURUSD_1792656107",
+          "engine": "Begonya00",
+          "symbol": "EURUSD",
+          "category": "FOREX",
+          "gross_effective_r": 0.0,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": -0.1201
+        },
+        {
+          "signal_id": "B00_CHFJPY_1792655250",
+          "engine": "Begonya00",
+          "symbol": "CHFJPY",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0407,
+          "modeled_cost_r": 0.12041,
+          "net_modeled_r": -1.20041
+        },
+        {
+          "signal_id": "B00_EURUSD_1792660573",
+          "engine": "Begonya00",
+          "symbol": "EURUSD",
+          "category": "FOREX",
+          "gross_effective_r": 0.0,
+          "holding_days": 0.0309,
+          "modeled_cost_r": 0.12031,
+          "net_modeled_r": -0.12031
+        },
+        {
+          "signal_id": "B00_GBPUSD_1792664148",
+          "engine": "Begonya00",
+          "symbol": "GBPUSD",
+          "category": "FOREX",
+          "gross_effective_r": 0.0,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": -0.1201
+        },
+        {
+          "signal_id": "B00_USDCAD_1792668670",
+          "engine": "Begonya00",
+          "symbol": "USDCAD",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0309,
+          "modeled_cost_r": 0.12031,
+          "net_modeled_r": -1.20031
+        },
+        {
+          "signal_id": "TRW_paper_20_1793178051",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.125,
+          "modeled_cost_r": 0.2625,
+          "net_modeled_r": -1.2625
+        },
+        {
+          "signal_id": "TRW_paper_21_1793192432",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.25,
+          "modeled_cost_r": 0.265,
+          "net_modeled_r": -1.265
+        },
+        {
+          "signal_id": "TRW_paper_25_1793286030",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.2083,
+          "modeled_cost_r": 0.26417,
+          "net_modeled_r": -1.26417
+        },
+        {
+          "signal_id": "TRW_paper_26_1793300428",
+          "engine": "Trawma",
+          "symbol": "XRPUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.9,
+          "holding_days": 0.2083,
+          "modeled_cost_r": 0.26417,
+          "net_modeled_r": 1.63583
+        },
+        {
+          "signal_id": "TRW_paper_27_1793307624",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.325,
+          "holding_days": 3.25,
+          "modeled_cost_r": 0.325,
+          "net_modeled_r": 0.0
+        },
+        {
+          "signal_id": "TRW_paper_33_1793635224",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.65,
+          "holding_days": 0.8333,
+          "modeled_cost_r": 0.27667,
+          "net_modeled_r": 0.37333
+        },
+        {
+          "signal_id": "TRW_paper_35_1793804478",
+          "engine": "Trawma",
+          "symbol": "DOGUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.1073,
+          "holding_days": 0.7917,
+          "modeled_cost_r": 0.27583,
+          "net_modeled_r": -0.16853
+        },
+        {
+          "signal_id": "B00_GBPCHF_1793870277",
+          "engine": "Begonya00",
+          "symbol": "GBPCHF",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0598,
+          "modeled_cost_r": 0.1206,
+          "net_modeled_r": -1.2006
+        },
+        {
+          "signal_id": "TRW_paper_34_1793804467",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.65,
+          "holding_days": 0.9583,
+          "modeled_cost_r": 0.27917,
+          "net_modeled_r": 0.37083
+        },
+        {
+          "signal_id": "PRG_SH_c65f2c25e91af0fe",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -0.35,
+          "holding_days": 0.3556,
+          "modeled_cost_r": 0.17533,
+          "net_modeled_r": -0.52533
+        },
+        {
+          "signal_id": "PRG_SH_db6a223e11e3e051",
+          "engine": "Pragma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -0.175,
+          "holding_days": 0.0229,
+          "modeled_cost_r": 0.17034,
+          "net_modeled_r": -0.34534
+        },
+        {
+          "signal_id": "TRW_paper_44_1793973638",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.65,
+          "holding_days": 0.0833,
+          "modeled_cost_r": 0.26167,
+          "net_modeled_r": 0.38833
+        },
+        {
+          "signal_id": "TRW_paper_46_1794067233",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.6257,
+          "holding_days": 0.7917,
+          "modeled_cost_r": 0.27583,
+          "net_modeled_r": -0.90153
+        },
+        {
+          "signal_id": "TRW_paper_39_1793890847",
+          "engine": "Trawma",
+          "symbol": "SOLUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.9,
+          "holding_days": 3.25,
+          "modeled_cost_r": 0.325,
+          "net_modeled_r": 1.575
+        },
+        {
+          "signal_id": "TRW_paper_49_1794175214",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.26083,
+          "net_modeled_r": -1.26083
+        },
+        {
+          "signal_id": "B00_OPUSD_1794224720",
+          "engine": "Begonya00",
+          "symbol": "OPUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0317,
+          "modeled_cost_r": 0.26063,
+          "net_modeled_r": -1.34063
+        },
+        {
+          "signal_id": "PRG_SH_2613905ff4f5d831",
+          "engine": "Pragma",
+          "symbol": "USDJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.175,
+          "holding_days": 0.016,
+          "modeled_cost_r": 0.12016,
+          "net_modeled_r": -0.29516
+        },
+        {
+          "signal_id": "B00_NEARUSD_1794233833",
+          "engine": "Begonya00",
+          "symbol": "NEARUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.7185365,
+          "holding_days": 0.0436,
+          "modeled_cost_r": 0.26087,
+          "net_modeled_r": 0.45766
+        },
+        {
+          "signal_id": "B00_XRPUSD_1794236421",
+          "engine": "Begonya00",
+          "symbol": "XRPUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.54,
+          "holding_days": 0.1359,
+          "modeled_cost_r": 0.26272,
+          "net_modeled_r": -0.80272
+        },
+        {
+          "signal_id": "B00_EURAUD_1794236524",
+          "engine": "Begonya00",
+          "symbol": "EURAUD",
+          "category": "FOREX",
+          "gross_effective_r": 0.21,
+          "holding_days": 0.3708,
+          "modeled_cost_r": 0.12371,
+          "net_modeled_r": 0.08629
+        },
+        {
+          "signal_id": "TRW_paper_53_1794308419",
+          "engine": "Trawma",
+          "symbol": "SOLUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.65,
+          "holding_days": 0.125,
+          "modeled_cost_r": 0.2625,
+          "net_modeled_r": 0.3875
+        },
+        {
+          "signal_id": "TRW_paper_54_1794326439",
+          "engine": "Trawma",
+          "symbol": "SP500",
+          "category": "INDEX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0729,
+          "modeled_cost_r": 0.17109,
+          "net_modeled_r": -1.17109
+        },
+        {
+          "signal_id": "B00_SEIUSD_1794319376",
+          "engine": "Begonya00",
+          "symbol": "SEIUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.373103,
+          "holding_days": 0.0565,
+          "modeled_cost_r": 0.26113,
+          "net_modeled_r": -0.63423
+        },
+        {
+          "signal_id": "TRW_paper_61_1794326503",
+          "engine": "Trawma",
+          "symbol": "GBPAUD",
+          "category": "FOREX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.12,
+          "net_modeled_r": -1.12
+        },
+        {
+          "signal_id": "TRW_paper_55_1794326464",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.599,
+          "holding_days": 0.7917,
+          "modeled_cost_r": 0.27583,
+          "net_modeled_r": -0.87483
+        },
+        {
+          "signal_id": "B00_NZDCAD_1794396966",
+          "engine": "Begonya00",
+          "symbol": "NZDCAD",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0145,
+          "modeled_cost_r": 0.12015,
+          "net_modeled_r": -1.20015
+        },
+        {
+          "signal_id": "PRG_SH_e4b398edea2c2a2f",
+          "engine": "Pragma",
+          "symbol": "GBPJPY",
+          "category": "FOREX",
+          "gross_effective_r": -0.175,
+          "holding_days": 0.0535,
+          "modeled_cost_r": 0.12053,
+          "net_modeled_r": -0.29553
+        },
+        {
+          "signal_id": "B00_GALAUSD_1794480410",
+          "engine": "Begonya00",
+          "symbol": "GALAUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.42,
+          "holding_days": 0.0983,
+          "modeled_cost_r": 0.26197,
+          "net_modeled_r": 1.15803
+        },
+        {
+          "signal_id": "B00_AVAXUSD_1794479438",
+          "engine": "Begonya00",
+          "symbol": "AVAXUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 2.055338,
+          "holding_days": 0.1105,
+          "modeled_cost_r": 0.26221,
+          "net_modeled_r": 1.79313
+        },
+        {
+          "signal_id": "B00_NZDCAD_1794493926",
+          "engine": "Begonya00",
+          "symbol": "NZDCAD",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0194,
+          "modeled_cost_r": 0.12019,
+          "net_modeled_r": -1.20019
+        },
+        {
+          "signal_id": "TRW_paper_62_1794484819",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.95,
+          "holding_days": 0.5,
+          "modeled_cost_r": 0.27,
+          "net_modeled_r": 0.68
+        },
+        {
+          "signal_id": "B00_AVAXUSD_1794554120",
+          "engine": "Begonya00",
+          "symbol": "AVAXUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.99483,
+          "holding_days": 0.2659,
+          "modeled_cost_r": 0.26532,
+          "net_modeled_r": 1.72951
+        },
+        {
+          "signal_id": "B00_WIFUSD_1794554391",
+          "engine": "Begonya00",
+          "symbol": "WIFUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.266154,
+          "holding_days": 0.3216,
+          "modeled_cost_r": 0.26643,
+          "net_modeled_r": -0.00028
+        },
+        {
+          "signal_id": "B00_NAS100_1794495890",
+          "engine": "Begonya00",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.9987,
+          "modeled_cost_r": 0.18498,
+          "net_modeled_r": -1.26498
+        },
+        {
+          "signal_id": "PRG_SH_147287fd77e629a1",
+          "engine": "Pragma",
+          "symbol": "GBPJPY",
+          "category": "FOREX",
+          "gross_effective_r": 0.7487162887396616,
+          "holding_days": 0.0799,
+          "modeled_cost_r": 0.1208,
+          "net_modeled_r": 0.62792
+        },
+        {
+          "signal_id": "B00_SUIUSD_1794585154",
+          "engine": "Begonya00",
+          "symbol": "SUIUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 2.02,
+          "holding_days": 0.2385,
+          "modeled_cost_r": 0.26477,
+          "net_modeled_r": 1.75523
+        },
+        {
+          "signal_id": "PRG_SH_0151aaf99877291b",
+          "engine": "Pragma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.8431999035008224,
+          "holding_days": 0.5799,
+          "modeled_cost_r": 0.2716,
+          "net_modeled_r": 0.5716
+        },
+        {
+          "signal_id": "B00_GALAUSD_1794639635",
+          "engine": "Begonya00",
+          "symbol": "GALAUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.6075,
+          "holding_days": 0.3108,
+          "modeled_cost_r": 0.26622,
+          "net_modeled_r": 1.34128
+        },
+        {
+          "signal_id": "TRW_paper_76_1794669932",
+          "engine": "Trawma",
+          "symbol": "DOGUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.8405,
+          "holding_days": 0.3333,
+          "modeled_cost_r": 0.26667,
+          "net_modeled_r": 1.57383
+        },
+        {
+          "signal_id": "TRW_paper_74_1794669884",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.7896,
+          "holding_days": 0.4583,
+          "modeled_cost_r": 0.26917,
+          "net_modeled_r": 1.52043
+        },
+        {
+          "signal_id": "B00_LINKUSD_1794727809",
+          "engine": "Begonya00",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.115088,
+          "holding_days": 0.0049,
+          "modeled_cost_r": 0.2601,
+          "net_modeled_r": -1.37519
+        },
+        {
+          "signal_id": "B00_WIFUSD_1794729615",
+          "engine": "Begonya00",
+          "symbol": "WIFUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.185263,
+          "holding_days": 0.0439,
+          "modeled_cost_r": 0.26088,
+          "net_modeled_r": -1.44614
+        },
+        {
+          "signal_id": "RDG_fb8df980f0ae344f6edfbb94",
+          "engine": "Reading",
+          "symbol": "SOLUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 2.5566343042071606,
+          "holding_days": 0.1059,
+          "modeled_cost_r": 0.26212,
+          "net_modeled_r": 2.29452
+        },
+        {
+          "signal_id": "TRW_paper_65_1794817824",
+          "engine": "Trawma",
+          "symbol": "NZDCHF",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0208,
+          "modeled_cost_r": 0.12021,
+          "net_modeled_r": 0.37979
+        },
+        {
+          "signal_id": "TRW_paper_66_1794818700",
+          "engine": "Trawma",
+          "symbol": "XPTUSD",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0208,
+          "modeled_cost_r": 0.12021,
+          "net_modeled_r": 0.37979
+        },
+        {
+          "signal_id": "TRW_paper_72_1794819618",
+          "engine": "Trawma",
+          "symbol": "USDCHF",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": 0.3799
+        },
+        {
+          "signal_id": "TRW_paper_73_1794820543",
+          "engine": "Trawma",
+          "symbol": "EURUSD",
+          "category": "FOREX",
+          "gross_effective_r": 1.5107,
+          "holding_days": 0.0312,
+          "modeled_cost_r": 0.12031,
+          "net_modeled_r": 1.39039
+        },
+        {
+          "signal_id": "TRW_paper_74_1794820543",
+          "engine": "Trawma",
+          "symbol": "GBPUSD",
+          "category": "FOREX",
+          "gross_effective_r": 1.4146,
+          "holding_days": 0.0312,
+          "modeled_cost_r": 0.12031,
+          "net_modeled_r": 1.29429
+        },
+        {
+          "signal_id": "TRW_paper_80_1794823221",
+          "engine": "Trawma",
+          "symbol": "US30",
+          "category": "INDEX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.17,
+          "net_modeled_r": -1.17
+        },
+        {
+          "signal_id": "B00_SUIUSD_1794817822",
+          "engine": "Begonya00",
+          "symbol": "SUIUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.091236,
+          "holding_days": 0.1084,
+          "modeled_cost_r": 0.26217,
+          "net_modeled_r": -1.3534
+        },
+        {
+          "signal_id": "TRW_paper_79_1794823221",
+          "engine": "Trawma",
+          "symbol": "NAS100",
+          "category": "INDEX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0833,
+          "modeled_cost_r": 0.17125,
+          "net_modeled_r": -1.17125
+        },
+        {
+          "signal_id": "B00_RENDERUSD_1794817833",
+          "engine": "Begonya00",
+          "symbol": "RENDERUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.18,
+          "holding_days": 0.2521,
+          "modeled_cost_r": 0.26504,
+          "net_modeled_r": -1.44504
+        },
+        {
+          "signal_id": "TRW_paper_123_1794904517",
+          "engine": "Trawma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0035,
+          "modeled_cost_r": 0.17005,
+          "net_modeled_r": -1.17005
+        },
+        {
+          "signal_id": "TRW_paper_121_1794904210",
+          "engine": "Trawma",
+          "symbol": "GBPAUD",
+          "category": "FOREX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0312,
+          "modeled_cost_r": 0.12031,
+          "net_modeled_r": -1.12031
+        },
+        {
+          "signal_id": "B00_LINKUSD_1794899718",
+          "engine": "Begonya00",
+          "symbol": "LINKUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.561127,
+          "holding_days": 0.0833,
+          "modeled_cost_r": 0.26167,
+          "net_modeled_r": -0.82279
+        },
+        {
+          "signal_id": "TRW_paper_124_1794905117",
+          "engine": "Trawma",
+          "symbol": "XBRUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": 0.25,
+          "holding_days": 0.0729,
+          "modeled_cost_r": 0.17109,
+          "net_modeled_r": 0.07891
+        },
+        {
+          "signal_id": "TRW_paper_177_1795006813",
+          "engine": "Trawma",
+          "symbol": "XPDUSD",
+          "category": "FOREX",
+          "gross_effective_r": 1.4958,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.12042,
+          "net_modeled_r": 1.37538
+        },
+        {
+          "signal_id": "TRW_paper_178_1795006818",
+          "engine": "Trawma",
+          "symbol": "NZDCAD",
+          "category": "FOREX",
+          "gross_effective_r": 1.4397,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.12042,
+          "net_modeled_r": 1.31928
+        },
+        {
+          "signal_id": "B00_NEARUSD_1795002312",
+          "engine": "Begonya00",
+          "symbol": "NEARUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.54,
+          "holding_days": 0.1188,
+          "modeled_cost_r": 0.26238,
+          "net_modeled_r": -0.80238
+        },
+        {
+          "signal_id": "B00_BCHUSD_1794989065",
+          "engine": "Begonya00",
+          "symbol": "BCHUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.5827225,
+          "holding_days": 0.2738,
+          "modeled_cost_r": 0.26548,
+          "net_modeled_r": -0.8482
+        },
+        {
+          "signal_id": "TRW_paper_176_1794999704",
+          "engine": "Trawma",
+          "symbol": "LTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.65,
+          "holding_days": 0.5417,
+          "modeled_cost_r": 0.27083,
+          "net_modeled_r": 0.37917
+        },
+        {
+          "signal_id": "TRW_paper_182_1795075817",
+          "engine": "Trawma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0069,
+          "modeled_cost_r": 0.1701,
+          "net_modeled_r": -1.1701
+        },
+        {
+          "signal_id": "TRW_paper_183_1795076105",
+          "engine": "Trawma",
+          "symbol": "XTIUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0312,
+          "modeled_cost_r": 0.17047,
+          "net_modeled_r": 0.32953
+        },
+        {
+          "signal_id": "TRW_paper_186_1795078808",
+          "engine": "Trawma",
+          "symbol": "XBRUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.17,
+          "net_modeled_r": -1.17
+        },
+        {
+          "signal_id": "B00_LTCUSD_1795083319",
+          "engine": "Begonya00",
+          "symbol": "LTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.21,
+          "holding_days": 0.1076,
+          "modeled_cost_r": 0.26215,
+          "net_modeled_r": -0.05215
+        },
+        {
+          "signal_id": "B00_PENGUUSD_1795164321",
+          "engine": "Begonya00",
+          "symbol": "PENGUUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.102173,
+          "holding_days": 0.023,
+          "modeled_cost_r": 0.26046,
+          "net_modeled_r": -1.36263
+        },
+        {
+          "signal_id": "B00_OPUSD_1795161622",
+          "engine": "Begonya00",
+          "symbol": "OPUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.092531,
+          "holding_days": 0.1705,
+          "modeled_cost_r": 0.26341,
+          "net_modeled_r": -1.35594
+        },
+        {
+          "signal_id": "B00_UNIUSD_1795267168",
+          "engine": "Begonya00",
+          "symbol": "UNIUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.287547,
+          "holding_days": 0.0053,
+          "modeled_cost_r": 0.26011,
+          "net_modeled_r": -1.54765
+        },
+        {
+          "signal_id": "B00_AVAXUSD_1795267172",
+          "engine": "Begonya00",
+          "symbol": "AVAXUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.370909,
+          "holding_days": 0.0107,
+          "modeled_cost_r": 0.26021,
+          "net_modeled_r": -1.63112
+        },
+        {
+          "signal_id": "B00_NEARUSD_1795438950",
+          "engine": "Begonya00",
+          "symbol": "NEARUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.54,
+          "holding_days": 0.0161,
+          "modeled_cost_r": 0.26032,
+          "net_modeled_r": -0.80032
+        },
+        {
+          "signal_id": "B00_RENDERUSD_1795439026",
+          "engine": "Begonya00",
+          "symbol": "RENDERUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.5222825,
+          "holding_days": 0.0362,
+          "modeled_cost_r": 0.26072,
+          "net_modeled_r": -0.78301
+        },
+        {
+          "signal_id": "B00_AAVEUSD_1795439064",
+          "engine": "Begonya00",
+          "symbol": "AAVEUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.5931915,
+          "holding_days": 0.0358,
+          "modeled_cost_r": 0.26072,
+          "net_modeled_r": -0.85391
+        },
+        {
+          "signal_id": "B00_PENDLEUSD_1795440635",
+          "engine": "Begonya00",
+          "symbol": "PENDLEUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -0.578467,
+          "holding_days": 0.0179,
+          "modeled_cost_r": 0.26036,
+          "net_modeled_r": -0.83883
+        },
+        {
+          "signal_id": "TRW_paper_214_1795528822",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.5,
+          "holding_days": 1.1667,
+          "modeled_cost_r": 0.28333,
+          "net_modeled_r": 0.21667
+        },
+        {
+          "signal_id": "TRW_paper_215_1795528823",
+          "engine": "Trawma",
+          "symbol": "SOLUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.5,
+          "holding_days": 1.1667,
+          "modeled_cost_r": 0.28333,
+          "net_modeled_r": 0.21667
+        },
+        {
+          "signal_id": "B00_XMRUSD_1795623310",
+          "engine": "Begonya00",
+          "symbol": "XMRUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.3818115,
+          "holding_days": 0.328,
+          "modeled_cost_r": 0.26656,
+          "net_modeled_r": 0.11525
+        },
+        {
+          "signal_id": "B00_CRVUSD_1795771824",
+          "engine": "Begonya00",
+          "symbol": "CRVUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.995,
+          "holding_days": 0.218,
+          "modeled_cost_r": 0.26436,
+          "net_modeled_r": 1.73064
+        },
+        {
+          "signal_id": "B00_PENDLEUSD_1795769111",
+          "engine": "Begonya00",
+          "symbol": "PENDLEUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 1.681026,
+          "holding_days": 0.2678,
+          "modeled_cost_r": 0.26536,
+          "net_modeled_r": 1.41567
+        },
+        {
+          "signal_id": "TRW_paper_228_1795791612",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.26083,
+          "net_modeled_r": -1.26083
+        },
+        {
+          "signal_id": "TRW_paper_229_1795799711",
+          "engine": "Trawma",
+          "symbol": "CADJPY",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.1562,
+          "modeled_cost_r": 0.12156,
+          "net_modeled_r": 0.37844
+        },
+        {
+          "signal_id": "TRW_paper_233_1795874420",
+          "engine": "Trawma",
+          "symbol": "BTCUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.875,
+          "modeled_cost_r": 0.2775,
+          "net_modeled_r": 0.2225
+        },
+        {
+          "signal_id": "TRW_paper_234_1795874425",
+          "engine": "Trawma",
+          "symbol": "SUIUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.9583,
+          "modeled_cost_r": 0.27917,
+          "net_modeled_r": 0.22083
+        },
+        {
+          "signal_id": "RDG_09c0f37af35c042adce54bf2",
+          "engine": "Reading",
+          "symbol": "LDOUSD",
+          "category": "CRYPTO",
+          "gross_effective_r": 0.6065573770491823,
+          "holding_days": 0.019,
+          "modeled_cost_r": 0.26038,
+          "net_modeled_r": 0.34618
+        },
+        {
+          "signal_id": "B00_EURCHF_1796059841",
+          "engine": "Begonya00",
+          "symbol": "EURCHF",
+          "category": "FOREX",
+          "gross_effective_r": -1.08,
+          "holding_days": 0.0169,
+          "modeled_cost_r": 0.12017,
+          "net_modeled_r": -1.20017
+        },
+        {
+          "signal_id": "RDG_7f636411380f6f458a3a544c",
+          "engine": "Reading",
+          "symbol": "GBPAUD",
+          "category": "FOREX",
+          "gross_effective_r": -1.0300751879699537,
+          "holding_days": 0.0155,
+          "modeled_cost_r": 0.12016,
+          "net_modeled_r": -1.15023
+        },
+        {
+          "signal_id": "TRW_paper_236_1796113818",
+          "engine": "Trawma",
+          "symbol": "CADCHF",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": 0.3799
+        },
+        {
+          "signal_id": "TRW_paper_239_1796115812",
+          "engine": "Trawma",
+          "symbol": "EURNZD",
+          "category": "FOREX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": -1.1201
+        },
+        {
+          "signal_id": "TRW_paper_290_1796201116",
+          "engine": "Trawma",
+          "symbol": "XAUUSD",
+          "category": "COMMODITY",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0069,
+          "modeled_cost_r": 0.1701,
+          "net_modeled_r": 0.3299
+        },
+        {
+          "signal_id": "TRW_paper_298_1796202016",
+          "engine": "Trawma",
+          "symbol": "EURCHF",
+          "category": "FOREX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0104,
+          "modeled_cost_r": 0.1201,
+          "net_modeled_r": -1.1201
+        },
+        {
+          "signal_id": "TRW_paper_291_1796201116",
+          "engine": "Trawma",
+          "symbol": "XPDUSD",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0417,
+          "modeled_cost_r": 0.12042,
+          "net_modeled_r": 0.37958
+        },
+        {
+          "signal_id": "TRW_paper_303_1796207409",
+          "engine": "Trawma",
+          "symbol": "GBPUSD",
+          "category": "FOREX",
+          "gross_effective_r": 0.5,
+          "holding_days": 0.0521,
+          "modeled_cost_r": 0.12052,
+          "net_modeled_r": 0.37948
+        },
+        {
+          "signal_id": "TRW_paper_304_1796212820",
+          "engine": "Trawma",
+          "symbol": "USDCAD",
+          "category": "FOREX",
+          "gross_effective_r": -1.0,
+          "holding_days": 0.0,
+          "modeled_cost_r": 0.12,
+          "net_modeled_r": -1.12
+        }
+      ]
+    }
+  }
+}

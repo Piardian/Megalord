@@ -22,6 +22,8 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[2]
 ENGINES = ('Trawma', 'Pragma', 'Stigma', 'ChecklistTrigger')
 MINUTES = {'M1': 1, 'M5': 5, 'M15': 15, 'H1': 60, 'H4': 240}
+CLOCK_WITNESS_SYMBOLS = ('EURUSD','GBPUSD','USDCHF','USDCAD','EURAUD','AUDJPY',
+                         'XAUUSD','XPTUSD','US30','BTCUSD')
 
 
 def now(): return datetime.now(timezone.utc)
@@ -60,8 +62,10 @@ class ReadOnlyBars:
     def __exit__(self, *a): pass
 
     def rates(self, symbol, tf, count=350):
-        from megalord.research.broker_clock import observed_offset_seconds
-        offset = observed_offset_seconds(self.mt5)
+        from megalord.research.broker_clock import observed_server_offset_seconds
+        observed_at = pd.Timestamp.now(tz='UTC')
+        offset = observed_server_offset_seconds(self.mt5, symbols=(symbol,*CLOCK_WITNESS_SYMBOLS),
+            now=observed_at, max_age_seconds=120)
         for attempt in range(3):
             # First MT5 history request may return an old terminal cache while
             # asynchronously starting synchronization. Retry read-only; never
@@ -101,8 +105,8 @@ def emit(home, engine, symbol, side, origin, entry, stop, tp1, tp2, sub, metadat
         entry_price=float(entry), sl_price=float(stop), tp1_price=float(tp1), tp2_price=float(tp2),
         sub_strategy=sub, metadata=metadata or {}, broker_fill_verified=False)
     # The append-only publication is deduplicated across worker restarts.
-    from megalord.research.forward_stream import SPECS
-    file = home/('intents.jsonl' if norm in SPECS[engine][1] else 'excluded_intents.jsonl')
+    from megalord.research.forward_stream import symbol_allowed
+    file = home/('intents.jsonl' if symbol_allowed(engine,norm) else 'excluded_intents.jsonl')
     existing = {json.loads(line)['signal_id'] for line in file.read_text(encoding='utf-8').splitlines()} if file.exists() else set()
     if row['signal_id'] not in existing: append(file, row)
 
@@ -133,6 +137,32 @@ def setup_engine(engine, home, client):
                 observed_at=now().isoformat(),file=str(file.relative_to(home)),sha256=sha256(file.read_bytes()).hexdigest()))
             return frame
         bn.rates=rates
+        policy=json.loads((ROOT/'config/megalord_config.json').read_text(encoding='utf-8'))
+        configured=policy.get('allocator',{}).get('engine_allowed_symbols',{}).get('Trawma',[])
+        profile_symbols=None
+        profile_path=os.environ.get('MEGALORD_RESEARCH_PROFILE')
+        if profile_path:
+            profile=json.loads(Path(profile_path).expanduser().resolve().read_text(encoding='utf-8'))
+            if str(profile.get('engine','')).strip()=='Trawma':
+                profile_symbols=set()
+                for value in profile.get('symbols',[]):
+                    normalized=str(value).upper().replace('/','').replace('-','').replace('_','')
+                    if normalized in ('DOGUSD','DOGEUSD','DOGEUSDT'):
+                        normalized='DOGEUSDT'
+                    elif normalized.endswith('USD'):
+                        normalized=normalized[:-3]+'USDT'
+                    profile_symbols.add(normalized)
+        crypto_symbols=[]
+        for value in sorted(configured):
+            symbol=str(value).upper().replace('/','').replace('-','').replace('_','')
+            if symbol in ('DOGUSD','DOGEUSD','DOGEUSDT'):
+                symbol='DOGEUSDT'
+            elif symbol.endswith('USD'):
+                symbol=symbol[:-3]+'USDT'
+            if symbol.endswith('USDT') and symbol not in crypto_symbols:
+                crypto_symbols.append(symbol)
+        if profile_symbols:
+            crypto_symbols=[symbol for symbol in crypto_symbols if symbol in profile_symbols]
         def publish(sig):
             if sig is None:return
             emit(home,engine,sig.symbol,sig.side,
@@ -142,11 +172,10 @@ def setup_engine(engine, home, client):
                       macro_bias=sig.macro_bias,native_signal=asdict(sig)))
         def cycle():
             emitted = []
-            for symbol in native.mt5_watch_symbols():
-                sig = scanner.scan_mt5_symbol(client, symbol, macro_required=True)
-                if sig: publish(sig);emitted.append(sig)
+            if not crypto_symbols:
+                raise ValueError('Megalord Trawma crypto scope is empty')
             btc = filter_closed_bars(bn.rates('BTCUSDT','H1',150), 'H1')
-            for symbol in ['BTCUSDT','SOLUSDT','DOGEUSDT','XRPUSDT']:
+            for symbol in crypto_symbols:
                 sig = scanner.scan_crypto_symbol(bn, symbol, btc_frame=None if symbol=='BTCUSDT' else btc)
                 if sig: publish(sig);emitted.append(sig)
             return dict(signals=len(emitted), last_processed_bars={str(k):str(v) for k,v in scanner._last_processed_bar_time.items()})
@@ -189,12 +218,21 @@ def setup_engine(engine, home, client):
             return frame
         native.fetch_binance=binance
         tracker = LivePositionTracker(home/'positions.json', LivePerformanceTracker(home/'native_model_performance.json'))
+        from megalord.firewall.risk_firewall import MegalordRiskFirewall
+        policy=json.loads((ROOT/'config/megalord_config.json').read_text(encoding='utf-8'))
+        allowed_categories=set(policy.get('allocator',{}).get('engine_allowed_categories',{}).get('Stigma',[]))
+        whitelist_data=json.loads((project/'reports/whitelist.json').read_text(encoding='utf-8'))
+        scoped_strategies=[st for st in whitelist_data.get('whitelisted_strategies',[])
+            if MegalordRiskFirewall.resolve_asset_category(st.get('symbol','')) in allowed_categories]
+        scoped_whitelist=home/'megalord_scope_whitelist.json'
+        scoped_whitelist.write_text(json.dumps({**whitelist_data,
+            'whitelisted_strategies':scoped_strategies},indent=2),encoding='utf-8')
+        null_benchmark=SimpleNamespace(record_evaluation=lambda *a,**k:None,sync=lambda *a,**k:None)
         def cycle():
             signals, clocks = native.scan_whitelisted_strategies(
-                whitelist_file=project/'reports/whitelist.json', position_tracker=tracker,
-                send_alerts=False, verbose=False)
-            whitelist=json.loads((project/'reports/whitelist.json').read_text())['whitelisted_strategies']
-            expected={':'.join(str(st[k]).upper() for k in ('source','symbol','timeframe')) for st in whitelist}
+                whitelist_file=scoped_whitelist, position_tracker=tracker,
+                send_alerts=False, verbose=False, benchmark_recorder=null_benchmark)
+            expected={':'.join(str(st[k]).upper() for k in ('source','symbol','timeframe')) for st in scoped_strategies}
             if set(clocks)!=expected:raise ValueError('Stigma missing source clocks: '+str(expected-set(clocks)))
             for s in signals:
                 emit(home,engine,s['symbol'],s['side'],
@@ -235,10 +273,19 @@ def main():
     lock.seek(0)
     msvcrt.locking(lock.fileno(),msvcrt.LK_NBLCK,1)
     import MetaTrader5 as mt5
-    if not mt5.initialize(): raise RuntimeError('Attached MT5 unavailable')
+    cfg=json.loads((ROOT/'config/megalord_config.json').read_text(encoding='utf-8'))
+    mt5_cfg=cfg.get('mt5_execution',{})
+    if not mt5_cfg.get('terminal_path') or not mt5.initialize(path=mt5_cfg['terminal_path']):
+        raise RuntimeError('Configured MT5 terminal unavailable')
     pinned=mt5.account_info()
+    if (pinned is None or int(pinned.login)!=int(cfg.get('target_account') or 0) or
+            str(pinned.server)!=str(mt5_cfg.get('server') or '') or
+            int(pinned.trade_mode)!=int(mt5.ACCOUNT_TRADE_MODE_DEMO)):
+        mt5.shutdown()
+        raise RuntimeError('Configured demo login/server/type mismatch')
     for method in ['order_send','order_check','login','symbol_select']:
-        setattr(mt5,method,forbidden)
+        if hasattr(mt5,method):setattr(mt5,method,forbidden)
+    if hasattr(mt5,'order_send_async'):setattr(mt5,'order_send_async',forbidden)
     # Prevent accidental notifications even if a native path changes later.
     import urllib.request
     native_urlopen=urllib.request.urlopen

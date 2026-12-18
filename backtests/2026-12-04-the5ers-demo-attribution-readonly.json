@@ -1,0 +1,953 @@
+{
+  "classification": "READ_ONLY_THE5ERS_DEMO_DEAL_ATTRIBUTION",
+  "as_of_utc": "2026-12-04T08:02:07.203197+00:00",
+  "broker_server": "FivePercentOnline-Real",
+  "trade_mode": "DEMO",
+  "account_login_matches_project_config": false,
+  "broker_server_matches_project_config": false,
+  "date_window_utc": {
+    "from": "2026-09-04T00:00:00+00:00",
+    "through_exclusive": "2026-12-05T00:00:00+00:00"
+  },
+  "broker_deal_count": 217,
+  "broker_position_groups": 95,
+  "broker_closed_position_groups": 95,
+  "broker_all_trade_cash_usd": {
+    "gross_usd": -64.47,
+    "commission_usd": -206.61,
+    "swap_usd": -113.48,
+    "fee_usd": 0.0,
+    "net_usd": -384.56
+  },
+  "megalord_magic_202699_net_usd": -165.37,
+  "broker_by_magic_comment": [
+    {
+      "magic": 202604,
+      "comment_prefix": "Trawma_ABSORPTI",
+      "positions": 2,
+      "closed_positions": 2,
+      "gross_usd": -136.86,
+      "commission_usd": -4.66,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -141.52
+    },
+    {
+      "magic": 0,
+      "comment_prefix": "",
+      "positions": 9,
+      "closed_positions": 9,
+      "gross_usd": -19.18,
+      "commission_usd": -31.1,
+      "swap_usd": -12.56,
+      "fee_usd": 0.0,
+      "net_usd": -62.84
+    },
+    {
+      "magic": 2022052714,
+      "comment_prefix": "",
+      "positions": 57,
+      "closed_positions": 57,
+      "gross_usd": 189.3,
+      "commission_usd": -140.9,
+      "swap_usd": -99.99,
+      "fee_usd": 0.0,
+      "net_usd": -51.59
+    },
+    {
+      "magic": 202699,
+      "comment_prefix": "MGL_Checkl_L1",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -30.78,
+      "commission_usd": -3.24,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -34.02
+    },
+    {
+      "magic": 202699,
+      "comment_prefix": "MGL_Stigma_L1",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -32.44,
+      "commission_usd": 0.0,
+      "swap_usd": -0.48,
+      "fee_usd": 0.0,
+      "net_usd": -32.92
+    },
+    {
+      "magic": 202699,
+      "comment_prefix": "MGL_Checkl_L2",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -28.76,
+      "commission_usd": -3.24,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -32.0
+    },
+    {
+      "magic": 202699,
+      "comment_prefix": "MGL_Stigma_L2",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -30.11,
+      "commission_usd": 0.0,
+      "swap_usd": -0.45,
+      "fee_usd": 0.0,
+      "net_usd": -30.56
+    },
+    {
+      "magic": 26102302,
+      "comment_prefix": "TWdemo_26102302",
+      "positions": 5,
+      "closed_positions": 5,
+      "gross_usd": -25.58,
+      "commission_usd": -3.79,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -29.37
+    },
+    {
+      "magic": 202699,
+      "comment_prefix": "MGL_Begony_L2",
+      "positions": 3,
+      "closed_positions": 3,
+      "gross_usd": -20.84,
+      "commission_usd": -1.4,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -22.24
+    },
+    {
+      "magic": 202699,
+      "comment_prefix": "MGL_Begony_L1",
+      "positions": 3,
+      "closed_positions": 3,
+      "gross_usd": -10.67,
+      "commission_usd": -1.36,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -12.03
+    },
+    {
+      "magic": 26102304,
+      "comment_prefix": "TWdemo_26102304",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -2.16,
+      "commission_usd": -1.13,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -3.29
+    },
+    {
+      "magic": 202699,
+      "comment_prefix": "MGL_Begonya00",
+      "positions": 2,
+      "closed_positions": 2,
+      "gross_usd": 2.52,
+      "commission_usd": -4.12,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -1.6
+    },
+    {
+      "magic": 202604,
+      "comment_prefix": "Trawma_CVD_MOME",
+      "positions": 9,
+      "closed_positions": 9,
+      "gross_usd": 81.09,
+      "commission_usd": -11.67,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": 69.42
+    }
+  ],
+  "broker_by_magic_comment_symbol": [
+    {
+      "magic": 2022052714,
+      "comment_prefix": "",
+      "symbol": "SOLUSD",
+      "positions": 5,
+      "closed_positions": 5,
+      "gross_usd": -114.81,
+      "commission_usd": -14.0,
+      "swap_usd": -71.0,
+      "fee_usd": 0.0,
+      "net_usd": -199.81
+    },
+    {
+      "magic": 2022052714,
+      "comment_prefix": "",
+      "symbol": "USDJPY",
+      "positions": 4,
+      "closed_positions": 4,
+      "gross_usd": -125.21,
+      "commission_usd": -8.92,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -134.13
+    },
+    {
+      "magic": 2022052714,
+      "comment_prefix": "",
+      "symbol": "CHFJPY",
+      "positions": 4,
+      "closed_positions": 4,
+      "gross_usd": -115.64,
+      "commission_usd": -14.96,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -130.6
+    },
+    {
+      "magic": 202604,
+      "comment_prefix": "Trawma_ABSORPTI",
+      "symbol": "XPDUSD",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -128.26,
+      "commission_usd": -0.22,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -128.48
+    },
+    {
+      "magic": 2022052714,
+      "comment_prefix": "",
+      "symbol": "ETHUSD",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -99.89,
+      "commission_usd": -6.99,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -106.88
+    },
+    {
+      "magic": 0,
+      "comment_prefix": "",
+      "symbol": "SOLUSD",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -94.3,
+      "commission_usd": -12.18,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -106.48
+    },
+    {
+      "magic": 0,
+      "comment_prefix": "",
+      "symbol": "BTCUSD",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -96.88,
+      "commission_usd": -2.93,
+      "swap_usd": -5.5,
+      "fee_usd": 0.0,
+      "net_usd": -105.31
+    },
+    {
+      "magic": 2022052714,
+      "comment_prefix": "",
+      "symbol": "EURAUD",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -98.15,
+      "commission_usd": -3.32,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -101.47
+    },
+    {
+      "magic": 0,
+      "comment_prefix": "",
+      "symbol": "AUDCHF",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -95.89,
+      "commission_usd": -2.6,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -98.49
+    },
+    {
+      "magic": 2022052714,
+      "comment_prefix": "",
+      "symbol": "XAUUSD",
+      "positions": 9,
+      "closed_positions": 9,
+      "gross_usd": -73.3,
+      "commission_usd": -3.16,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -76.46
+    },
+    {
+      "magic": 2022052714,
+      "comment_prefix": "",
+      "symbol": "AUDJPY",
+      "positions": 11,
+      "closed_positions": 11,
+      "gross_usd": -30.67,
+      "commission_usd": -20.72,
+      "swap_usd": -6.88,
+      "fee_usd": 0.0,
+      "net_usd": -58.27
+    },
+    {
+      "magic": 202699,
+      "comment_prefix": "MGL_Begonya00",
+      "symbol": "GBPCHF",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -49.74,
+      "commission_usd": -1.44,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -51.18
+    },
+    {
+      "magic": 2022052714,
+      "comment_prefix": "",
+      "symbol": "USDCHF",
+      "positions": 6,
+      "closed_positions": 6,
+      "gross_usd": -28.09,
+      "commission_usd": -17.76,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -45.85
+    },
+    {
+      "magic": 202699,
+      "comment_prefix": "MGL_Checkl_L1",
+      "symbol": "USDJPY",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -30.78,
+      "commission_usd": -3.24,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -34.02
+    },
+    {
+      "magic": 202699,
+      "comment_prefix": "MGL_Stigma_L1",
+      "symbol": "NAS100",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -32.44,
+      "commission_usd": 0.0,
+      "swap_usd": -0.48,
+      "fee_usd": 0.0,
+      "net_usd": -32.92
+    },
+    {
+      "magic": 202699,
+      "comment_prefix": "MGL_Checkl_L2",
+      "symbol": "USDJPY",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -28.76,
+      "commission_usd": -3.24,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -32.0
+    },
+    {
+      "magic": 202699,
+      "comment_prefix": "MGL_Stigma_L2",
+      "symbol": "NAS100",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -30.11,
+      "commission_usd": 0.0,
+      "swap_usd": -0.45,
+      "fee_usd": 0.0,
+      "net_usd": -30.56
+    },
+    {
+      "magic": 26102302,
+      "comment_prefix": "TWdemo_26102302",
+      "symbol": "SOLUSD",
+      "positions": 5,
+      "closed_positions": 5,
+      "gross_usd": -25.58,
+      "commission_usd": -3.79,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -29.37
+    },
+    {
+      "magic": 202699,
+      "comment_prefix": "MGL_Begony_L2",
+      "symbol": "CADJPY",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -25.14,
+      "commission_usd": -1.0,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -26.14
+    },
+    {
+      "magic": 202699,
+      "comment_prefix": "MGL_Begony_L1",
+      "symbol": "CADJPY",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -24.13,
+      "commission_usd": -0.96,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -25.09
+    },
+    {
+      "magic": 202604,
+      "comment_prefix": "Trawma_ABSORPTI",
+      "symbol": "XTIUSD",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -8.6,
+      "commission_usd": -4.44,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -13.04
+    },
+    {
+      "magic": 0,
+      "comment_prefix": "",
+      "symbol": "USDJPY",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -3.91,
+      "commission_usd": -0.8,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -4.71
+    },
+    {
+      "magic": 202604,
+      "comment_prefix": "Trawma_CVD_MOME",
+      "symbol": "BTCUSD",
+      "positions": 2,
+      "closed_positions": 2,
+      "gross_usd": 0.26,
+      "commission_usd": -3.8,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -3.54
+    },
+    {
+      "magic": 26102304,
+      "comment_prefix": "TWdemo_26102304",
+      "symbol": "SOLUSD",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -2.16,
+      "commission_usd": -1.13,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -3.29
+    },
+    {
+      "magic": 2022052714,
+      "comment_prefix": "",
+      "symbol": "XRPUSD",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -1.34,
+      "commission_usd": -0.06,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -1.4
+    },
+    {
+      "magic": 202604,
+      "comment_prefix": "Trawma_CVD_MOME",
+      "symbol": "SOLUSD",
+      "positions": 2,
+      "closed_positions": 2,
+      "gross_usd": 1.71,
+      "commission_usd": -2.42,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -0.71
+    },
+    {
+      "magic": 202604,
+      "comment_prefix": "Trawma_CVD_MOME",
+      "symbol": "DOGUSD",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -0.6,
+      "commission_usd": 0.0,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -0.6
+    },
+    {
+      "magic": 202604,
+      "comment_prefix": "Trawma_CVD_MOME",
+      "symbol": "XRPUSD",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": -0.17,
+      "commission_usd": -0.06,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -0.23
+    },
+    {
+      "magic": 202699,
+      "comment_prefix": "MGL_Begony_L2",
+      "symbol": "CHFJPY",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": 0.3,
+      "commission_usd": -0.32,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": -0.02
+    },
+    {
+      "magic": 202699,
+      "comment_prefix": "MGL_Begony_L1",
+      "symbol": "CHFJPY",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": 0.51,
+      "commission_usd": -0.32,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": 0.19
+    },
+    {
+      "magic": 202699,
+      "comment_prefix": "MGL_Begony_L2",
+      "symbol": "XAUUSD",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": 4.0,
+      "commission_usd": -0.08,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": 3.92
+    },
+    {
+      "magic": 202604,
+      "comment_prefix": "Trawma_CVD_MOME",
+      "symbol": "ETHUSD",
+      "positions": 2,
+      "closed_positions": 2,
+      "gross_usd": 8.53,
+      "commission_usd": -2.57,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": 5.96
+    },
+    {
+      "magic": 0,
+      "comment_prefix": "",
+      "symbol": "XAUUSD",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": 10.03,
+      "commission_usd": -0.08,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": 9.95
+    },
+    {
+      "magic": 202699,
+      "comment_prefix": "MGL_Begony_L1",
+      "symbol": "XAUUSD",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": 12.95,
+      "commission_usd": -0.08,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": 12.87
+    },
+    {
+      "magic": 2022052714,
+      "comment_prefix": "",
+      "symbol": "EURJPY",
+      "positions": 3,
+      "closed_positions": 3,
+      "gross_usd": 26.12,
+      "commission_usd": -9.16,
+      "swap_usd": -1.46,
+      "fee_usd": 0.0,
+      "net_usd": 15.5
+    },
+    {
+      "magic": 2022052714,
+      "comment_prefix": "",
+      "symbol": "BTCUSD",
+      "positions": 4,
+      "closed_positions": 4,
+      "gross_usd": 63.13,
+      "commission_usd": -18.77,
+      "swap_usd": -15.61,
+      "fee_usd": 0.0,
+      "net_usd": 28.75
+    },
+    {
+      "magic": 202699,
+      "comment_prefix": "MGL_Begonya00",
+      "symbol": "EURUSD",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": 52.26,
+      "commission_usd": -2.68,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": 49.58
+    },
+    {
+      "magic": 202604,
+      "comment_prefix": "Trawma_CVD_MOME",
+      "symbol": "LTCUSD",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": 71.36,
+      "commission_usd": -2.82,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": 68.54
+    },
+    {
+      "magic": 2022052714,
+      "comment_prefix": "",
+      "symbol": "GBPJPY",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": 71.03,
+      "commission_usd": -1.52,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": 69.51
+    },
+    {
+      "magic": 2022052714,
+      "comment_prefix": "",
+      "symbol": "GBPUSD",
+      "positions": 4,
+      "closed_positions": 4,
+      "gross_usd": 84.74,
+      "commission_usd": -4.32,
+      "swap_usd": -5.04,
+      "fee_usd": 0.0,
+      "net_usd": 75.38
+    },
+    {
+      "magic": 0,
+      "comment_prefix": "",
+      "symbol": "AUDJPY",
+      "positions": 3,
+      "closed_positions": 3,
+      "gross_usd": 107.92,
+      "commission_usd": -10.32,
+      "swap_usd": -7.06,
+      "fee_usd": 0.0,
+      "net_usd": 90.54
+    },
+    {
+      "magic": 0,
+      "comment_prefix": "",
+      "symbol": "LTCUSD",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": 153.85,
+      "commission_usd": -2.19,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": 151.66
+    },
+    {
+      "magic": 2022052714,
+      "comment_prefix": "",
+      "symbol": "EURUSD",
+      "positions": 1,
+      "closed_positions": 1,
+      "gross_usd": 275.86,
+      "commission_usd": -4.12,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": 271.74
+    },
+    {
+      "magic": 2022052714,
+      "comment_prefix": "",
+      "symbol": "USDCAD",
+      "positions": 2,
+      "closed_positions": 2,
+      "gross_usd": 355.52,
+      "commission_usd": -13.12,
+      "swap_usd": 0.0,
+      "fee_usd": 0.0,
+      "net_usd": 342.4
+    }
+  ],
+  "begonya_classic_journal": {
+    "total_records": 60,
+    "structured_json_records": 53,
+    "markdown_records_after_structured_snapshot": 7,
+    "closed_outcome_records": 40,
+    "positive_r_records": 24,
+    "negative_r_records": 16,
+    "project_journal_r": 21.54,
+    "project_journal_usd": 12167.25,
+    "gross_profit_r": 32.31,
+    "gross_loss_r": 10.77,
+    "profit_factor": 3.0,
+    "win_rate": 0.6,
+    "mean_r_per_entered_close": 0.5385,
+    "median_r_per_entered_close": 0.5,
+    "net_r_without_top_three_winners": 10.37,
+    "top_three_share_of_gross_profit": 0.3457,
+    "by_signal_month": {
+      "2026-09": {
+        "trades": 21,
+        "positive": 10,
+        "negative": 11,
+        "net_r": 13.705
+      },
+      "2026-10": {
+        "trades": 12,
+        "positive": 8,
+        "negative": 4,
+        "net_r": 5.435
+      },
+      "2026-11": {
+        "trades": 7,
+        "positive": 6,
+        "negative": 1,
+        "net_r": 2.4
+      }
+    },
+    "by_asset_class": {
+      "CRYPTO": {
+        "trades": 13,
+        "positive": 6,
+        "negative": 7,
+        "gross_profit_r": 6.83,
+        "gross_loss_r": 5.36,
+        "net_r": 1.47,
+        "by_signal_month": {
+          "2026-09": {
+            "trades": 9,
+            "net_r": 0.53
+          },
+          "2026-10": {
+            "trades": 3,
+            "net_r": 0.44
+          },
+          "2026-11": {
+            "trades": 1,
+            "net_r": 0.5
+          }
+        },
+        "profit_factor": 1.2743,
+        "win_rate": 0.4615,
+        "net_r_without_top_three_winners": -3.93
+      },
+      "FX": {
+        "trades": 26,
+        "positive": 18,
+        "negative": 8,
+        "gross_profit_r": 25.48,
+        "gross_loss_r": 4.61,
+        "net_r": 20.87,
+        "by_signal_month": {
+          "2026-09": {
+            "trades": 12,
+            "net_r": 13.175
+          },
+          "2026-10": {
+            "trades": 8,
+            "net_r": 5.795
+          },
+          "2026-11": {
+            "trades": 6,
+            "net_r": 1.9
+          }
+        },
+        "profit_factor": 5.5271,
+        "win_rate": 0.6923,
+        "net_r_without_top_three_winners": 10.1
+      },
+      "COMMODITY": {
+        "trades": 1,
+        "positive": 0,
+        "negative": 1,
+        "gross_profit_r": 0.0,
+        "gross_loss_r": 0.8,
+        "net_r": -0.8,
+        "by_signal_month": {
+          "2026-10": {
+            "trades": 1,
+            "net_r": -0.8
+          }
+        },
+        "profit_factor": 0.0,
+        "win_rate": 0.0,
+        "net_r_without_top_three_winners": -0.8
+      }
+    },
+    "no_entry_signal_records": 20,
+    "previously_pending_resolved_as_no_entry_by_markdown": 1,
+    "unresolved_signal_records": 0,
+    "markdown_entries_without_execution": 1,
+    "first_closed_signal_utc": "2026-09-05T09:15:00Z",
+    "last_closed_signal_utc": "2026-11-18T13:03:00Z",
+    "closed_rows_with_explicit_broker_ticket": 0
+  },
+  "classic_symbol_side_time_scan": {
+    "method": "exact_symbol_and_direction; +/-90 minutes; MT5 epochs tested with 0, +2h, +3h offsets",
+    "candidate_count": 2,
+    "matches": [
+      {
+        "record_id": "BG-20261104-003",
+        "journal_symbol": "USDCHF",
+        "journal_side": "SHORT",
+        "journal_time_utc": "2026-11-04T15:01:00Z",
+        "delta_minutes": 66.2,
+        "tested_offset_seconds": 10800,
+        "broker_entry_ticket": 436936142,
+        "broker_position_id": 625141382,
+        "broker_magic": 2022052714,
+        "broker_comment": "",
+        "broker_entry_volume": 0.45,
+        "broker_entry_price": 0.8168,
+        "broker_position_details": {
+          "entry_time_epoch": 1793819235,
+          "exit_time_epoch": 1793821997,
+          "entry_price": 0.8168,
+          "last_deal_price": 0.8168,
+          "entry_volume": 0.45,
+          "deal_count": 3,
+          "deals": [
+            {
+              "ticket": 436936142,
+              "entry_code": 0,
+              "type_code": 1,
+              "time_utc": "2026-11-04T19:07:15+00:00",
+              "volume": 0.45,
+              "price": 0.8168,
+              "profit_usd": 0.0,
+              "commission_usd": -1.8,
+              "swap_usd": 0.0,
+              "fee_usd": 0.0,
+              "comment": ""
+            },
+            {
+              "ticket": 436942508,
+              "entry_code": 1,
+              "type_code": 0,
+              "time_utc": "2026-11-04T19:28:31+00:00",
+              "volume": 0.22,
+              "price": 0.81646,
+              "profit_usd": 9.16,
+              "commission_usd": 0.0,
+              "swap_usd": 0.0,
+              "fee_usd": 0.0,
+              "comment": ""
+            },
+            {
+              "ticket": 436947733,
+              "entry_code": 1,
+              "type_code": 0,
+              "time_utc": "2026-11-04T19:53:17+00:00",
+              "volume": 0.23,
+              "price": 0.8168,
+              "profit_usd": 0.0,
+              "commission_usd": 0.0,
+              "swap_usd": 0.0,
+              "fee_usd": 0.0,
+              "comment": "[sl 0.81680]"
+            }
+          ]
+        },
+        "broker_net_cash_usd_for_position": 7.36
+      },
+      {
+        "record_id": "BG-20261118-001",
+        "journal_symbol": "EURJPY",
+        "journal_side": "SHORT",
+        "journal_time_utc": "2026-11-18T13:03:00Z",
+        "delta_minutes": 40.7,
+        "tested_offset_seconds": 10800,
+        "broker_entry_ticket": 442132507,
+        "broker_position_id": 630979141,
+        "broker_magic": 2022052714,
+        "broker_comment": "",
+        "broker_entry_volume": 1.52,
+        "broker_entry_price": 174.812,
+        "broker_position_details": {
+          "entry_time_epoch": 1795020220,
+          "exit_time_epoch": 1795022155,
+          "entry_price": 174.812,
+          "last_deal_price": 174.81,
+          "entry_volume": 1.52,
+          "deal_count": 3,
+          "deals": [
+            {
+              "ticket": 442132507,
+              "entry_code": 0,
+              "type_code": 1,
+              "time_utc": "2026-11-18T16:43:40+00:00",
+              "volume": 1.52,
+              "price": 174.812,
+              "profit_usd": 0.0,
+              "commission_usd": -6.08,
+              "swap_usd": 0.0,
+              "fee_usd": 0.0,
+              "comment": ""
+            },
+            {
+              "ticket": 442165941,
+              "entry_code": 1,
+              "type_code": 0,
+              "time_utc": "2026-11-18T17:08:05+00:00",
+              "volume": 0.75,
+              "price": 174.707,
+              "profit_usd": 49.47,
+              "commission_usd": 0.0,
+              "swap_usd": 0.0,
+              "fee_usd": 0.0,
+              "comment": ""
+            },
+            {
+              "ticket": 442174767,
+              "entry_code": 1,
+              "type_code": 0,
+              "time_utc": "2026-11-18T17:15:55+00:00",
+              "volume": 0.77,
+              "price": 174.81,
+              "profit_usd": 0.97,
+              "commission_usd": 0.0,
+              "swap_usd": 0.0,
+              "fee_usd": 0.0,
+              "comment": "[sl 174.810]"
+            }
+          ]
+        },
+        "broker_net_cash_usd_for_position": 44.36
+      }
+    ],
+    "interpretation": "A candidate is only a screening hit, not attribution. There are no explicit broker tickets in these journal rows."
+  },
+  "source_sha256": {
+    "classic_benchmark_records": "3018424fbdc0fd467906fc536bd33b6219ecbeb1cff16895a5f4a4ea3ee7969a",
+    "classic_markdown_journal": "582d270dff3ac2391beb807c79efa45a62616bf7bc64c8fbf1cdd3a4e907122b",
+    "megalord_config": "47987bb9121435a73af76741f212932c7c7f9eadb829dba3007b32ea2b3766f2"
+  },
+  "orders_sent": 0
+}

@@ -1,0 +1,181 @@
+{
+  "classification": "BEGONYA_CLASSIC_VS_ACTIVE_SMC_EVIDENCE_SEPARATION",
+  "generated_utc": "2026-12-04T07:52:15+00:00",
+  "classic_benchmark": {
+    "total_records": 60,
+    "entered_records": 40,
+    "positive_entries": 24,
+    "negative_entries": 16,
+    "zero_entries": 0,
+    "journal_r": 21.54,
+    "journal_usd": 12167.25,
+    "first_closed_signal_utc": "2026-09-05T09:15:00Z",
+    "last_closed_signal_utc": "2026-11-18T13:03:00Z",
+    "ticket_fields": 0,
+    "broker_cash_fields": 0,
+    "broker_reconciliation": {
+      "broker_account_matches_project_config": false,
+      "broker_server_matches_project_config": false,
+      "scanned_closed_position_groups": 95,
+      "exact_symbol_side_time_candidate_count": 2,
+      "scan_window": "exact_symbol_and_direction; +/-90 minutes; MT5 epochs tested with 0, +2h, +3h offsets",
+      "attribution_status": "ONE_HIGH_CONFIDENCE_UNCONFIRMED_EURJPY_CANDIDATE; ONE_WEAK_USDCHF_CANDIDATE",
+      "candidate_rows": [
+        {
+          "record_id": "BG-20261104-003",
+          "journal_symbol": "USDCHF",
+          "journal_side": "SHORT",
+          "journal_time_utc": "2026-11-04T15:01:00Z",
+          "delta_minutes": 66.2,
+          "broker_position_id": 625141382,
+          "broker_magic": 2022052714,
+          "broker_comment": "",
+          "broker_entry_price": 0.8168,
+          "broker_net_cash_usd_for_position": 7.36
+        },
+        {
+          "record_id": "BG-20261118-001",
+          "journal_symbol": "EURJPY",
+          "journal_side": "SHORT",
+          "journal_time_utc": "2026-11-18T13:03:00Z",
+          "delta_minutes": 40.7,
+          "broker_position_id": 630979141,
+          "broker_magic": 2022052714,
+          "broker_comment": "",
+          "broker_entry_price": 174.812,
+          "broker_net_cash_usd_for_position": 44.36,
+          "match_assessment": "HIGH_CONFIDENCE_UNCONFIRMED",
+          "assessment_evidence": "Entry time 40.7 min after signal after the +3h server offset check; same EURJPY short; fill 174.812 is inside the journal POI 174.73844-174.87311; 1.52 lot entry split into 0.75 lot partial take-profit and 0.77 lot stop near break-even; broker net after entry commission +44.36 USD.",
+          "broker_entry_ticket": 442132507,
+          "formal_link_status": "NO_JOURNAL_TICKET_OR_COMMENT"
+        }
+      ]
+    },
+    "average_recorded_r_per_entered_trade": 0.5385,
+    "conditional_break_even_all_in_cost_r_per_trade": 0.5385,
+    "cost_hurdle_interpretation": "60 Markdown signal entries update the stale 53-row JSON snapshot. 40 entered closes report +21.54R/+12,167.25 USD; 6 later closes add +3.00R. This remains operator-reported journal PnL, not ticket-linked broker cash. If reported R is before all costs, mean all-in costs must stay below 0.5385R per entered trade.",
+    "structured_json_records": 53,
+    "markdown_records_after_structured_snapshot": 7,
+    "gross_profit_r": 32.31,
+    "gross_loss_r": 10.77,
+    "profit_factor": 3.0,
+    "win_rate": 0.6,
+    "median_recorded_r_per_entered_trade": 0.5,
+    "net_r_without_top_three_winners": 10.37,
+    "top_three_share_of_gross_profit": 0.3457,
+    "by_signal_month": {
+      "2026-09": {
+        "trades": 21,
+        "positive": 10,
+        "negative": 11,
+        "net_r": 13.705
+      },
+      "2026-10": {
+        "trades": 12,
+        "positive": 8,
+        "negative": 4,
+        "net_r": 5.435
+      },
+      "2026-11": {
+        "trades": 7,
+        "positive": 6,
+        "negative": 1,
+        "net_r": 2.4
+      }
+    },
+    "no_entry_signals": 20,
+    "pending_signal_resolved_no_entry": 1,
+    "unresolved_signals": 0,
+    "conditional_cost_scenarios": {
+      "avg_cost_0_25R_net_r": 11.54,
+      "avg_cost_0_50R_net_r": 1.54,
+      "avg_cost_0_60R_net_r": -2.46,
+      "interpretation": "Hypothetical flat per-trade costs only; actual cost coverage is unavailable."
+    },
+    "journal_result_type": "OPERATOR_REPORTED_NOT_BROKER_CASH"
+  },
+  "active_smc_user_shadow_portfolio": {
+    "classification": "ACTIVE_BEGONYA_SMC_USER_SHADOW_PORTFOLIO_NOT_CLASSIC",
+    "mode": "SHADOW_PAPER_ONLY",
+    "real_broker_execution_allowed": false,
+    "risk_usd_per_trade": 100,
+    "signals_total": 4,
+    "closed": 3,
+    "open_or_waiting": 1,
+    "closed_gross_r": -3.0,
+    "closed_model_usd": -300.0,
+    "signals": [
+      {
+        "id": "EURAUD_15m_OB_1795742100000_1795743900000",
+        "symbol": "EURAUD",
+        "phase": "CLOSED",
+        "outcome": "SL",
+        "realized_r": -1,
+        "realized_model_usd": -100,
+        "entry_timestamp_ms": 1796037780000,
+        "exit_timestamp_ms": 1796040180000
+      },
+      {
+        "id": "USDCHF_15m_FVG_1796196600000_1796198400000",
+        "symbol": "USDCHF",
+        "phase": "ARMED_WAITING_TOUCH",
+        "outcome": null,
+        "realized_r": 0,
+        "realized_model_usd": 0,
+        "entry_timestamp_ms": null,
+        "exit_timestamp_ms": null
+      },
+      {
+        "id": "AUDJPY_15m_OB_1796176800000_1796178600000",
+        "symbol": "AUDJPY",
+        "phase": "CLOSED",
+        "outcome": "SL",
+        "realized_r": -1,
+        "realized_model_usd": -100,
+        "entry_timestamp_ms": 1796288520000,
+        "exit_timestamp_ms": 1796290860000
+      },
+      {
+        "id": "CADJPY_15m_OB_1796287500000_1796291100000",
+        "symbol": "CADJPY",
+        "phase": "CLOSED",
+        "outcome": "SL",
+        "realized_r": -1,
+        "realized_model_usd": -100,
+        "entry_timestamp_ms": 1796309400000,
+        "exit_timestamp_ms": 1796313300000
+      }
+    ]
+  },
+  "active_smc_lifetime_shadow_report": {
+    "classification": "SEPARATE_ACTIVE_SMC_SHADOW_COHORTS_NOT_CLASSIC",
+    "generated_at": "2026-12-04T06:19:05.423Z",
+    "accepted_cohort_summary": {
+      "signals": 28,
+      "filled": 15,
+      "wins": 1,
+      "losses": 14,
+      "gross_model_r": -12,
+      "not_a_broker_net": true
+    },
+    "promotion_status": "NOT_ESTABLISHED; shadow analytics only"
+  },
+  "sources": {
+    "C:\\Users\\piard\\.gemini\\antigravity\\scratch\\Begonya\\benchmark\\benchmark_records.json": "3018424fbdc0fd467906fc536bd33b6219ecbeb1cff16895a5f4a4ea3ee7969a",
+    "C:\\Users\\piard\\Desktop\\MegalordProject\\backtests\\2026-12-04-the5ers-demo-attribution-readonly.json": "5f5d5921c4528fc1432d624c0b644c01c8989a36d1b47257831a6d1dbf90e9c4",
+    "C:\\Users\\piard\\.gemini\\antigravity\\scratch\\Begonya\\smc_engine\\data\\user_shadow_portfolio.json": "da62fb02e1583b8c985b698e29f34f4977df43e39284161fe9a0caa587a1f28f",
+    "C:\\Users\\piard\\.gemini\\antigravity\\scratch\\Begonya\\smc_engine\\data\\shadow_analytics_report.json": "84171c91afd5340f4656fcfe3dd55a82858a756b14828a0a95d14d23a56b7f15",
+    "C:\\Users\\piard\\.gemini\\antigravity\\scratch\\Begonya\\benchmark\\BEGONYA_BENCHMARK_JOURNAL.md": "582d270dff3ac2391beb807c79efa45a62616bf7bc64c8fbf1cdd3a4e907122b"
+  },
+  "decision": "Begonya Classic is the strongest preserve-and-measure candidate in this workspace: 40 operator-reported closed entries, +21.54R, PF 3.0, all three signal months positive, and +10.37R remains after removing the top 3 winners. One EURJPY The5ers demo position is a high-confidence but unconfirmed candidate for the journal trade: same short, fill inside POI, 50% partial and BE close pattern, net +44.36 USD after commission. No ticket/comment link exists in the journal, so do not count it as formally attributed. Current Begonya orchestrator has no Classic worker; active SMC is a separate negative cohort.",
+  "active_classic_worker": {
+    "status": "NOT_PRESENT_IN_CURRENT_BEGONYA_ORCHESTRATOR",
+    "orchestrator_engines": [
+      "Macro daemon",
+      "Begonya SMC",
+      "ChecklistTrigger",
+      "Convexity shadow"
+    ],
+    "journal_last_signal_utc": "2026-11-18T13:03:00Z"
+  }
+}

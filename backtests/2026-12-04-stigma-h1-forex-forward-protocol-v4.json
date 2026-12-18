@@ -1,0 +1,138 @@
+{
+  "classification": "STIGMA_H1_FOREX_FORWARD_SHADOW_COHORT",
+  "protocol_version": 4,
+  "created_utc": "2026-12-04T06:05:06+00:00",
+  "include_entries_at_or_after_utc": "2026-12-04T06:05:06+00:00",
+  "production_changes_made": false,
+  "real_orders_enabled": false,
+  "observer": {
+    "pid": 20472,
+    "command": "run_pipeline.py --scan-whitelist --watch --interval-sec 30 --no-alerts",
+    "status_at_protocol_write": "process verified running; completed first full cycle"
+  },
+  "source": {
+    "tracker_path": "C:\\Users\\piard\\Desktop\\StigmaProject\\reports\\performance_tracker.json",
+    "tracker_sha256_at_freeze": "a50f43d760ca56c2ff47ba875eda1eaf7a4e1503bb536c7210f7ee14cc963960",
+    "whitelist_path": "C:\\Users\\piard\\Desktop\\StigmaProject\\reports\\whitelist.json",
+    "whitelist_sha256_at_freeze": "ad43fb45e5cbdfcd8ad36a1757421043f38ac4a77af2298cbeec7dc7263ed7f0",
+    "position_engine_path": "C:\\Users\\piard\\Desktop\\StigmaProject\\stigma\\position_engine.py",
+    "position_engine_sha256_at_freeze": "72940bd3fc5aa3cf30f05ebe081e44a3a9201e1924b4f4270b741b637232bffa",
+    "pipeline_path": "C:\\Users\\piard\\Desktop\\StigmaProject\\run_pipeline.py",
+    "pipeline_sha256_at_freeze": "c0697efd5e7a802bf14bf759a126055b046c29d3d13ac5e2eb0ebdd8ecb77e9c",
+    "live_positions_path": "C:\\Users\\piard\\Desktop\\StigmaProject\\reports\\live_positions.json",
+    "pending_positions_path": "C:\\Users\\piard\\Desktop\\StigmaProject\\reports\\live_positions.pending.json",
+    "live_positions_sha256_at_freeze": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "pending_positions_sha256_at_freeze": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "performance_writer_path": "C:\\Users\\piard\\Desktop\\StigmaProject\\stigma\\execution_notifier.py",
+    "performance_writer_sha256_at_freeze": "0ee11ca327276ba873b9e3f475fa04e6bdb79fa884b50d4d8eb9faab1034d763"
+  },
+  "selection": {
+    "timeframe": "H1",
+    "symbol_regex": "^[A-Z]{6}$",
+    "base_and_quote_currency_allowlist": [
+      "AUD",
+      "CAD",
+      "CHF",
+      "EUR",
+      "GBP",
+      "HKD",
+      "JPY",
+      "NOK",
+      "NZD",
+      "SEK",
+      "SGD",
+      "USD"
+    ],
+    "old_rows_counted_as_forward": false
+  },
+  "baseline_before_cutoff": {
+    "trades": 8,
+    "symbols": [
+      "CADCHF",
+      "EURAUD",
+      "EURGBP",
+      "GBPCHF",
+      "GBPJPY",
+      "USDJPY"
+    ],
+    "gross_r": 2.51,
+    "modeled_net_r": 1.53,
+    "modeled_cost_r": 0.98,
+    "net_profit_factor": 1.6169,
+    "net_r_at_1_5x_cost": 1.04,
+    "net_r_at_2x_cost": 0.55,
+    "early_four_net_r": 0.06,
+    "late_four_net_r": 1.47
+  },
+  "cost_limitations": "Fixed spread+commission+slippage proxy from Stigma whitelist/position accounting; not broker fills or cash reconciliation.",
+  "review_gate": {
+    "minimum_new_closed_trades": 50,
+    "minimum_calendar_days": 56,
+    "require_both": true,
+    "do_not_change_rules_before_review": true,
+    "review_metrics": [
+      "net_R",
+      "profit_factor",
+      "max_drawdown",
+      "1.5x_cost_stress",
+      "2x_cost_stress"
+    ]
+  },
+  "acceptance_criteria": {
+    "research_candidate_pass": [
+      "at least 50 new closed H1 FX trades after the frozen cutoff",
+      "at least 56 calendar days after the frozen cutoff",
+      "positive aggregate net_R under frozen base modeled costs",
+      "positive aggregate net_R and profit_factor > 1.10 under 1.5x modeled costs",
+      "95% lower confidence bound of mean 1.5x-cost net_R > 0 using 10000 entry-UTC-day-block bootstrap resamples with fixed seed 20261204"
+    ],
+    "report_even_if_gate_fails": [
+      "2x cost net_R and profit_factor",
+      "max_drawdown_R",
+      "worst_symbol",
+      "leave-one-symbol-out sensitivity",
+      "trade count by symbol",
+      "broker-cost coverage"
+    ],
+    "interpretation": "Pass means research candidate only; it does not establish The5ers net profitability or authorize real trading.",
+    "no_posthoc_changes": "Any rule, universe, risk, or cost change creates a new protocol and new prospective cohort."
+  },
+  "status": "SUPERSEDED_REPORTER_CORRECTION",
+  "superseded_utc": "2026-12-04T06:06:50+00:00",
+  "superseded_reason": "Forward reporter now also validates schema_version and no longer invalidates the cohort merely because open-position files change; freeze the final reporter hash.",
+  "entry_timestamp_contract": {
+    "field": "entry_time",
+    "semantics": "Timestamp attached to the next-open fill by fill_next_open; cohort filter uses entry_time, never history.time/exit_time.",
+    "timezone": "Must parse as timezone-aware UTC. Missing or naive entry_time rows are excluded and reported.",
+    "legacy_history": "The 157 baseline rows lack entry_time and cannot enter the forward cohort."
+  },
+  "start_state": {
+    "active_position_keys": [],
+    "active_position_count": 0,
+    "pending_position_keys": [],
+    "pending_position_count": 0,
+    "live_positions_sha256_at_freeze": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "pending_positions_sha256_at_freeze": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "tracker_sha256_at_freeze": "a50f43d760ca56c2ff47ba875eda1eaf7a4e1503bb536c7210f7ee14cc963960",
+    "tracker_total_trades": 157,
+    "tracker_stored_history_rows": 157,
+    "legacy_rows_tagged_schema_1": 157
+  },
+  "supersedes_protocol": "C:\\Users\\piard\\Desktop\\MegalordProject\\backtests\\2026-12-04-stigma-h1-forex-forward-protocol-v3.json",
+  "report_generator": {
+    "path": "C:\\Users\\piard\\Desktop\\MegalordProject\\megalord\\research\\report_stigma_h1_fx_forward.py",
+    "sha256_at_protocol_freeze": "2f121edd916872e74cf90e8227f1b27bf029582943b85ba10b80a79e3fdeff22"
+  },
+  "history_retention": {
+    "max_history_rows": null,
+    "writer_change": "full history retained; prior 500-row truncation removed",
+    "writer_path": "C:\\Users\\piard\\Desktop\\StigmaProject\\stigma\\execution_notifier.py",
+    "writer_sha256": "fc10102992e75758014a2e7b940e96d325e5bc6ee432860063a13ba9fc4eedfb"
+  },
+  "history_schema": {
+    "eligible_closed_rows_must_have_schema_version": 2,
+    "writer_path": "C:\\Users\\piard\\Desktop\\StigmaProject\\stigma\\execution_notifier.py",
+    "writer_sha256": "0ee11ca327276ba873b9e3f475fa04e6bdb79fa884b50d4d8eb9faab1034d763",
+    "new_rows_require_entry_time_and_exit_time": true
+  }
+}

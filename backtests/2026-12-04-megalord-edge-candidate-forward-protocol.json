@@ -1,0 +1,97 @@
+{
+  "protocol_id": "megalord_internal_edge_candidate_forward_v1",
+  "created_utc": "2026-12-04T00:00:00Z",
+  "purpose": "Megalord içindeki aday kolları geçmişte seçerek terfi ettirmek yerine, yeni gölge kapanışlarda ölçmek",
+  "execution": {
+    "mode": "SHADOW_ONLY",
+    "live_execution_disabled": true,
+    "broker_orders_allowed": false,
+    "historical_outcomes_are_not_forward_results": true
+  },
+  "frozen_rules": {
+    "do_not_change_parameters_during_cohort": true,
+    "do_not_remove_losing_symbols_after_start": true,
+    "do_not_merge_with_begonya_classic": true,
+    "record_signal_quote_fill_cost_ticket_separately": true
+  },
+  "cost_scenarios_r_per_trade": {
+    "base": {
+      "FOREX": 0.12,
+      "COMMODITY": 0.17,
+      "INDEX": 0.17,
+      "CRYPTO": 0.26
+    },
+    "stress_multiplier": 1.5
+  },
+  "arms": [
+    {
+      "id": "trawma_h1_predeclared_four_asset",
+      "engine": "Trawma",
+      "strategy_family": "CVD_Momentum",
+      "symbols": [
+        "BTCUSD",
+        "SOLUSD",
+        "DOGUSD",
+        "XRPUSD"
+      ],
+      "timeframe": "H1",
+      "status": "RESEARCH_ONLY",
+      "source_protocol": "TrawmaProject/reports/strict_multiyear_validation_20261023/protocol.json",
+      "reason": "Preserves the frozen four-asset H1 arm instead of selecting a winner after seeing the cells; historical positive candidate, not a broker-verified edge."
+    },
+    {
+      "id": "trawma_h1_sol_exploratory",
+      "engine": "Trawma",
+      "strategy_family": "CVD_Momentum",
+      "symbols": [
+        "SOLUSD"
+      ],
+      "timeframe": "H1",
+      "status": "RESEARCH_ONLY_EXPLORATORY",
+      "reason": "SOL is the strongest historical cell, but this single-symbol subset was selected after historical results and is not independent OOS."
+    },
+    {
+      "id": "reading_macro_passing_major_crypto",
+      "engine": "Reading",
+      "symbols": [
+        "BTCUSD",
+        "ETHUSD",
+        "LTCUSD",
+        "SOLUSD",
+        "BNBUSD",
+        "XRPUSD",
+        "DOGUSD"
+      ],
+      "gate": "Only signals that pass the current Megalord macro/firewall path",
+      "status": "RESEARCH_ONLY",
+      "reason": "Six raw adapter closures are not the production cohort; the two documented macro-passing closures total -0.424R gross."
+    },
+    {
+      "id": "begonya00_usdchf_short",
+      "engine": "Begonya00",
+      "symbols": [
+        "USDCHF"
+      ],
+      "direction": "SHORT",
+      "status": "RESEARCH_ONLY",
+      "reason": "Historical USDCHF short-only subset was post-selected from a negative whole basket; it must not be promoted from the old replay."
+    },
+    {
+      "id": "stigma_h1_forex",
+      "engine": "Stigma",
+      "symbols": "Current Megalord Forex permission set",
+      "timeframe": "H1",
+      "status": "RESEARCH_ONLY",
+      "reason": "Legacy eight-trade positive baseline is excluded; the fresh cohort currently has zero eligible closures."
+    }
+  ],
+  "decision_gate": {
+    "minimum_new_closed_trades": 50,
+    "minimum_calendar_days": 56,
+    "require_base_net_r_gt": 0.0,
+    "require_stress_net_r_gt": 0.0,
+    "require_profit_factor_gte": 1.1,
+    "require_complete_cost_and_fill_fields": true,
+    "if_not_met": "KEEP_SHADOW_AND_DO_NOT_CHANGE_PRODUCTION_CONFIG"
+  }
+}

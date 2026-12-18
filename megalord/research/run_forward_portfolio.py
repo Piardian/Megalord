@@ -17,7 +17,7 @@ from megalord.research.forward_sources import write_json,append,forbidden
 from megalord.research.forward_stream import load_forward_intents
 from megalord.research.forward_portfolio import ForwardPortfolio
 from megalord.research.quote_replay import Quote
-from megalord.research.broker_clock import observed_offset_seconds
+from megalord.research.broker_clock import observed_server_offset_seconds
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -29,6 +29,33 @@ def main():
     import MetaTrader5 as mt5
     from megalord.megalord_daemon import MegalordDaemon
     from megalord.firewall.news_guard import MegalordNewsGuard
+    runtime_config=json.loads((ROOT/'config/megalord_config.json').read_text())
+    mt5_config=runtime_config.get('mt5_execution',{})
+    terminal_path=mt5_config.get('terminal_path')
+    expected_server=str(mt5_config.get('server') or '')
+    expected_login=int(runtime_config.get('target_account') or 0)
+    # Pin the configured demo terminal before creating/extending any session.
+    # The default MT5 terminal may be a different (including real) account.
+    if not terminal_path or not mt5.initialize(path=terminal_path):
+        raise RuntimeError('Configured MT5 terminal is unavailable; no forward session was created')
+    account=mt5.account_info()
+    if (account is None or int(account.login)!=expected_login or
+            str(account.server)!=expected_server or
+            int(account.trade_mode)!=int(mt5.ACCOUNT_TRADE_MODE_DEMO)):
+        mt5.shutdown()
+        raise RuntimeError('Configured demo login/server/type mismatch; no forward session was created')
+    pinned=(account.login,account.server)
+    # Permanently disable MT5 methods capable of mutating account/order state
+    # for this process. This observer only reads ticks, quotes and metadata.
+    for name in ('order_send','order_send_async','order_check','login','symbol_select'):
+        if hasattr(mt5,name):setattr(mt5,name,forbidden)
+    try:
+        observed_server_offset_seconds(mt5,symbols=('EURUSD','GBPUSD','USDCHF','USDCAD',
+            'EURAUD','AUDJPY','XAUUSD','XPTUSD','US30','BTCUSD','ETHUSD','XRPUSD'),
+            now=now(),max_age_seconds=180)
+    except Exception:
+        mt5.shutdown()
+        raise
     registry=json.loads((ROOT/'audit/forward_sources/current.json').read_text())
     source_home=Path(registry['home'])
     started=now();home=ROOT/'audit/forward_portfolio'/started.strftime('%Y%m%dT%H%M%S_%fZ')
@@ -72,9 +99,6 @@ def main():
     news_path=home/'news_guard.json';news_path.write_bytes((ROOT/'config/news_guard_config.json').read_bytes())
     news=MegalordNewsGuard(news_path)
     macro_reader=object.__new__(MegalordDaemon);macro_reader.state={}
-    if not mt5.initialize():raise RuntimeError('Read-only market connection unavailable')
-    account=mt5.account_info();pinned=(account.login,account.server)
-    for name in ('order_send','order_check','login','symbol_select'):setattr(mt5,name,forbidden)
     cursors={};event_cursor=0;context_previous=None;issue_count=0
     print(str(home),flush=True)
     try:
@@ -83,13 +107,34 @@ def main():
             verify_sources(json.loads((source_home/'source_manifest.json').read_text()))
             account=mt5.account_info()
             if account is None or (account.login,account.server)!=pinned:raise RuntimeError('Attached account changed')
-            clock=now();offset=observed_offset_seconds(mt5,now=clock)
+            clock=now()
             source_health={}
             for engine in ('Trawma','Pragma','Stigma','ChecklistTrigger'):
                 file=source_home/engine/'heartbeat.json'
                 hb=json.loads(file.read_text()) if file.exists() else {}
                 age=(clock-datetime.fromisoformat(hb['completed_at'])).total_seconds() if hb else None
                 source_health[engine]=bool(hb.get('ok')) and age is not None and 0<=age<120
+            try:
+                offset=observed_server_offset_seconds(mt5,symbols=('EURUSD','GBPUSD','USDCHF','USDCAD',
+                    'EURAUD','AUDJPY','XAUUSD','XPTUSD','US30','BTCUSD','ETHUSD','XRPUSD'),
+                    now=clock,max_age_seconds=120)
+            except ValueError as exc:
+                issue=f'broker clock not confirmed; no signals processed: {exc}'
+                issue_count+=1
+                snapshot=portfolio.snapshot()
+                snapshot.update(observed_at=now().isoformat(),source_health=source_health,
+                    source_pipeline_ready=all(source_health.values()),coupled_quote_tracking_started=True,
+                    demo_execution_started=False,issues=[issue],cumulative_data_quality_issues=issue_count,
+                    net_edge_proven=False,live_approved=False)
+                snapshot['cost_readiness']=dict(spread='Included in quote model',commission=None,carry=None,
+                    additional_slippage=None,lot_rounding=None,cash_conversion=None,operating_costs=None,
+                    broker_fills_reconciled=False)
+                write_json(home/'state.json',snapshot)
+                append(home/'equity.jsonl',dict(observed_at=now().isoformat(),**snapshot['summary']))
+                append(home/'health.jsonl',dict(observed_at=now().isoformat(),source_health=source_health,
+                    issues=[issue],cumulative_data_quality_issues=issue_count))
+                time.sleep(15)
+                continue
             signals=load_forward_intents(source_home,observed_at=clock)
             symbols=sorted({s.symbol for s in signals if s.signal_id not in portfolio.processed}|
                            {r['admission']['symbol'] for r in portfolio.positions.values()})
@@ -139,7 +184,7 @@ def main():
                 result=portfolio.admit(signal,at=at,quote=quotes.get(signal.symbol),point=points.get(signal.symbol,0),
                     macro_bias=gates.get(signal.symbol),news_check=check,news_available_at=news_at)
                 append(home/'decisions.jsonl',dict(observed_at=news_at.isoformat(),**result))
-            context=dict(macro_gates=gates,news_config=news.config,news_refreshed_at=str(news._last_refresh_utc),
+            context=dict(macro_gates=gates,broker_clock_offset_seconds=offset,news_config=news.config,news_refreshed_at=str(news._last_refresh_utc),
                 source_health=source_health,calendar_completeness_verified=False,upstream_causality_verified=False)
             digest=sha256(json.dumps(context,sort_keys=True).encode()).hexdigest()
             if digest!=context_previous:

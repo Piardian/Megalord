@@ -1,0 +1,162 @@
+{
+  "classification": "PROSPECTIVE_READING_MAJOR_CRYPTO_SHADOW_PROTOCOL",
+  "protocol_version": 1,
+  "state": "ACTIVE_COLLECTING",
+  "created_utc": "2026-12-04T06:20:53.420772+00:00",
+  "cutoff_utc_ms": 1796365253380,
+  "market_identity": {
+    "venue": "BINANCE_SPOT_PUBLIC",
+    "symbols": [
+      "BTCUSD",
+      "ETHUSD",
+      "LTCUSD",
+      "SOLUSD",
+      "BNBUSD",
+      "XRPUSD",
+      "DOGEUSD"
+    ],
+    "raw_capture_symbol_count": 73,
+    "raw_capture_preserved_for_all_symbols": true,
+    "equivalent_to_the5ers_or_broker_cfd": false
+  },
+  "strategy": {
+    "name": "READING current automatic pattern entry + existing macro/SMC and trade-management gates",
+    "arm": "A production-mirror shadow ledger",
+    "entry_rule": "AUTOMATIC_PATTERNS_V1",
+    "parameters_from_runtime_manifest": {
+      "setup_ttl_ms": 3600000,
+      "context_max_age_ms": 35000,
+      "quote_max_age_ms": 2000,
+      "max_quote_gap_ms": 5000,
+      "response_timeout_ms": 600000,
+      "min_response_quotes": 3,
+      "response_zone_fraction": 0.1,
+      "response_spread_multiple": 2,
+      "approach_zone_multiple": 1,
+      "proposal_horizons_ms": [
+        60000,
+        300000
+      ],
+      "require_patterns": true,
+      "withdrawn_grace_ms": 0,
+      "apply_macro_gate": true
+    },
+    "pattern_protocol": {
+      "version": "READING_PATTERNS_V1",
+      "recent_ms": 5000,
+      "baseline_ms": 30000,
+      "min_baseline_events": 10,
+      "min_recent_events": 5,
+      "event_rate_multiple": 1.5,
+      "volume_rate_multiple": 1.3,
+      "min_known_volume_fraction": 0.8,
+      "aggressor_dominance": 0.6,
+      "stall_max_range_bps": 8.0,
+      "response_flow_ms": 5000,
+      "response_min_events": 2,
+      "response_imbalance": 0.2,
+      "pattern_lifetime_ms": 60000,
+      "depth_warmup_ms": 30000,
+      "min_depth_baseline_values": 20,
+      "wall_multiple": 3.0,
+      "wall_min_contracts": 20,
+      "wall_max_lifetime_ms": 3000,
+      "wall_remaining_fraction": 0.2,
+      "max_executed_fraction": 0.2,
+      "threshold_status": "PREDECLARED_RESEARCH_NOT_OPTIMIZED_NOT_EDGE_PROOF"
+    },
+    "management": {
+      "version": "SHADOW_100USD_HALF_1R_BE_LIQUIDITY_V1",
+      "risk_usd": 100.0,
+      "partial_at_r": 1.0,
+      "partial_fraction": 0.5,
+      "move_remaining_to_entry": true,
+      "minimum_target_rr": 3.0,
+      "require_liquidity_target": true
+    },
+    "thresholds_frozen": true,
+    "signal_or_exit_tuning_during_cohort": false
+  },
+  "frozen_source_sha256": {
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\config.json": "5e395ea3eab5d1e35598f5d953757fcc39fb42fb4a7e32cf832ba4851bf431c0",
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\crypto_feed.py": "2f614d547b140de37125441df8fcd9c870c8303496fa3ba7e25dd654a56215bf",
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\crypto_live.py": "5f53d09624e7cd4d83e6d92ae35030c3cab2f93bd2b92c0127961101f4a9596f",
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\crypto_process.py": "d7af7a7b3122c7a1547e5fa14644f250f054a4bd1db66b94db9c6cca77f4e268",
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\entry_tracker.py": "c66e8d55e469e39684d122693271d3d491d329679d4237c187aa243d8b198bc0",
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\reading_patterns.py": "acef5c2b8e220854fa4ad514b36bcb93a1ad40e9414f448c715cfc018c595367",
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\service.py": "fbb5a7175b1719127a1ee78be9f522f6471c660a2763bcb769686ae1e44555b2",
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\shadow_arms.py": "320a5bc2c822904087b6068e88924a0f6bce07a3dcb7305414c8d7177d923258",
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\shadow_ledger.py": "40491a97a8b49bd06539f4671cd530f5aeceb82410c4029de86921d45b82dfb8",
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\smc_shadow.js": "6ca8258d8fd4af998b38ce0a1a579aa9ec667df4792fbc34a5f13e8231c9dccf",
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\reading\\trade_management.py": "a0eccb8e74ecab7b3165771ed67069c4ef4b9c8c3293170e450553fdf562d30f",
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\shared\\macro_bias_gate.json": "922bd64e84b926ac772943b9372a06ed154218cedd47128c0b81cc7c07ee63c2",
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\smc_engine\\dist\\server\\macroGateAdapter.js": "01d50430a19fc3e8a9482e1834c5adbb9df22b5a8b56896927af922bc87c731e",
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\smc_engine\\dist\\server\\pipeline.js": "c5b0a1ac1cc3d5da53f7802ca373a0f18ece82a86bebdcfb6d74a618267b7cc1",
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\smc_engine\\server\\pipeline.ts": "f5005b79f1faf70d7e7498e7002fb2aa1dc0292de4f08da03e78090aaf31d808",
+    "C:\\Users\\piard\\Documents\\Codex\\2026-11-07\\https-youtu-be-j-6bhln-d70\\outputs\\READİNG\\smc_engine\\src\\assetMetrics.ts": "5d7154d4e494b4453551f073f550912ef7e976389ce79574077e8b0269266548"
+  },
+  "runtime_manifest_sha256": "9c47973e0da35b045897cf204c0dd8ee9592f2fb06268c7cbbdc03cea6f14cd0",
+  "baseline_snapshot_path": "C:\\Users\\piard\\Desktop\\MegalordProject\\backtests\\2026-12-04-reading-major-crypto-forward-baseline.json",
+  "baseline_snapshot_sha256": "d02e0ce0a760369726ce0edaf5d17511e2bdcf26ab06aa43800203d94da066e7",
+  "baseline_trade_ids_excluded": true,
+  "counting_rule": "Only arm A ledger trades for listed symbols whose opened_ms is at or after cutoff and whose ID is absent from baseline snapshot. Unresolved/open records are reported separately; only CLOSED with measurable gross_r count as completed. No old trade or status total is carried into cohort.",
+  "cost_scenarios": {
+    "classification": "ANALYST_ASSUMPTIONS_NOT_ACCOUNT_FEES",
+    "spread": "Observed side-specific Binance BBO reference is used; this remains a quote shadow, not a fill.",
+    "base": {
+      "commission_bps_per_side": 10,
+      "extra_slippage_bps_per_side": 0
+    },
+    "stress": {
+      "commission_bps_per_side": 20,
+      "extra_slippage_bps_per_side": 5
+    },
+    "translation": "Per-trade cost R = (fee+slippage rate) * (entry price + quantity-weighted exit prices) / initial price risk. Partial TP management uses recorded exit fractions.",
+    "cash_net": "UNAVAILABLE; no broker fills, exact fee tier, or account cash mapping."
+  },
+  "decision_gate": {
+    "minimum_completed_new_trades": 50,
+    "minimum_calendar_days": 56,
+    "required_for_candidate_review": [
+      "positive quote-based gross R",
+      "positive modeled net R in base assumption",
+      "positive modeled net R in stress assumption",
+      "profit factor and drawdown reported",
+      "all unresolved/open trades disclosed"
+    ],
+    "status": "CANDIDATE_REVIEW_ONLY; not live authorization or broker-net proof"
+  },
+  "starting_runtime": {
+    "state": "RUNNING",
+    "pid": 11096,
+    "mode": "READ_ONLY_SHADOW",
+    "order_routing": false,
+    "collector_connection": "CONNECTED",
+    "queue_batches": 5,
+    "source_pending_events": 0,
+    "analysis_symbols": [
+      "BNBUSD",
+      "BTCUSD",
+      "DOGEUSD",
+      "ETHUSD",
+      "LTCUSD",
+      "SOLUSD",
+      "XRPUSD"
+    ],
+    "source_events_polled": 844287,
+    "analysis_events_forwarded": 452492,
+    "non_analysis_events_filtered": 391795,
+    "raw_storage": {
+      "mode": "ROTATING_GZIP_64MIB_OR_5MIN",
+      "total_budget_bytes": 5368709120,
+      "active_file": "2026-12-04.part1796365160871226600.jsonl.gz",
+      "raw_bbo_depth_sampling_ms": 1000,
+      "all_trades_recorded": true
+    }
+  },
+  "explicit_limits": [
+    "Binance Spot public prices do not establish The5ers CFD or any broker fills/costs.",
+    "The current ledger computes observed quote outcomes; no actual orders are permitted.",
+    "If any frozen source hash changes, this cohort must stop and a new cutoff must be registered."
+  ]
+}
